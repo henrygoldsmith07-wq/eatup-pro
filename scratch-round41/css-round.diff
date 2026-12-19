@@ -1,0 +1,12 @@
+--- /c/Users/rober/OpenBot/Agents/agent-0e189f92-1cdf-4c0b-81c7-0204ec5fea23/eatup-pro/scratch-round41/app-before.css	2026-12-19 03:41:10.050140800 +0000
++++ /c/Users/rober/OpenBot/Agents/agent-0e189f92-1cdf-4c0b-81c7-0204ec5fea23/eatup-pro/static/app.css	2026-12-19 03:44:27.391933700 +0000
+@@ -99,3 +99,9 @@
+            4.382:1, below the 4.5:1 normal-text minimum. Full opacity
+            measures at least 5.016:1 on every current result tone. */
+         #resultsAmountLabel, #freedMessage { opacity: 1; }
++/* Large-file sizes are normal-sized text, not large-text headings. The
++   original brand-500 blue measured 3.524:1 on the light file panel. These
++   scoped brand tones keep that panel readable without changing any file
++   data, selection, review or cleanup behavior. */
++#filesList .text-brand-500 { color: #2563eb; }
++.dark #filesList .text-brand-500 { color: #60a5fa; }

@@ -1,0 +1,10 @@
+--- scratch-round39/pre-change-status.txt	2026-12-19 03:17:30.952395300 +0000
++++ scratch-round39/final-status.txt	2026-12-19 03:25:43.140937000 +0000
+@@ -115,6 +115,7 @@
+ ?? tests/ui_app_menu_focus_test.js
+ ?? tests/ui_app_mobile_menu_test.js
+ ?? tests/ui_app_preview_test.js
++?? tests/ui_app_primary_contrast_test.js
+ ?? tests/ui_app_quick_actions_test.js
+ ?? tests/ui_app_result_states_test.js
+ ?? tests/ui_app_review_test.js

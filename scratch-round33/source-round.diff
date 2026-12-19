@@ -1,0 +1,44 @@
+--- /c/Users/rober/OpenBot/Agents/agent-0e189f92-1cdf-4c0b-81c7-0204ec5fea23/eatup-pro/scratch-round33/app-before.js	2026-12-19 01:52:35.107454700 +0000
++++ /c/Users/rober/OpenBot/Agents/agent-0e189f92-1cdf-4c0b-81c7-0204ec5fea23/eatup-pro/static/app.js	2026-12-19 01:58:44.956579800 +0000
+@@ -1585,6 +1585,7 @@
+                 remove.type = 'button';
+                 remove.className = 'px-3 py-1 rounded-lg border border-neutral-300 dark:border-neutral-600 text-sm font-semibold hover:bg-neutral-100 dark:hover:bg-neutral-700';
+                 remove.textContent = 'Unprotect';
++                remove.setAttribute('aria-label', `Unprotect ${path}`);
+                 // dataset is a read-only DOMStringMap on real elements; assigning
+                 // it wholesale silently fails, leaving the button without its
+                 // data-action and dead on click. Set the keys individually.
+@@ -1630,8 +1631,10 @@
+                     const input = document.getElementById('exclusionPath');
+                     if (input) input.value = '';
+                 }
++                return true;
+             } catch (error) {
+                 status.textContent = error.message || 'Could not update protected paths.';
++                return false;
+             }
+         }
+ 
+@@ -1646,7 +1649,21 @@
+         }
+ 
+         async function removeExclusion(target) {
+-            await changeExclusion('remove', target.dataset.path || '');
++            const path = target.dataset.path || '';
++            const buttons = [...document.querySelectorAll('#exclusionList button[data-action="removeExclusion"]')];
++            const index = buttons.indexOf(target);
++            const hadFocus = document.activeElement === target;
++            const changed = await changeExclusion('remove', path);
++            if (!changed || !hadFocus) return;
++            const remaining = [...document.querySelectorAll('#exclusionList button[data-action="removeExclusion"]')];
++            const next = remaining[Math.min(Math.max(index, 0), remaining.length - 1)];
++            // Keep keyboard users at the same list position, or at the input
++            // when the final protected path has been removed.
++            focusFirstVisible([
++                next,
++                document.getElementById('exclusionPath'),
++                document.getElementById('cleanupHeading'),
++            ]);
+         }
+ 
+         // Initialize

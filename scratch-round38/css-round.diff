@@ -1,0 +1,23 @@
+--- /c/Users/rober/OpenBot/Agents/agent-0e189f92-1cdf-4c0b-81c7-0204ec5fea23/eatup-pro/scratch-round38/app-before.css	2026-12-19 03:02:02.010800900 +0000
++++ /c/Users/rober/OpenBot/Agents/agent-0e189f92-1cdf-4c0b-81c7-0204ec5fea23/eatup-pro/static/app.css	2026-12-19 03:10:10.244218100 +0000
+@@ -60,3 +60,20 @@
+            stylesheet is rebuilt; tests/css_utility_coverage_test.js fails if
+            any referenced class loses its rule again. */
+         .py-1 { padding-top: .25rem; padding-bottom: .25rem; }
++        /* Result outcomes keep their wording, icon shape and panel label in
++           sync. These ID-scoped rules override the static classes for each
++           tone. Success keeps its green check and gradient, darkened enough
++           for white text and a visible light-mode icon. */
++        #results-section[data-result-tone="success"] #resultsIcon svg { color: #15803d; }
++        #results-section[data-result-tone="success"] #resultsAmountPanel { background: linear-gradient(to right bottom, #15803d, #065f46); }
++        .dark #results-section[data-result-tone="success"] #resultsIcon svg { color: #22c55e; }
++        #results-section[data-result-tone="warning"] #resultsIcon { background-color: rgba(245, 158, 11, 0.2); }
++        #results-section[data-result-tone="warning"] #resultsIcon svg { color: #d97706; }
++        #results-section[data-result-tone="warning"] #resultsAmountPanel { background: #b45309; }
++        #results-section[data-result-tone="failure"] #resultsIcon { background-color: rgba(239, 68, 68, 0.2); }
++        #results-section[data-result-tone="failure"] #resultsIcon svg { color: #dc2626; }
++        #results-section[data-result-tone="failure"] #resultsAmountPanel { background: #b91c1c; }
++        #results-section[data-result-tone="neutral"] #resultsIcon { background-color: rgba(100, 116, 139, 0.2); }
++        #results-section[data-result-tone="neutral"] #resultsIcon svg { color: #64748b; }
++        #results-section[data-result-tone="neutral"] #resultsAmountPanel { background: #475569; }
++        .dark #results-section[data-result-tone="neutral"] #resultsIcon svg { color: #94a3b8; }

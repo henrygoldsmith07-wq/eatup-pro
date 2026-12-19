@@ -1,0 +1,56 @@
+{
+  "fixture": "Local static page (real app.html, static/app.js, static/app.css) with an in-memory API on 127.0.0.1:4340 (scratch-round35/fixture-server.js). The preview fixture returns a genuine 125-character unbroken deep path plus a short path. No real backend, disk scan, cleanup, Recycle Bin operation, or user file was used.",
+  "longPath": "C:\\Users\\rober\\Projects\\eatup-pro\\node_modules\\@typescript-eslint\\typescript-estree\\node_modules\\typescript\\lib\\typescript.js",
+  "longPathLength": 125,
+  "journey": "Real user flow driven in OpenBot Browser: mobile menu -> Scan Drive -> Start scan -> fixture scan completes -> quick action (Review temporary files) -> cleanup preview -> review dialog. Desktop pass used the nav Scan Drive button.",
+  "preFix": {
+    "observedAt": "2026-12-19T02:29Z",
+    "innerWidth": 375,
+    "documentWidth": 360,
+    "dialogRect": { "left": 16, "right": 344, "width": 328 },
+    "dialogInnerScroll": { "scrollWidth": 369, "clientWidth": 328 },
+    "lines": [
+      { "len": 125, "scrollWidth": 337, "clientWidth": 264, "overflowWrap": "normal", "note": "path clipped mid-token; sideways scrollbar inside the review dialog" },
+      { "len": 17, "scrollWidth": 264, "clientWidth": 264, "overflowWrap": "normal" }
+    ],
+    "screenshot": "phone-before.png",
+    "focusedSuiteAgainstBeforeCopy": "node tests/ui_app_review_wrap_test.js scratch-round35/app-before.js exits 1 at the first wrap assertion, actual undefined expected 'anywhere' (prefix-wrap.log)"
+  },
+  "finalSource": {
+    "phone": {
+      "capturedAt": "2026-12-19T02:31Z",
+      "innerWidth": 375,
+      "documentWidth": 360,
+      "dialogRect": { "left": 16, "right": 344, "width": 328 },
+      "dialogInnerScroll": { "scrollWidth": 328, "clientWidth": 328 },
+      "lines": [
+        { "len": 125, "scrollWidth": 264, "clientWidth": 264, "overflowWrap": "anywhere", "wrappedLines": 5 },
+        { "len": 17, "scrollWidth": 264, "clientWidth": 264, "overflowWrap": "anywhere", "wrappedLines": 1 }
+      ],
+      "screenshot": "phone-after.png"
+    },
+    "desktop": {
+      "capturedAt": "2026-12-19T02:32Z",
+      "innerWidth": 1280,
+      "documentWidth": 1265,
+      "dialogRect": { "left": 297, "right": 969, "width": 672 },
+      "dialogInnerScroll": { "scrollWidth": 672, "clientWidth": 672 },
+      "lines": [
+        { "len": 125, "scrollWidth": 608, "clientWidth": 608, "overflowWrap": "anywhere", "wrappedLines": 2 },
+        { "len": 17, "scrollWidth": 608, "clientWidth": 608, "overflowWrap": "anywhere", "wrappedLines": 1 }
+      ],
+      "screenshot": "desktop-after.png"
+    }
+  },
+  "checks": {
+    "focusedSuite": "node tests/ui_app_review_wrap_test.js exits 0, 17 checks passed (focused-wrap-final.log)",
+    "allSuites": "22 suites (21 ui_app_* + css_utility_coverage) exit 0; 952 checks plus 181 referenced classes covered (all-ui-final.log)",
+    "syntax": "node --check passed for static/app.js and every tests/ui_app_*.js and tests/css_*.js (syntax-final.log empty)",
+    "diffCheck": "git diff --check passed; round-only diff is source-round.diff (5 added lines in reviewSection)",
+    "python": "unrun: no Python changed; the agent venv pytest is a broken uv trampoline and the uv Python has no pytest module (same limitation recorded in round 30)"
+  },
+  "verificationNotes": [
+    "Both after screenshots were opened and inspected as images: the full 125-character path is readable line by line at both widths, with no clipping and no sideways scrollbar.",
+    "No real backend, disk scan, Recycle Bin deletion, screen-reader software, real-device, no-script rendering, computed contrast audit, or performance measurement ran."
+  ]
+}

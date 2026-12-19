@@ -1,0 +1,103 @@
+{
+  "round": 39,
+  "fixture": {
+    "url": "http://127.0.0.1:4345/",
+    "realBackend": false,
+    "realDiskScan": false,
+    "realRecycleBinOperation": false,
+    "scanTargetPreserved": "D:/Projects"
+  },
+  "before": {
+    "smartCardWhiteContrast": [3.68, 6.70],
+    "freePanelWhiteContrast": [2.28, 3.77],
+    "startCleanupTextContrast": 3.30,
+    "startScanContrast": 3.68,
+    "protectPathContrast": 3.68,
+    "lightEstimateContrast": 2.28,
+    "reviewButtonContrast": 2.28,
+    "confirmButtonContrast": 3.76
+  },
+  "after": {
+    "smartCard": {
+      "gradient": "linear-gradient(to right bottom, rgb(37, 99, 235), rgb(30, 64, 175))",
+      "whiteContrast": [5.169, 8.722],
+      "descriptionOpacity": "1"
+    },
+    "freePanel": {
+      "gradient": "linear-gradient(to right bottom, rgb(21, 128, 61), rgb(6, 95, 70))",
+      "whiteContrast": [5.016, 7.684]
+    },
+    "startCleanupTextContrast": 5.016,
+    "startScanContrast": 5.169,
+    "protectPathContrast": 5.169,
+    "lightEstimateContrast": 5.016,
+    "darkEstimate": {
+      "color": "rgb(74, 222, 128)",
+      "panelBackground": "rgb(38, 38, 38)",
+      "contrast": 8.685
+    },
+    "reviewButtonContrast": 5.016,
+    "confirmButtonContrast": 4.829
+  },
+  "settledHover": {
+    "startCleanup": {
+      "color": "rgb(6, 95, 70)",
+      "background": "rgb(245, 245, 245)",
+      "calculatedContrast": 7.05
+    },
+    "reviewButton": {
+      "background": "rgb(22, 101, 52)",
+      "contrast": 7.130
+    },
+    "protectPath": {
+      "background": "rgb(29, 78, 216)",
+      "contrast": 6.702
+    },
+    "confirmButton": {
+      "background": "rgb(185, 28, 28)",
+      "contrast": 6.470
+    },
+    "scanAgainBackground": "rgb(29, 78, 216)"
+  },
+  "desktopJourney": {
+    "viewportWidth": 1280,
+    "documentWidth": 1265,
+    "reviewSummary": "1 file(s), about 1.00 GB, would be moved to the Recycle Bin. 0 skipped, 0 adapter failure(s). Only the files listed below are removed; anything added since this review is skipped.",
+    "resultTitle": "Cleanup Complete!",
+    "resultAmount": "2.0 GB",
+    "resultTone": "success",
+    "resultPanelGradient": "linear-gradient(to right bottom, rgb(21, 128, 61), rgb(6, 95, 70))",
+    "focusAfterResult": "resultsTitle",
+    "scanTargetAfterResult": "D:/Projects"
+  },
+  "phoneJourney": {
+    "viewportWidth": 375,
+    "storage": { "documentWidth": 360, "bodyWidth": 360, "quickCardWidth": 312, "smartDescriptionOpacity": "1" },
+    "cleanup": { "documentWidth": 360, "bodyWidth": 360, "previewWidth": 312, "totalSpaceColor": "rgb(21, 128, 61)", "reviewBackground": "rgb(21, 128, 61)" },
+    "review": { "documentWidth": 360, "dialogLeft": 16, "dialogRight": 344, "dialogWidth": 328, "confirmBackground": "rgb(220, 38, 38)" },
+    "results": { "documentWidth": 360, "bodyWidth": 360, "title": "Cleanup Complete!", "amount": "2.0 GB", "focus": "resultsTitle", "scanTarget": "D:/Projects" }
+  },
+  "screenshots": [
+    "desktop-before-storage.png",
+    "desktop-before-free-panel.png",
+    "desktop-before-cleanup.png",
+    "desktop-before-review.png",
+    "desktop-after-storage.png",
+    "desktop-after-free-panel.png",
+    "desktop-after-cleanup.png",
+    "desktop-after-review.png",
+    "desktop-after-results.png",
+    "phone-after-storage.png",
+    "phone-after-free-panel.png",
+    "phone-after-cleanup.png",
+    "phone-after-review.png",
+    "phone-after-results.png"
+  ],
+  "limits": [
+    "No real backend, disk scan or Recycle Bin operation",
+    "No screen-reader software or real device",
+    "No full-page computed contrast audit or performance measurement",
+    "No no-script rendering check",
+    "Start-dialog hover was not separately counted; the shared brand hover rule was verified on Protect path and Scan Again"
+  ]
+}

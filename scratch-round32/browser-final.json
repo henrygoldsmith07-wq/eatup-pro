@@ -1,0 +1,47 @@
+{
+  "round": 32,
+  "recordedAt": "2026-12-19T01:48:13.918Z",
+  "mode": "Real local static app.html in OpenBot Browser with controlled scan data and controlled fetch. No real backend, disk scan, cleanup, Recycle Bin deletion or external service was used for the app journey.",
+  "localUrl": "http://127.0.0.1:4317/app.html",
+  "desktop": {
+    "viewport": { "innerWidth": 1280, "clientWidth": 1265, "scrollWidth": 1265 },
+    "categoriesActivated": ["Documents", "System", "Other"],
+    "emptyCategory": "Other files: 0 B.",
+    "clickAndEnterText": "Documents files: 18.00 GB. This details view only shows storage information. Use the Cleanup screen to review files before anything moves to the Recycle Bin.",
+    "systemText": "System files: 1.00 GB. This details view only shows storage information. Use the Cleanup screen to review files before anything moves to the Recycle Bin.",
+    "focusStayedOnTile": true,
+    "typedTargetPreserved": "D:/Projects",
+    "liveRegion": { "role": "status", "ariaLive": "polite" },
+    "requestCountDuringDetailsJourney": 0,
+    "oldClaimPresent": false,
+    "detailsBounds": { "left": 48, "right": 1217, "width": 1169 },
+    "screenshot": "desktop-category-details.png"
+  },
+  "phone": {
+    "viewport": { "innerWidth": 375, "clientWidth": 360, "scrollWidth": 360 },
+    "reducedMotion": true,
+    "categoryActivated": "Documents",
+    "focusStayedOnTile": true,
+    "detailsBoundsAfterScroll": { "left": 48, "right": 312, "width": 264 },
+    "oldClaimPresent": false,
+    "screenshot": "phone-category-details.png"
+  },
+  "checks": {
+    "baselineSuites": 19,
+    "baselineChecks": 904,
+    "finalSuites": 19,
+    "finalChecks": 904,
+    "focusedAfterExit": 0,
+    "focusedBeforeExit": 1,
+    "focusedBeforeFailure": "The updated dialogs and treemap suites rejected the saved old sentence with the expected assertion differences.",
+    "nodeSyntax": "passed for static/app.js, every tests/ui_app_*.js file and the temporary static server",
+    "gitDiffCheck": "passed",
+    "pythonPytest": "unrun: py -m pytest --version reported No module named pytest",
+    "npmBuildTypecheckLint": "unrun: no package.json is present in the working tree"
+  },
+  "accessLimits": [
+    "The initial static-only page requested /api/v1/exclusions and received a 404 because no API backend was running. The controlled category-details journey itself made zero requests.",
+    "No real backend, disk scan, Recycle Bin deletion, screen-reader software, real-device motion, haptics, no-script rendering, computed contrast audit or performance-budget measurement ran.",
+    "No competitor executable was run; research used official public pages and documentation only. Inspicado returned HTTP 503."
+  ]
+}

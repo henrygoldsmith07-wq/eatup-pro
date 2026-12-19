@@ -1,0 +1,27 @@
+--- /c/Users/rober/OpenBot/Agents/agent-0e189f92-1cdf-4c0b-81c7-0204ec5fea23/eatup-pro/scratch-round44/app-before.css	2026-12-19 04:30:30.116034700 +0000
++++ /c/Users/rober/OpenBot/Agents/agent-0e189f92-1cdf-4c0b-81c7-0204ec5fea23/eatup-pro/static/app.css	2026-12-19 04:35:16.225266300 +0000
+@@ -148,3 +148,24 @@
+     min-width: 0;
+     overflow-wrap: anywhere;
+ }
++
++/* Storage totals come from scan data and can be much wider than a phone.
++   Let the summary wrap, keep both text layers shrinkable, and retain the
++   established right alignment without clipping or removing any values. */
++#storageResults .glass-nav > div:first-child {
++    flex-wrap: wrap;
++    row-gap: .5rem;
++}
++#storageResults .glass-nav > div:first-child > h2 {
++    min-width: 0;
++    max-width: 100%;
++    overflow-wrap: anywhere;
++}
++#storageResults .glass-nav > div:first-child > .text-right {
++    min-width: 0;
++    max-width: 100%;
++    margin-left: auto;
++}
++#storageResults .glass-nav > div:first-child > .text-right > p {
++    overflow-wrap: anywhere;
++}

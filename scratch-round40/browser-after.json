@@ -1,0 +1,51 @@
+{
+  "round": 40,
+  "fixture": {
+    "url": "http://127.0.0.1:4880/",
+    "realBackend": false,
+    "realDiskScan": false,
+    "realRecycleBinOperation": false,
+    "method": "Reloaded real page and external stylesheet, then called the real displayCleanupResults render function with controlled in-memory fixtures and one-second settled waits"
+  },
+  "after": {
+    "themes": ["light", "dark"],
+    "labelOpacity": "1",
+    "messageOpacity": "1",
+    "cases": {
+      "success": { "title": "Cleanup Complete!", "tone": "success", "ratios": [5.016, 7.684] },
+      "warning": { "title": "Cleanup finished with skips", "tone": "warning", "ratios": [5.022] },
+      "failure": { "title": "Cleanup finished with failures", "tone": "failure", "ratios": [6.47] },
+      "neutral": { "title": "Nothing was removed", "tone": "neutral", "ratios": [7.578] },
+      "zero-warning": { "title": "Nothing was removed", "tone": "warning", "ratios": [5.022] }
+    }
+  },
+  "desktop": {
+    "viewportWidth": 1280,
+    "documentWidth": 1265,
+    "focus": "resultsTitle",
+    "scanTargetPreserved": "D:/Projects",
+    "reducedMotion": true,
+    "screenshotsInspected": [
+      "desktop-after-success.png",
+      "desktop-after-warning.png",
+      "desktop-after-failure.png",
+      "desktop-after-neutral.png",
+      "desktop-after-zero-warning.png"
+    ]
+  },
+  "phone": {
+    "viewportWidth": 375,
+    "documentWidth": 360,
+    "focus": "resultsTitle",
+    "scanTargetPreserved": "D:/Projects",
+    "reducedMotion": true,
+    "screenshotsInspected": ["phone-after-success.png", "phone-after-warning.png"]
+  },
+  "limits": [
+    "No real backend, disk scan or Recycle Bin operation",
+    "No screen-reader software or real device",
+    "Dark theme was measured but not screenshotted this round",
+    "No full-page computed contrast audit, no-script rendering check or performance measurement",
+    "This was a direct render-function journey with controlled fixtures, not a button-driven live-backend journey"
+  ]
+}

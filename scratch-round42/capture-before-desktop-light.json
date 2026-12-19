@@ -1,0 +1,129 @@
+{
+  "document": {
+    "bodyWidth": 1265,
+    "width": 1265
+  },
+  "map": {
+    "height": 192,
+    "scrollHeight": 195,
+    "scrollWidth": 1169,
+    "width": 1169
+  },
+  "reducedMotion": true,
+  "target": "D:/Projects",
+  "theme": "",
+  "tiles": [
+    {
+      "height": 80.875,
+      "index": 0,
+      "labelColor": "rgb(255, 255, 255)",
+      "labelDisplay": "flex",
+      "labelOpacity": "0",
+      "name": "Applications: 45.00 GB. Show category details.",
+      "sizeColor": "rgb(0, 0, 0)",
+      "sizeDisplay": "block",
+      "sizeOpacity": "0.9",
+      "width": 1169
+    },
+    {
+      "height": 58.671875,
+      "index": 1,
+      "labelColor": "rgb(255, 255, 255)",
+      "labelDisplay": "flex",
+      "labelOpacity": "0",
+      "name": "Videos: 24.00 GB. Show category details.",
+      "sizeColor": "rgb(0, 0, 0)",
+      "sizeDisplay": "block",
+      "sizeOpacity": "0.9",
+      "width": 727.625
+    },
+    {
+      "height": 36.453125,
+      "index": 2,
+      "labelColor": "rgb(255, 255, 255)",
+      "labelDisplay": "flex",
+      "labelOpacity": "0",
+      "name": "Documents: 18.00 GB. Show category details.",
+      "sizeColor": "rgb(0, 0, 0)",
+      "sizeDisplay": "block",
+      "sizeOpacity": "0.9",
+      "width": 580.5
+    },
+    {
+      "height": 14.21875,
+      "index": 3,
+      "labelColor": "rgb(255, 255, 255)",
+      "labelDisplay": "flex",
+      "labelOpacity": "0",
+      "name": "Images: 8.00 GB. Show category details.",
+      "sizeColor": "rgb(0, 0, 0)",
+      "sizeDisplay": "block",
+      "sizeOpacity": "0.9",
+      "width": 286.25
+    },
+    {
+      "height": 14.21875,
+      "index": 4,
+      "labelColor": "rgb(255, 255, 255)",
+      "labelDisplay": "flex",
+      "labelOpacity": "0",
+      "name": "Music: 3.00 GB. Show category details.",
+      "sizeColor": "rgb(0, 0, 0)",
+      "sizeDisplay": "block",
+      "sizeOpacity": "0.9",
+      "width": 139.125
+    },
+    {
+      "height": 14.21875,
+      "index": 5,
+      "labelColor": "rgb(255, 255, 255)",
+      "labelDisplay": "flex",
+      "labelOpacity": "0",
+      "name": "Downloads: 1.00 GB. Show category details.",
+      "sizeColor": "rgb(0, 0, 0)",
+      "sizeDisplay": "block",
+      "sizeOpacity": "0.9",
+      "width": 139.125
+    },
+    {
+      "height": 14.234375,
+      "index": 6,
+      "labelColor": "rgb(255, 255, 255)",
+      "labelDisplay": "flex",
+      "labelOpacity": "0",
+      "name": "System: 1.00 GB. Show category details.",
+      "sizeColor": "rgb(0, 0, 0)",
+      "sizeDisplay": "block",
+      "sizeOpacity": "0.9",
+      "width": 139.125
+    },
+    {
+      "height": 14.234375,
+      "index": 7,
+      "labelColor": "rgb(255, 255, 255)",
+      "labelDisplay": "flex",
+      "labelOpacity": "0",
+      "name": "Temporary: 2.00 GB. Show category details.",
+      "sizeColor": "rgb(0, 0, 0)",
+      "sizeDisplay": "block",
+      "sizeOpacity": "0.9",
+      "width": 139.125
+    },
+    {
+      "height": 14.234375,
+      "index": 8,
+      "labelColor": "rgb(255, 255, 255)",
+      "labelDisplay": "flex",
+      "labelOpacity": "0",
+      "name": "Other: 512.0 MB. Show category details.",
+      "sizeColor": "rgb(0, 0, 0)",
+      "sizeDisplay": "block",
+      "sizeOpacity": "0.9",
+      "width": 139.125
+    }
+  ],
+  "viewport": {
+    "height": 900,
+    "width": 1280
+  }
+}

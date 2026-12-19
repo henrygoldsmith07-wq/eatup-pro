@@ -1,0 +1,178 @@
+[
+  {
+    "requestedUrl": "https://github.com/windirstat/windirstat/wiki/Reading-Results",
+    "tabId": "d64e7d07-a0dd-46c4-be8a-63176dd3a3a5",
+    "title": "Reading Results · windirstat/windirstat Wiki · GitHub",
+    "url": "https://github.com/windirstat/windirstat/wiki/Reading-Results",
+    "text": "Skip to content Navigation Menu Products Developers Businesses Resources Pricing Search Sign in Sign up windirstat windirstat Repository navigation Code Issues ( 34 ) Pull requests ( 6 ) Discussions Actions Wiki Security and quality Insights Reading Results Edit New page Bryan Berns edited this page · 2 revisions Reading Results WinDirStat presents one scan through several linked views. Start with the largest files and folders, then use the visualization and other tabs to understand what occupies the space. File Tree The All Files tab is the primary result view. Expand large folders, sort by size columns, and work down until you find specific files or folders that explain disk usage. Right-click a list header to choose which columns are visible. The Folder List settings page also controls optional columns in the main tree. Common columns: Column Meaning Size Proportion Visual size bar showing an item's share of its parent and the total scan. Percentage Share of the total scan or parent folder, depending on the percentage display mode. Physical Size Disk space allocated to the item. This can differ from logical size because of compression, sparse files, hardlinks, cluster size, or file-system behavior. Logical Size File content length reported by the file system. This is the size most programs show as file size. Files , Folders , Items Counts below a folder. Last Change Last write time. Attributes File attribute letters. Pages 15 User Guide Home Getting Started Scanning Reading Results Search, Filters, and Duplicates Cleaning Up Recovering Deleted Files Reference Advanced Topics Settings Command Line and Export Keyboard Shortcuts Troubleshooting Developers Developers Translations Report Bugs and Feedback Clone this wiki locally on Sep 22 Owner File owner, if the owner column is enabled. Hash Prefix Hash state or prefix for files involved in duplicate detection or manual hashing. Use View > Use Physical Size or Use Logical Size to choose the size basis for the visualization, size proportions, and percentages. View > Show Absolute Percentages uses the total scan as the denominator; uncheck it to show percentages relative to the item's parent. Absolute percentages are enabled by default. Hover over a size proportion bar to see both the total-scan and parent-folder percentages. Attribute letters: Letter Meaning R Read-only H Hidden S System A Archive @ Reparse point, such as a symlink, junction, or mount point C Compressed O Offline E Encrypted Z Sparse The status bar shows selection counts and size statistics, including the number of selected items, files, and folders. Free and Unknown Space Options > Show Free Space adds a <Free Space> item under drives. It represents space Windows reports as free. Options > Show Unknown adds an <Unknown> item under drives. Unknown space is the difference between drive usage reported by Windows and the files WinDirStat could account for. It can come from file-system metadata, restore points and shadow storage, inaccessible folders, excluded paths, hardlinks, or changes made while scanning. Volume and free-space statistics are also available for administrative drive shares such as \\\\server\\C$ . Flame graphs and sunbursts label free and unknown space when these items are shown. Hardlinks When hardlink processing is enabled, WinDirStat can identify files that share the same file record. This prevents duplicate physical space from being counted multiple times. Hardlinked files can appear under a <Hardlinks> item, and selecting the physical size of a hardlink can navigate between the hardlink summary and the actual file entry. Extension List The extension list groups files by extension. It shows extension, color, description, total bytes, percentage of bytes, and file count. Use it to find which file types use the most space and identify their visualization colors. Right-click an extension to search for matching files, or double-click it. Options > Group Unregistered Types combines file extensions that Windows does not recognize into a shared group and color. Visualizations and Window Layouts The View menu selects the visualization: View What it shows Treemap > Rows Nested rectangles arranged in rows; the traditional KDirStat layout. Each file occupies an area proportional to its size. Treemap > Squarified Nested rectangles arranged to favor square shapes; the traditional SequoiaView layout. Treemap > Hilbert or Moore Alternative rectangle layouts following space-filling curves. Flame Graph ",
+    "diagnostics": [],
+    "truncated": false
+  },
+  {
+    "requestedUrl": "https://www.jam-software.com/treesize",
+    "tabId": "d64e7d07-a0dd-46c4-be8a-63176dd3a3a5",
+    "title": "TreeSize – Official Free Download",
+    "url": "https://www.jam-software.com/treesize",
+    "text": "Skip to main content Skip to chatbot Skip to footer Main navigation Products Support Shop Company Blog TreeSize Editions & Pricing Use Cases Visual Tour Features References More Free Download Buy now Free Up Disk Space in Minutes TreeSize helps individuals, teams, and IT admins quickly clean up disk space, remove clutter, and regain control over your storage in minutes. With smart visualizations, powerful cleanup tools, and detailed reporting, TreeSize is the ad-hoc solution for efficient storage management. At home or in the enterprise - TreeSize is the best disk space analyzer. Found indispensable for more than 25 years by millions of users worldwide. Free Download Prices & Licenses Find Out Where Your Disk Space Has Gone! More Clarity: Visualize Storage Usage & Find Space Hogs Stop guessing where your disk space has gone. TreeSize provides intuitive visualization tools that help you make smarter storage management decisions , including: Windows Explorer-like interface for easy navigation Pie, bar as well as Treemap charts for a clear overview of disk usage Detailed folder breakdowns to pinpoint space consumption Whether you're analyzing local drives, network shares, or cloud storage, TreeSize quickly identifies large files and hidden space hogs. With these insights, you can clean up disk space more efficiently than ever before. More Structure: Organize your storage systems and improve your disk cleanup setup Effective storage management begins with structure. Organizing directories, locating duplicates and removing clutter becomes more effective thanks to TreeSize. Perform mass actions like deleting, moving, bulk renaming, or archiving files even across platforms, to clean your disk space more effectively. TreeSize Professional comes with a fully customizable file search with multiple filters so finding and organizing your data becomes easier than ever. All TreeSize Editions work on a fully on-premise basis . No data ever leaves your PC, so you stay completely in control of your information. More Efficiency: Automate Reporting and Ensure Audit-Readiness Stay in control of your data landscape without wasting time on manual reporting. TreeSize lets you generate detailed reports on storage usage, file types, ownership, and folder structures, which makes this disk space analyzer perfect for internal tracking and space monitoring . You can export your scan results in popular formats such as PDF, Excel, or CSV and automate delivery via scheduled tasks or email. TreeSize takes automation and audit-readiness of your storage management to the next level! More Scalability: Analyze Small Devices or Entire Storage Systems No matter whether you're cleaning up disk space on your personal PC or analyzing company-wide storage management solutions. From TreeSize Free to TreeSize Personal to TreeSize Professional , we offer the right edition for every need . Need to use our software on different systems without a full installation? Select editions let you create a portable version to run directly from a USB drive. Looking for long-term storage analysis and data lifecycle management instead? We've got you covered with TreeSize’s big brother SpaceObServer as your enterprise storage manager to help you go further. Different Versions for Different Requirements TreeSize Free Home User (Windows Desktop) For private use in a non-commercial environment. 0,00 € For Free Download TreeSize Free One Click Visualization of Storage Space Allocation down to File Level View a Treemap Chart of used Disk Space Create PDF Reports of Disk Space Usage Learn how to analyze your Disk Space TreeSize Personal Power User (Windows Desktop) Ideal for advanced users, smaller businesses and freelancers 20,40 € / user / year (Annual billing) Buy Now Try For Free 14 Day Free Trial Also available as a perpetual model Everything in Free Filter for Top Largest Files and Identify Space Hogs Search for Duplicate Files and Deduplicate Redundant Files Compare your Disk Space Usage over Time TreeSize Professional Sys-admins & power users For IT professionals managing storage in-house From 41,00 € / user / year (Annual billing) Buy Now Try For Free 14 Day Free Trial Detailed disk space analysis Duplicate & large file finder Command line parameters + task scheduler options Custom exports in PDF, Excel, HTML Unlimited user licenses available with certain plans Compare all features side by side What Our Customers Say Previous I don’t know what I would do without TreeSize: As",
+    "diagnostics": [
+      {
+        "kind": "network",
+        "level": "error",
+        "message": "GET net::ERR_CACHE_MISS",
+        "url": "https://www.jam-software.com/themes/custom/jam_theme/fonts/panton-bold-webfont.woff2"
+      },
+      {
+        "kind": "network",
+        "level": "error",
+        "message": "GET net::ERR_CACHE_MISS",
+        "url": "https://www.jam-software.com/themes/custom/jam_theme/fonts/panton-regular-webfont.woff2"
+      },
+      {
+        "kind": "network",
+        "level": "error",
+        "message": "GET net::ERR_CACHE_MISS",
+        "url": "https://www.jam-software.com/themes/custom/jam_theme/fonts/fontawesome/fa-solid-900.woff2"
+      },
+      {
+        "kind": "network",
+        "level": "error",
+        "message": "GET net::ERR_CACHE_MISS",
+        "url": "https://www.jam-software.com/themes/custom/jam_theme/fonts/panton-light-webfont.woff2"
+      }
+    ],
+    "truncated": false
+  },
+  {
+    "requestedUrl": "https://diskanalyzer.com/",
+    "tabId": "d64e7d07-a0dd-46c4-be8a-63176dd3a3a5",
+    "title": "WizTree - The Fastest Disk Space Analyzer",
+    "url": "https://diskanalyzer.com/",
+    "text": "WizTree is now available for macOS & Linux! WizTree Donate/Buy Download About Support Guides Apps © 2026 Antibody Software WizTree Windows / macOS / Linux The FASTEST Disk Space Analyzer 46x faster than WinDirStat ! Find the files and folders using the most space on your hard drive - QUICKLY! Free for personal use. DOWNLOAD DONATE/BUY WizTree is used and trusted by many large organizations, such as: Meta Platforms (facebook), Rolex, Valve Software, CD Projekt Red, Activision, U-Haul, Square Enix, Panasonic, Nvidia, KPMG, ZeniMax Media, ... ... and more! WizTree is my go-to program when it comes to finding large files on Windows to free up disk space... super easy to use, lightning fast... Martin Brinkmann (ghacks.net) View the size of all files and folders visually Prev Next 1 2 3 4 5 6 7 8 LEARN MORE ABOUT WIZTREE... Benefits Why use WizTree? Free up your disk space WizTree makes it very easy to locate and remove \"Space hogs\" from your hard drive. The visual tree map displays the sizes of all of your files visually, helping you to quickly locate large files and folders. Save Time Don't waste time waiting for the disk scan results. WizTree does in seconds what similar applications take minutes to do. Regular updates WizTree is in active development and new features are added regularly. If you have any suggestions for new features please contact us . It's FAST When scanning NTFS formatted drives, WizTree reads the hard drive's Master File Table (MFT) directly from the disk (like Everything Search does). It can also quickly scan non NTFS and network drives. It's ACCURATE Unlike similar applications, WizTree correctly handles hard linked files (doesn't count them more than once). The total allocated space reported by WizTree will actually match what Windows reports. It's FREE WizTree is free for personal use. However you can help support further development and use it commercially by purchasing a \"Supporter Code\" . Large organisations should purchase an Enterprise license for unlimited use. Copyright © 2026 Antibody Software Limited . All Rights Reserved. ()",
+    "diagnostics": [],
+    "truncated": false
+  },
+  {
+    "requestedUrl": "https://docs.bleachbit.org/doc/general-usage/",
+    "tabId": "d64e7d07-a0dd-46c4-be8a-63176dd3a3a5",
+    "title": "General usage | BleachBit Documentation",
+    "url": "https://docs.bleachbit.org/doc/general-usage/",
+    "text": "BleachBit Documentation Main site | Download | Get Help | View page source Home Documentation Windows Install Linux Install Preferences Expert mode Cookie Manager Usage CLI FAQ Shred Files Winapp2.ini Chaff Troubleshooting CleanerML CleanerML Intro Finding Files Variables Contributing General usage Getting started Last updated November 19, 2026 The general usage is as follows: Notice on the left of the main window is a list of cleaners and options. (Each cleaner has one or more options.) Click on the label of the cleaner that interests you. (The label is the text next to the checkbox.) Read the cleaner’s description (which appears on the right). Check any options you want to clean. Close any applications you will be cleaning. For example, you should not clean Firefox while Firefox is running. Click the Preview button, and review the list of files. The preview button is “safe” and makes no changes to your system. Make any adjustments to your selection of options, and preview again until you are comfortable with the changes. Disable any options which you don’t understand or make you uncomfortable. Click the Delete button. Watch the videos for narrated walk-through of usage. bleachbit.org asks for your consent to use your personal data to: Personalised advertising and content, advertising and content measurement, audience research and services development Store and/or access information on a device Learn more Your personal data will be processed and information from your device (cookies, unique identifiers, and other device data) may be stored by, accessed by and shared with 211 partners, or used specifically by this site. List of partners. Some vendors may process your personal data on the basis of legitimate interest, which you can object to by managing your options below. Look for a link at the bottom of this page or in the site menu to manage or withdraw consent in privacy and cookie settings. Consent Manage options Developers Testing Audit Source Code © BleachBit",
+    "diagnostics": [
+      {
+        "kind": "network",
+        "level": "error",
+        "message": "GET net::ERR_CACHE_MISS",
+        "url": "https://fonts.gstatic.com/s/opensans/v40/memvYaGs126MiZpBA-UvWbX2vVnXBbObj2OVTS-muw.woff2"
+      }
+    ],
+    "truncated": false
+  },
+  {
+    "requestedUrl": "https://www.wisecleaner.com/wise-disk-cleaner.html",
+    "tabId": "d64e7d07-a0dd-46c4-be8a-63176dd3a3a5",
+    "title": "Wise Disk Cleaner - Free Disk Cleanup and Defrag Too",
+    "url": "https://www.wisecleaner.com/wise-disk-cleaner.html",
+    "text": "Download Center Partners Media Center English Français Deutsch 日本語 Русский 简体中文 Tiếng Việt Home Product Support Articles Store Wise Disk Cleaner Free Disk Cleaner & Defragmenter A 100% free, lightweight Windows utility built to free up disk space and safely clean your C drive. Easily remove system junk, clear privacy traces, and optimize your HDD/SSD to keep Windows 11/10 running at peak performance. Free Download Version: 12.0.1 Size: 8.58 MB Features User Guide Reference Review ( 337 ) Clean and Free Up Disk Space Reclaim Your Storage and Boost Windows Performance wisecleaner uses cookies to improve content and ensure you get the best experience on our website. Continue to browse our website agreeing to our privacy policy . I Accept Over time, temporary files, outdated Windows updates, system logs, and uninstalled residues accumulate and clog your computer. This digital clutter takes up valuable storage space and drastically slows down your entire Windows system. Keep your PC running at peak performance with Wise Disk Cleaner! By regularly scanning and removing these useless files, you can instantly free up valuable disk space, clean up your C drive, and prevent storage bottlenecks from freezing your workflow. Wipe Digital Traces to Protect Your Privacy Securely Erase Browsing History and Activity Logs Every digital action—browsing the web, watching videos, or editing documents—leaves confidential traces cached on your system. Wise Disk Cleaner safeguards your personal information by clearing recently accessed files, Quick Access records, and tracking indicators like browser cache, history, and cookies. For ultimate security, Wise Disk Cleaner features an advanced Safe Deletion mode. By securely overwriting deleted data, it severely lowers the risk of data recovery software retrieving your sensitive files, keeping your privacy locked away from unauthorized access. Defragment and Optimize Your Drives Maximize Speed with Smart HDD Defrag & SSD TRIM Support Keeping your hard drives and solid-state drives optimized is key to faster boot times and a smoother Windows experience. Wise Disk Cleaner detects your drive architecture and applies targeted optimization to boost overall system responsiveness: For HDDs (Hard Disk Drives): It runs an advanced defragmentation engine that consolidates scattered data fragments into contiguous blocks. This shortens file access times and drastically improves disk read/write speeds. For SSDs (Solid State Drives): It triggers the native SSD TRIM command. This properly manages unused data blocks and minimizes background write cycles, maximizing write performance and extending your SSD's lifespan. Schedule Automatic Disk Cleanups Set-and-Forget Automated PC Maintenance With the built-in AutoClean feature, you can put your PC maintenance on autopilot. Simply schedule the program to run silently in the background— daily, weekly, monthly, at system logon, or when your PC is idle —and customize exactly which junk items to clear. Need a quick boost between schedules? Enable the Clean with one-click feature in your settings. This places an optimization widget directly on your desktop, allowing you to instantly free up disk space with a single click without even opening the main app interface. Sleek Visual Upgrade: Light & Dark Modes Personalized Interfaces Optimized for Eyestrain Relief Wise Disk Cleaner offers fully responsive user interface scaling (100% to 200%) along with beautiful Light and Dark modes to match your desktop environment. Light Mode: Provides crisp, high-contrast visibility—perfect for daytime productivity and standard office environments. Dark Mode: Softens the interface with a low-light theme designed to reduce eye strain during late-night sessions or in darker workspaces. Switch themes seamlessly anytime to enjoy a more comfortable, customized user experience. 100% Free & Low Resource Consumption The Lightweight, High-Efficiency Alternative to Windows Disk Cleanup Wise Disk Cleaner is completely free to download and use. It delivers a far deeper, more comprehensive scan than the default Windows Disk Cleanup tool while maintaining a strict zero-bloat policy. This ultra-lightweight, virus-free utility operates with minimal CPU and RAM usage, ensuring your computer stays fast and responsive even during deep optimization scans. If you need a reliable, feature-rich PC cleaner, Wise Disk Cleaner is the ultimate choice. Awards Editor's choice Recommended by Microsoft TechNet Magazi",
+    "diagnostics": [
+      {
+        "kind": "network",
+        "level": "error",
+        "message": "GET net::ERR_CACHE_MISS",
+        "url": "https://www.wisecleaner.com/static/font/GoogleSans/GoogleSans-Medium.woff"
+      }
+    ],
+    "truncated": false
+  },
+  {
+    "requestedUrl": "https://support.microsoft.com/en-us/windows/experience/storage-filemanagement/free-up-drive-space-in-windows",
+    "tabId": "d64e7d07-a0dd-46c4-be8a-63176dd3a3a5",
+    "title": "Free up drive space in Windows | Microsoft Support",
+    "url": "https://support.microsoft.com/en-us/windows/experience/storage-filemanagement/free-up-drive-space-in-windows",
+    "text": "Skip to main content Support Microsoft 365 Office Products Devices Account & billing Resources Buy Microsoft 365 Search Sign in ME Free up drive space in Windows Applies To Windows 11 Windows 10 Get help with Copilot How do I run antivirus software to free up space? How do I create a storage space to expand capacity? How do I turn on OneDrive Files On-Demand? If your PC is running out of storage space, you may notice slower performance or trouble installing Windows updates. Freeing up space can help your device run better and stay secure. Below are several easy ways to free up space in Windows. Try them in order—after each step, check to see if you’ve freed up enough space before moving on to the next one. Windows 11 Windows 10 To check the total disk space left on your Windows 11 device, select File Explorer from the taskbar, and then select This PC on the left. The available space on your drive will appear under Devices and drives . Note If you follow the steps below and continue to have trouble updating Windows because of low disk space, resetting or reinstalling Windows might help. For more info, see Reinstall Windows . If you're getting a Low Disk Space error because of a full Temp folder If you used Cleanup recommendations to free up space on your device and then see a Low Disk Space error, it’s possible that your Temp folder is quickly filling up with application (.appx) files that are used by Microsoft Store. To fix this problem, you’ll need to reset the Store, clear the Store cache, and run the Windows Update troubleshooter: To reset Microsoft Store, select Start > Settings > System > Troubleshoot > Other troubleshooters , then next to Windows Store Apps , select Run . To clear the Microsoft Store cache, press the Windows Logo Key + R to open the Run dialog box, then type wsreset.exe and select OK . A blank Command Prompt window will open, and after about ten seconds the window will close and the Store will open automatically. To reset Windows Update, select Start > Settings > System > Troubleshoot > Other troubleshooters , then next to Windows Update , select Run . Restart your computer and see if you are still experiencing the issue. Free up space with Storage Sense Storage Sense can automatically free up drive space for you by getting rid of items that you don't need, like temporary files and items in your Recycle Bin. Tip Download the Microsoft PC Assist app to clean up unnecessary files and free up storage in a few steps. For more info, see Manage drive space with Storage Sense . Free up space with Cleanup recommendations If you don't want to use Storage Sense, Cleanup recommendations can help you identify and clean up temporary files and system files from your device. Select Start > Settings > System > Storage > Cleanup recommendations . Review each of the categories, including Temporary files , Large or unused files , Files synced to the cloud , and Unused apps , and select the items you'd like to remove. Windows will suggest files for you and show the amount of space you'll save when you remove those items. After you've selected items to remove, select the Clean up button for each section. Note If it’s been fewer than 10 days since you upgraded Windows, your previous version of Windows will be listed as a system file you can delete. If you need to free up drive space, you can delete it, but keep in mind that you'll be deleting your Windows.old folder, which contains files that give you the option to go back to your previous version of Windows. If you delete your previous version of Windows, this can't be undone, and you won't be able to go back to your previous version of Windows. Use external storage to install the latest Windows update Windows may indicate that it needs more space to get the latest Windows feature update. You can use an external storage device to help you complete the update. To learn more, see Get more space with external storage . Delete personal files or move them to an external storage device Personal files such as videos, music, photos, and documents can take up a lot of space on your device. To see which files are using the most space: Select File Explorer from the taskbar and find the files you want to move. Under This PC in the menu on the left, select a folder to see what files are saved in it. The Videos , Music , Pictures , and Downloads folders usually contain the largest files that you’ve saved to your device. To see the size of the files in a folder, select View from ",
+    "diagnostics": [
+      {
+        "kind": "network",
+        "level": "error",
+        "message": "GET net::ERR_CACHE_MISS",
+        "url": "https://support.microsoft.com/css/fonts/support-icons/mdl2/latest_v4_71.woff2"
+      },
+      {
+        "kind": "network",
+        "level": "error",
+        "message": "GET net::ERR_CACHE_MISS",
+        "url": "https://support.microsoft.com/css/fonts/support-icons/fluent/latest_v2_11.woff2"
+      },
+      {
+        "kind": "console",
+        "level": "info",
+        "message": "UHF: URL telemetry redaction is not registered. The host must call window.registerUhfTelemetryRedaction() after 1DS initialization and before sending events.",
+        "url": "https://support.microsoft.com/lib/uhf-selfhost/dist/uhf.selfhost.js"
+      },
+      {
+        "kind": "network",
+        "level": "error",
+        "message": "GET net::ERR_CACHE_MISS",
+        "url": "https://support.microsoft.com/lib/uhf-selfhost/dist/assets/fabricmdl2icons-3.70-eCrzD4JC.woff"
+      },
+      {
+        "kind": "console",
+        "level": "warning",
+        "message": "An iframe which has both allow-scripts and allow-same-origin for its sandbox attribute can escape its sandboxing.",
+        "url": "https://support.microsoft.com/lib/uhf-selfhost/dist/uhf.selfhost.js"
+      },
+      {
+        "kind": "console",
+        "level": "info",
+        "message": "true",
+        "url": "https://login.live.com/Me.htm"
+      },
+      {
+        "kind": "console",
+        "level": "info",
+        "message": "Storage access: true",
+        "url": "https://login.live.com/Me.htm"
+      },
+      {
+        "kind": "console",
+        "level": "warning",
+        "message": "An iframe which has both allow-scripts and allow-same-origin for its sandbox attribute can escape its sandboxing.",
+        "url": "https://support.microsoft.com/en-us/silentsigninhandler"
+      }
+    ],
+    "truncated": false
+  },
+  {
+    "requestedUrl": "https://www.w3.org/WAI/WCAG22/Understanding/reflow.html",
+    "tabId": "d64e7d07-a0dd-46c4-be8a-63176dd3a3a5",
+    "title": "Understanding Success Criterion 1.4.10: Reflow | WAI | W3C",
+    "url": "https://www.w3.org/WAI/WCAG22/Understanding/reflow.html",
+    "text": "WCAG 2.2 Understanding Docs Informative explanations, not required to meet WCAG About WCAG Understanding Docs All Understanding Docs Guideline: Distinguishable Previous SC: Images of Text (No Exception) Next SC: Non-text Contrast Page Contents In Brief Success Criterion Intent Basic text reflow Reflowing websites and web applications Why specifically 320px and 256px? Overlap with other success criteria Examples Related Resources Techniques Glossary Test Rules Understanding SC 1.4.10 Reflow (Level AA) In Brief Goal Content can be enlarged without increasing line length. What to do Make lines of text reflow within the viewport. Why it's important People who need bigger text find it difficult if they must scroll to read long lines. Success Criterion (SC) Content can be presented without loss of information or functionality, and without requiring scrolling in two dimensions for: Vertical scrolling content at a width equivalent to 320 CSS pixels ; Horizontal scrolling content at a height equivalent to 256 CSS pixels . Except for parts of the content which require two-dimensional layout for usage or meaning. Note 1 320 CSS pixels is equivalent to a starting viewport width of 1280 CSS pixels wide at 400% zoom. For web content which is designed to scroll horizontally (e.g., with vertical text), 256 CSS pixels is equivalent to a starting viewport height of 1024 CSS pixels at 400% zoom. Note 2 Examples of content which requires two-dimensional layout are images required for understanding (such as maps and diagrams), video, games, presentations, data tables (not individual cells), and interfaces where it is necessary to keep toolbars in view while manipulating content. It is acceptable to provide two-dimensional scrolling for such parts of the content. Intent The intent of this success criterion is to let users enlarge text and other related content without having to scroll in two dimensions to read. When lines of text extend beyond the edge of a viewport , users will be forced to scroll back-and-forth to read line by line. This can cause them to lose their place and can significantly increase both physical and cognitive effort. Therefore, most sections of content are expected to reflow within the appropriate sizing requirement defined by this success criterion. A section of content that requires two-dimensional layout for understanding or functionality, such as a table or map, has an exception to this success criterion. However, sections of content within the two-dimensional layout, such as each cell within a table, would still need to meet this success criterion. Although there is an exception for sections of content that require two-dimensional layout for understanding or functionality, authors can improve the user's experience by making efforts to reduce scrolling for that type of content. Basic text reflow The most basic form of reflow occurs on a text-only page. By default, a long line of text will wrap to fit within the available viewport. For text written in left-to-right (LTR) and right-to-left (RTL) horizontal languages, it will wrap within the width of the viewport. For languages that are written vertically, the text will wrap within the height of the viewport. Figure 1. For pages written in a language where one typically vertically scrolls the page to read (such as English), it is not desired to also need to scroll horizontally back-and-forth to read lines of text. Similarly, users reading content written in a language where one scrolls horizontally to read (such as traditional Chinese or Japanese) it is not desired to also need to vertically scroll back-and-forth to read. Users who need to enlarge (zoom) text to read it benefit significantly when it reflows. Regardless of the size of the text, it continues to wrap within the visible viewport. A whole line of text is visible, making it easier for the eye to track from the end of one line to the start of the next. Users only need to scroll in the direction of reading to read additional lines of text. Figure 2. As text is resized, the words wrap so that the text lines do not exceed the viewport. (This quick demo to 200% is not intended to illustrate a test for conformance.) This criterion requires non-excepted sections of content that are written in horizontal languages reflow when narrowed to a width equivalent to 320 CSS pixels. Similarly, sections of content that are written in vertical languages (which are not as commonly used on the web and so will be used much l",
+    "diagnostics": [
+      {
+        "kind": "network",
+        "level": "error",
+        "message": "GET net::ERR_CACHE_MISS",
+        "url": "https://www.w3.org/WAI/assets/fonts/notosans/notosans-bold.woff2"
+      },
+      {
+        "kind": "network",
+        "level": "error",
+        "message": "GET net::ERR_CACHE_MISS",
+        "url": "https://www.w3.org/WAI/assets/fonts/notosans/notosans-regular.woff2"
+      },
+      {
+        "kind": "network",
+        "level": "error",
+        "message": "GET net::ERR_CACHE_MISS",
+        "url": "https://www.w3.org/WAI/assets/fonts/notosans/notosans-italic.woff2"
+      },
+      {
+        "kind": "network",
+        "level": "error",
+        "message": "GET net::ERR_CACHE_MISS",
+        "url": "https://www.w3.org/WAI/assets/fonts/notosansmono/notosansmono-regular.woff2"
+      }
+    ],
+    "truncated": true
+  }
+]

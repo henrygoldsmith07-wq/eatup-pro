@@ -1,0 +1,146 @@
+{
+  "round": 38,
+  "capturedAt": "2026-12-19T03:10:47Z",
+  "journey": "Real app.html and static/app.js served by scratch-round38/fixture-server.js with in-memory scan, preview and cleanup responses. The actual Scan Drive, quick action, review and confirmation controls were used for zero, failure, success and zero-byte journeys. Positive-skip and empty-neutral rendering were additionally exercised through the page's displayCleanupResults function with controlled receipts. No real backend, disk scan, cleanup, Recycle Bin operation or user file was used.",
+  "before": {
+    "server": "http://127.0.0.1:4343/app.html",
+    "source": "scratch-round38/app-before.js and app-before.html",
+    "zero": {
+      "title": "Nothing was removed",
+      "intro": "No files were reported as moved. Review the details below.",
+      "amount": "0 GB",
+      "iconColor": "rgb(34, 197, 94)",
+      "iconPath": "M5 13l4 4L19 7",
+      "panelBackground": "linear-gradient(to right bottom, rgb(34, 197, 94), rgb(5, 150, 105))",
+      "panelLabel": "Space Freed",
+      "screenshot": "desktop-before-zero.png"
+    },
+    "failure": {
+      "title": "Cleanup finished with failures",
+      "amount": "1.0 GB",
+      "iconColor": "rgb(34, 197, 94)",
+      "iconPath": "M5 13l4 4L19 7",
+      "panelBackground": "linear-gradient(to right bottom, rgb(34, 197, 94), rgb(5, 150, 105))",
+      "panelLabel": "Space Freed",
+      "screenshot": "desktop-before-failure.png"
+    }
+  },
+  "after": {
+    "server": "http://127.0.0.1:4344/app.html",
+    "source": "repo app.html and static/app.js",
+    "zeroWithSkip": {
+      "title": "Nothing was removed",
+      "tone": "warning",
+      "iconColor": "rgb(217, 119, 6)",
+      "iconPath": "M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z",
+      "panelBackgroundColor": "rgb(180, 83, 9)",
+      "panelLabel": "No space freed",
+      "scrollWidth": 1265,
+      "innerWidth": 1280,
+      "activeElement": "resultsTitle",
+      "screenshot": "desktop-after-zero.png"
+    },
+    "failure": {
+      "title": "Cleanup finished with failures",
+      "tone": "failure",
+      "iconColor": "rgb(220, 38, 38)",
+      "panelBackgroundColor": "rgb(185, 28, 28)",
+      "panelLabel": "Space freed with failures",
+      "scrollWidth": 1265,
+      "innerWidth": 1280,
+      "activeElement": "resultsTitle",
+      "screenshot": "desktop-after-failure.png"
+    },
+    "successLight": {
+      "title": "Cleanup Complete!",
+      "tone": "success",
+      "dark": false,
+      "iconColor": "rgb(21, 128, 61)",
+      "iconPath": "M5 13l4 4L19 7",
+      "panelBackground": "linear-gradient(to right bottom, rgb(21, 128, 61), rgb(6, 95, 70))",
+      "panelLabel": "Space Freed",
+      "amount": "2.0 GB",
+      "scrollWidth": 1265,
+      "innerWidth": 1280,
+      "activeElement": "resultsTitle",
+      "screenshot": "desktop-after-success-light.png"
+    },
+    "successDarkAfterThemeToggle": {
+      "title": "Cleanup Complete!",
+      "tone": "success",
+      "dark": true,
+      "iconColor": "rgb(34, 197, 94)",
+      "panelBackground": "linear-gradient(to right bottom, rgb(21, 128, 61), rgb(6, 95, 70))",
+      "panelLabel": "Space Freed",
+      "scrollWidth": 1265,
+      "innerWidth": 1280,
+      "activeElement": "themeToggle",
+      "screenshot": "desktop-after-success-dark.png"
+    },
+    "zeroByte": {
+      "title": "Cleanup finished",
+      "tone": "neutral",
+      "iconColor": "rgb(148, 163, 184)",
+      "panelBackgroundColor": "rgb(71, 85, 105)",
+      "panelLabel": "No measurable space freed",
+      "screenshot": "desktop-after-zero-byte.png"
+    },
+    "phoneZeroByte": {
+      "innerWidth": 375,
+      "scrollWidth": 360,
+      "bodyScrollWidth": 360,
+      "panelLeft": 24,
+      "panelRight": 336,
+      "panelWidth": 312,
+      "reducedMotion": true,
+      "activeElement": "resultsTitle",
+      "screenshot": "phone-after-zero-byte.png"
+    },
+    "phoneSkip": {
+      "title": "Cleanup finished with skips",
+      "tone": "warning",
+      "iconColor": "rgb(217, 119, 6)",
+      "panelColor": "rgb(180, 83, 9)",
+      "panelLabel": "Space freed with skips",
+      "innerWidth": 375,
+      "scrollWidth": 360,
+      "screenshot": "phone-after-skip.png",
+      "note": "The first immediate computed-style read caught the prior panel color during the DOM update; a settled re-read returned the amber values recorded here and the screenshot shows the same state."
+    },
+    "phoneEmpty": {
+      "title": "Nothing was removed",
+      "tone": "neutral",
+      "iconColor": "rgb(148, 163, 184)",
+      "panelColor": "rgb(71, 85, 105)",
+      "panelLabel": "No space freed",
+      "innerWidth": 375,
+      "scrollWidth": 360,
+      "activeElement": "resultsTitle",
+      "screenshot": "phone-after-empty.png"
+    }
+  },
+  "checks": {
+    "focused": "tests/ui_app_result_states_test.js: 44 checks passed",
+    "preFixControl": "Same final test against saved pre-fix JS/HTML/CSS exited 1 at positive clean run uses the success tone (actual undefined, expected success).",
+    "allSuites": "25 suites passed, 0 failed; 1052 UI checks plus 181 CSS utility classes (1233 combined).",
+    "syntax": "node --check passed for static/app.js, every UI/CSS test and the fixture helpers.",
+    "diff": "git diff --check passed; round-only diffs are source-round.diff, html-round.diff and css-round.diff."
+  },
+  "contrastSpotCheck": {
+    "method": "WCAG relative-luminance calculation on the exact hex colors used by the result panel and icon; this is a spot check, not a full page audit.",
+    "whiteOnWarningPanel": 5.02,
+    "whiteOnFailurePanel": 6.47,
+    "whiteOnNeutralPanel": 7.58,
+    "whiteOnOldSuccessGreen": 2.28,
+    "whiteOnOldSuccessEmerald": 3.77,
+    "whiteOnNewSuccessGreen700": 5.02,
+    "whiteOnNewSuccessEmerald800": 7.68,
+    "warningIconOnWhite": 3.19,
+    "failureIconOnWhite": 4.83,
+    "neutralIconOnWhite": 4.76,
+    "neutralDarkIconOnDark": 7.77,
+    "successLightIconOnWhite": 5.02,
+    "successDarkIconOnDark": 8.74
+  },
+  "limits": "No real backend, real disk scan, real Recycle Bin deletion, screen-reader software, real device, no-script rendering, full page computed contrast audit or performance measurement ran. No motion or haptics changed. Inspicado remained unavailable as recorded in research.md."
+}

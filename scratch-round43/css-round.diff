@@ -1,0 +1,20 @@
+--- a/static/app.css
++++ b/static/app.css
+@@ -134,3 +134,17 @@
+     #storageMap .treemap-label,
+     #storageMap .treemap-item > div:last-child { display: none; }
+ }
++
++/* Category names and sizes come from scan data. Let the heading wrap and
++   allow long unbroken names to shrink instead of widening the phone page.
++   The full text remains in the DOM; no labels are truncated. */
++#categoryBars > div > div:first-child { flex-wrap: wrap; row-gap: .25rem; }
++#categoryBars > div > div:first-child > div:first-child { min-width: 0; }
++#categoryBars > div > div:first-child > div:first-child > span:last-child {
++    min-width: 0;
++    overflow-wrap: anywhere;
++}
++#categoryBars > div > div:first-child > span:last-child {
++    min-width: 0;
++    overflow-wrap: anywhere;
++}

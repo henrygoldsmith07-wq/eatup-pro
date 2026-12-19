@@ -1,0 +1,10 @@
+{
+  "observedDuring": "Round 33, after the accessible-name capture at 2026-12-19T01:57:23Z and before the focus-fix source capture at 2026-12-19T01:58:44Z",
+  "journey": "phone fixture, keyboard Enter on accessible name Unprotect D:\\important folder",
+  "status": "Unprotected D:\\important folder.",
+  "remainingRows": ["C:\\keep\nUnprotect"],
+  "remainingButtonName": "Unprotect C:\\keep",
+  "activeElement": "BODY",
+  "requests": ["/api/v1/exclusions", "/api/v1/exclusions/remove"],
+  "note": "Controlled in-memory fixture only; no real protected path or user file was changed."
+}

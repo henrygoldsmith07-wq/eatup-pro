@@ -1,0 +1,48 @@
+{
+  "round": 37,
+  "capturedAt": "2026-12-19T02:57:22Z",
+  "journey": "Real app.html + selectable app.js against in-memory fixture API on 127.0.0.1:4342. Scan Drive, type D:/Projects, Start scan, fixture scan completion. No real backend, disk scan, cleanup, Recycle Bin operation or user file used.",
+  "fixtureCategories": "Full live-backend set in cleaner.py order: Applications 45, Videos 30, Documents 20, Images 15, Music 10, Downloads 8, System 6, Temporary 2, Other 0.5 (GB)",
+  "before": {
+    "appJs": "scratch-round37/app-before.js (pre-fix)",
+    "heading": "Usage for D:/Projects",
+    "total": "136.5 GB used",
+    "barCount": 9,
+    "bars": [
+      { "icon": "💿", "name": "Applications", "pct": "33.0% (45.00 GB)" },
+      { "icon": "🎬", "name": "Videos", "pct": "22.0% (30.00 GB)" },
+      { "icon": "📄", "name": "Documents", "pct": "14.7% (20.00 GB)" },
+      { "icon": "🖼️", "name": "Images", "pct": "11.0% (15.00 GB)" },
+      { "icon": "🎵", "name": "Music", "pct": "7.3% (10.00 GB)" },
+      { "icon": "📥", "name": "Downloads", "pct": "5.9% (8.00 GB)" },
+      { "icon": "⚙️", "name": "System", "pct": "4.4% (6.00 GB)" },
+      { "icon": "📦", "name": "Temporary", "pct": "1.5% (2.00 GB)", "wrong": "positional index 7 gave Other's box; Temporary had no icon of its own" },
+      { "icon": "💿", "name": "Other", "pct": "0.4% (512.0 MB)", "wrong": "positional index 8 wrapped to icons[0], the Applications disc; two rows showed the disc" }
+    ],
+    "screenshots": ["desktop-before.png", "desktop-before-bars.png"]
+  },
+  "after": {
+    "appJs": "static/app.js (fixed, name-keyed categoryIcons map)",
+    "heading": "Usage for D:/Projects",
+    "total": "136.5 GB used",
+    "barCount": 9,
+    "bars": [
+      { "icon": "💿", "name": "Applications", "pct": "33.0% (45.00 GB)" },
+      { "icon": "🎬", "name": "Videos", "pct": "22.0% (30.00 GB)" },
+      { "icon": "📄", "name": "Documents", "pct": "14.7% (20.00 GB)" },
+      { "icon": "🖼️", "name": "Images", "pct": "11.0% (15.00 GB)" },
+      { "icon": "🎵", "name": "Music", "pct": "7.3% (10.00 GB)" },
+      { "icon": "📥", "name": "Downloads", "pct": "5.9% (8.00 GB)" },
+      { "icon": "⚙️", "name": "System", "pct": "4.4% (6.00 GB)" },
+      { "icon": "🗑️", "name": "Temporary", "pct": "1.5% (2.00 GB)", "note": "matches the wastebasket the File Cleanup screen already uses for Temporary Files" },
+      { "icon": "📦", "name": "Other", "pct": "0.4% (512.0 MB)" }
+    ],
+    "screenshots": ["desktop-after.png", "desktop-after-bars.png"]
+  },
+  "vmTest": {
+    "file": "tests/ui_app_category_icons_test.js",
+    "checks": 38,
+    "againstPreFixSource": "FAILS at first mismatch: Temporary got 📦, expected 🗑️ (scratch-round37/before-icons.log)",
+    "againstFixedSource": "PASS (scratch-round37/after-icons.log)"
+  }
+}

@@ -1,0 +1,14 @@
+diff --git a/static/app.css b/static/app.css
+--- a/static/app.css
++++ b/static/app.css
+@@ -53,3 +53,10 @@
+             .cleanup-preview-actions { flex-direction: row; justify-content: space-between; align-items: center; }
+             .cleanup-preview-buttons { flex-direction: row; }
+         }
++        /* The compiled Tailwind build in static/tailwind.css predates the
++           py-1 utility used by the protected-paths Unprotect button, so the
++           class had no rule and the button rendered 22 px tall with no
++           vertical padding. Mirror the utility's exact value here until the
++           stylesheet is rebuilt; tests/css_utility_coverage_test.js fails if
++           any referenced class loses its rule again. */
++        .py-1 { padding-top: .25rem; padding-bottom: .25rem; }

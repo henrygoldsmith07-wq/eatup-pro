@@ -1,0 +1,54 @@
+--- scratch-round36/app-before.js	2026-12-19 02:38:45.065498200 +0000
++++ static/app.js	2026-12-19 02:39:21.736616800 +0000
+@@ -116,10 +116,12 @@
+                 driveHeading.textContent = `Usage for ${drive}`;
+             }
+             
+-            // Update storage totals
+-            document.getElementById('totalUsed').textContent = `${results.total_used_gb ? results.total_used_gb.toFixed(1) : '--'} GB used`;
++            // Update storage totals. Validation guarantees these are
++            // non-negative finite numbers, so render them honestly even when
++            // zero: a falsy check would show '--' for a legitimate empty scan.
++            document.getElementById('totalUsed').textContent = `${results.total_used_gb.toFixed(1)} GB used`;
+             const ofTotal = document.querySelector('#storageResults .glass-nav p.text-sm');
+-            if (ofTotal && results.total_space_gb) {
++            if (ofTotal) {
+                 ofTotal.textContent = `of ${results.total_space_gb.toFixed(1)} GB total`;
+             }
+             const freeUp = document.querySelector('#storageResults .bg-gradient-to-br p strong');
+@@ -133,10 +135,14 @@
+             // The new scan replaces every tile, so details shown for a
+             // previous scan's tile must not linger under the new map.
+             const detailsLine = document.getElementById('categoryDetails');
+-            if (detailsLine) detailsLine.textContent = CATEGORY_DETAILS_HINT;
+-            
++            const catKeys = results.categories ? Object.keys(results.categories) : [];
++            if (detailsLine) {
++                detailsLine.textContent = catKeys.length
++                    ? CATEGORY_DETAILS_HINT
++                    : 'No storage categories were found in this scan. The selected location may be empty.';
++            }
++
+             if (results.categories) {
+-                const catKeys = Object.keys(results.categories);
+                 const catValues = Object.values(results.categories);
+                 
+                 const largest = Math.max(...catValues, 1);
+@@ -200,7 +206,16 @@
+             container.innerHTML = '';
+             
+             const total = Object.values(categories).reduce((a, b) => a + b, 0);
+-            if (total === 0) return;
++            if (total === 0) {
++                // An empty or zeroed scan is a real result, not a missing one.
++                // Say so in plain words instead of leaving a blank panel that
++                // reads as broken or still loading.
++                const empty = document.createElement('p');
++                empty.className = 'text-sm text-neutral-500';
++                empty.textContent = 'No category data in this scan. The selected location may be empty.';
++                container.appendChild(empty);
++                return;
++            }
+             
+             const catNames = ['Applications', 'Videos', 'Documents', 'Images', 'Music', 'Downloads', 'System', 'Other'];
+             const icons = ['💿', '🎬', '📄', '🖼️', '🎵', '📥', '⚙️', '📦'];

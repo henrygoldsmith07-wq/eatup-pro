@@ -1,0 +1,19 @@
+--- /c/Users/rober/OpenBot/Agents/agent-0e189f92-1cdf-4c0b-81c7-0204ec5fea23/eatup-pro/scratch-round32/app-before.js	2026-12-19 01:45:41.449841400 +0000
++++ /c/Users/rober/OpenBot/Agents/agent-0e189f92-1cdf-4c0b-81c7-0204ec5fea23/eatup-pro/static/app.js	2026-12-19 01:46:20.357101200 +0000
+@@ -235,11 +235,14 @@
+         // Show category details in the live region under the storage map.
+         // The old alert() blocked the page and moved focus outside the app;
+         // an in-page status region is announced politely and keeps focus on
+-        // the tile the user activated.
++        // the tile the user activated. A storage category is not necessarily
++        // a cleanup candidate, so keep this view informational and point to
++        // the existing review flow instead of promising cleanup.
+         function showCategoryDetails(category, size) {
+             const details = document.getElementById('categoryDetails');
+             if (!details) return;
+-            details.textContent = `${category} files: ${formatSize(size)}. This category could be cleaned up.`;
++            details.textContent = `${category} files: ${formatSize(size)}. ` +
++                'This details view only shows storage information. Use the Cleanup screen to review files before anything moves to the Recycle Bin.';
+         }
+         
+         // Prepare cleanup categories based on scan results

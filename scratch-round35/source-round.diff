@@ -1,0 +1,14 @@
+--- scratch-round35/app-before.js	2026-12-19 02:27:38.207595000 +0000
++++ static/app.js	2026-12-19 02:30:56.937300600 +0000
+@@ -1345,6 +1345,11 @@
+             items.forEach(item => {
+                 const line = document.createElement('p');
+                 line.className = 'text-sm text-neutral-600 dark:text-neutral-400';
++                // API-derived paths and reasons can be long unbroken tokens
++                // (deep folder names). Wrap anywhere so the review dialog never
++                // scrolls sideways and every path stays readable before
++                // confirmation, matching the #scanStatus rule in app.css.
++                line.style.overflowWrap = 'anywhere';
+                 line.textContent = describe(item);
+                 container.appendChild(line);
+             });

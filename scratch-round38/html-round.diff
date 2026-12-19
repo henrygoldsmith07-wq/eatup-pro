@@ -1,0 +1,26 @@
+--- /c/Users/rober/OpenBot/Agents/agent-0e189f92-1cdf-4c0b-81c7-0204ec5fea23/eatup-pro/scratch-round38/app-before.html	2026-12-19 03:02:02.176324700 +0000
++++ /c/Users/rober/OpenBot/Agents/agent-0e189f92-1cdf-4c0b-81c7-0204ec5fea23/eatup-pro/app.html	2026-12-19 03:06:38.551750800 +0000
+@@ -175,18 +175,18 @@
+         </section>
+ 
+         <!-- Results Section -->
+-        <section id="results-section" class="max-w-7xl mx-auto hidden reveal active">
++        <section id="results-section" data-result-tone="success" class="max-w-7xl mx-auto hidden reveal active">
+             <div class="text-center mb-8">
+-                <div class="w-20 h-20 bg-green-500/20 rounded-full flex items-center justify-center mx-auto mb-4">
+-                    <svg class="w-12 h-12 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
++                <div id="resultsIcon" aria-hidden="true" class="w-20 h-20 bg-green-500/20 rounded-full flex items-center justify-center mx-auto mb-4">
++                    <svg class="w-12 h-12 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path id="resultsIconPath" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                 </div>
+                 <h1 id="resultsTitle" tabindex="-1" class="text-3xl md:text-4xl font-bold mb-2">Cleanup Complete!</h1>
+                 <p id="resultsIntro" class="text-neutral-600 dark:text-neutral-400">Successfully freed up space on your drive</p>
+             </div>
+             
+-            <div class="bg-gradient-to-br from-green-500 to-emerald-600 rounded-2xl p-8 text-white mb-8">
++            <div id="resultsAmountPanel" class="bg-gradient-to-br from-green-500 to-emerald-600 rounded-2xl p-8 text-white mb-8">
+                 <div class="text-center">
+-                    <p class="text-sm opacity-90 mb-2">Space Freed</p>
++                    <p id="resultsAmountLabel" class="text-sm opacity-90 mb-2">Space Freed</p>
+                     <p class="text-6xl font-bold mb-4" id="freedAmount">0 GB</p>
+                     <p class="text-lg opacity-90" id="freedMessage">Your disk has more breathing room now!</p>
+                 </div>

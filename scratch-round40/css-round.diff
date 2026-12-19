@@ -1,0 +1,13 @@
+diff --git a/scratch-round40/app-before.css b/static/app.css
+index fde63df..d5c87d3 100644
+--- a/scratch-round40/app-before.css
++++ b/static/app.css
+@@ -94,3 +94,8 @@
+         #reviewCleanupButton.bg-green-500:hover { background-color: #166534; }
+         #confirmCleanupButton.bg-red-500 { background-color: #dc2626; }
+         #confirmCleanupButton.bg-red-500:hover { background-color: #b91c1c; }
++        /* Result secondary text stays fully opaque: at 0.9 opacity the
++           success gradient start measured 4.385:1 and warning panels
++           4.382:1, below the 4.5:1 normal-text minimum. Full opacity
++           measures at least 5.016:1 on every current result tone. */
++        #resultsAmountLabel, #freedMessage { opacity: 1; }

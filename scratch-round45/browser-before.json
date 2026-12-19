@@ -1,0 +1,32 @@
+{
+  "round": 45,
+  "date": "2026-12-19",
+  "fixture": "Controlled in-memory scan response on the real local app.html, static/app.js and static/app.css; no backend, disk scan, user file or Recycle Bin operation.",
+  "viewport": "1280x900 custom viewport, reduced-motion emulation on",
+  "inputPreserved": "D:/Projects",
+  "notes": "The first baseline attempt caught theme/dialog transitions and a zero-width bar; those readings were discarded. This file contains only the fresh-reload run with condition waits for the expected track color, open dialog, visible idle bar and indeterminate animation. Running-width samples were not used because the width transition had not settled; color and ratio readings were valid.",
+  "results": [
+    {
+      "theme": "light",
+      "track": "rgb(229, 229, 229)",
+      "categoryFill": "rgb(59, 130, 246)",
+      "categoryRatio": 2.9196853382624113,
+      "scanIdleFill": "rgb(59, 130, 246)",
+      "scanIdleRatio": 2.9196853382624113,
+      "scanRunningImage": "linear-gradient(90deg, rgb(59, 130, 246), rgb(147, 197, 253), rgb(59, 130, 246))",
+      "scanRunningStopRatios": [2.9196853382624113, 1.4315216291521862, 2.9196853382624113],
+      "scanRunningAnimation": "scan-indeterminate"
+    },
+    {
+      "theme": "dark",
+      "track": "rgb(64, 64, 64)",
+      "categoryFill": "rgb(59, 130, 246)",
+      "categoryRatio": 2.81910179929835,
+      "scanIdleFill": "rgb(59, 130, 246)",
+      "scanIdleRatio": 2.81910179929835,
+      "scanRunningImage": "linear-gradient(90deg, rgb(59, 130, 246), rgb(147, 197, 253), rgb(59, 130, 246))",
+      "scanRunningStopRatios": [2.81910179929835, 5.749749094154653, 2.81910179929835],
+      "scanRunningAnimation": "scan-indeterminate"
+    }
+  ]
+}

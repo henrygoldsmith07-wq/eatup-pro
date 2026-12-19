@@ -1,0 +1,13 @@
+--- /c/Users/rober/OpenBot/Agents/agent-0e189f92-1cdf-4c0b-81c7-0204ec5fea23/eatup-pro/scratch-round32/dialogs-before.js	2026-12-19 01:45:41.509517200 +0000
++++ /c/Users/rober/OpenBot/Agents/agent-0e189f92-1cdf-4c0b-81c7-0204ec5fea23/eatup-pro/tests/ui_app_dialogs_test.js	2026-12-19 01:46:20.366096400 +0000
+@@ -142,8 +142,8 @@
+         sandbox.showCategoryDetails('Documents', 18);
+         assert.strictEqual(
+             get('categoryDetails').textContent,
+-            'Documents files: 18.00 GB. This category could be cleaned up.',
+-            'details region gets the full sentence'
++            'Documents files: 18.00 GB. This details view only shows storage information. Use the Cleanup screen to review files before anything moves to the Recycle Bin.',
++            'details region separates storage information from the cleanup review'
+         );
+     }
+ 
