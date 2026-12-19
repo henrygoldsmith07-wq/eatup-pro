@@ -1,0 +1,25 @@
+{
+  "fixture": "Controlled in-memory scan data on the real local page; no backend, user files or Recycle Bin operation",
+  "fileSize": {
+    "light": {
+      "color": "rgb(59, 130, 246)",
+      "background": "rgb(250, 250, 250)",
+      "fontSize": "16px",
+      "fontWeight": "700",
+      "ratio": 3.523686244371461
+    },
+    "dark": {
+      "color": "rgb(59, 130, 246)",
+      "background": "rgb(23, 23, 23)",
+      "fontSize": "16px",
+      "fontWeight": "700",
+      "ratio": 4.874475822872437
+    }
+  },
+  "mapAudit": {
+    "whiteLabelRatioRange": [2.2786093403477246, 4.466894269549531],
+    "indigoSizeRatioAtOpacity09": 4.392320361176935,
+    "smallTileHeightPxApprox": 14.2,
+    "status": "Deferred for a separate label-layout and owner color decision"
+  }
+}

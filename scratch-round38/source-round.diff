@@ -1,0 +1,55 @@
+--- /c/Users/rober/OpenBot/Agents/agent-0e189f92-1cdf-4c0b-81c7-0204ec5fea23/eatup-pro/scratch-round38/app-before.js	2026-12-19 03:02:01.799924400 +0000
++++ /c/Users/rober/OpenBot/Agents/agent-0e189f92-1cdf-4c0b-81c7-0204ec5fea23/eatup-pro/static/app.js	2026-12-19 03:06:28.641723100 +0000
+@@ -1216,6 +1216,25 @@
+             }
+         }
+         
++        // Keep the result icon, amount label and panel tone aligned with the
++        // outcome words. The shape and text reinforce the color, so a zero or
++        // partial result never relies on a green check alone.
++        const RESULT_ICON_PATHS = {
++            success: 'M5 13l4 4L19 7',
++            warning: 'M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z',
++            failure: 'M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z',
++            neutral: 'M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z',
++        };
++
++        function setCleanupResultVisual(tone, label) {
++            const section = document.getElementById('results-section');
++            if (section) section.setAttribute('data-result-tone', tone);
++            const iconPath = document.getElementById('resultsIconPath');
++            if (iconPath) iconPath.setAttribute('d', RESULT_ICON_PATHS[tone] || RESULT_ICON_PATHS.neutral);
++            const amountLabel = document.getElementById('resultsAmountLabel');
++            if (amountLabel) amountLabel.textContent = label;
++        }
++
+         // Display cleanup results and the itemised receipt from validated runs.
+         // The numeric MB argument and its existing two-argument callers remain
+         // supported; the receipt is additive and uses only validated API data.
+@@ -1306,6 +1325,26 @@
+                 if (message) message.textContent = 'Your disk has more breathing room now!';
+                 if (amount) amount.textContent = `${spaceFreedGB.toFixed(1)} GB`;
+             }
++            // Derive the visual state from the same outcome facts as the
++            // wording above. Positive clean runs keep the original success
++            // treatment; exceptions and zero totals get a distinct shape,
++            // label and panel treatment instead of the static green check.
++            const resultTone = spaceFreedGB <= 0
++                ? (hasExceptions ? 'warning' : 'neutral')
++                : failureCount > 0
++                    ? 'failure'
++                    : skipCount > 0
++                        ? 'warning'
++                        : 'success';
++            const resultLabel = spaceFreedGB <= 0
++                ? (movedCount > 0 ? 'No measurable space freed' : 'No space freed')
++                : failureCount > 0
++                    ? 'Space freed with failures'
++                    : skipCount > 0
++                        ? 'Space freed with skips'
++                        : 'Space Freed';
++            setCleanupResultVisual(resultTone, resultLabel);
++
+             // Land focus on the outcome heading: the control that started the
+             // run is hidden now, and keyboard users should not lose their place.
+             if (title) title.focus();

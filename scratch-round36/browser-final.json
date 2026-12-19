@@ -1,0 +1,41 @@
+{
+  "round": 36,
+  "date": "2026-12-19T02:46:00Z",
+  "fixture": "http://127.0.0.1:4341 (in-memory API, zeroed scan for empty folder D:/Empty)",
+  "before": {
+    "source": "scratch-round36/app-before.js",
+    "totalUsed": "-- GB used",
+    "ofTotal": "of -- GB total",
+    "categoryDetails": "Select a category tile (click, or Tab to it and press Enter) for details.",
+    "barsChildCount": 0,
+    "barsText": "",
+    "treemapTiles": 0,
+    "driveHeading": "Usage for D:/Empty",
+    "screenshot": "scratch-round36/desktop-before.png"
+  },
+  "after": {
+    "source": "static/app.js (fixed)",
+    "totalUsed": "0.0 GB used",
+    "ofTotal": "of 0.0 GB total",
+    "categoryDetails": "No storage categories were found in this scan. The selected location may be empty.",
+    "barsChildCount": 1,
+    "barsText": "No category data in this scan. The selected location may be empty.",
+    "treemapTiles": 0,
+    "driveHeading": "Usage for D:/Empty",
+    "hasSidewaysScroll": false,
+    "viewport": { "w": 1280, "h": 900 },
+    "screenshot": "scratch-round36/desktop-after.png"
+  },
+  "vmTest": {
+    "file": "tests/ui_app_scan_zero_test.js",
+    "checks": 16,
+    "preFixResult": "FAIL (exit 1): zero total_used_gb renders as 0.0 GB used, not --",
+    "postFixResult": "PASS (exit 0): OK - 16 checks passed"
+  },
+  "allSuites": {
+    "passed": 23,
+    "failed": 0,
+    "totalChecks": 970
+  },
+  "limits": "No real backend, disk scan, Recycle Bin operation, or user file. No phone-width viewport available in this browser session; VM tests cover behavior. No screen reader, real device, or computed contrast audit."
+}

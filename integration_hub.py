@@ -10,9 +10,11 @@ from dataclasses import dataclass, field
 from enum import Enum
 import os
 import json
+import shutil
 import asyncio
 import threading
 from datetime import datetime, timedelta
+from pathlib import Path
 import logging
 import time
 from queue import Queue
@@ -393,6 +395,17 @@ class UltimateIntegrationHub:
             'agreement_rate': len(consensus_files) / max(len(quantum_set | neural_set), 1)
         }
     
+    @staticmethod
+    def _path_size(filepath: Path) -> int:
+        """Return the total byte size of a file or a directory tree."""
+        if filepath.is_dir():
+            return sum(
+                child.stat().st_size
+                for child in filepath.rglob('*')
+                if child.is_file()
+            )
+        return filepath.stat().st_size
+
     def _execute_cleanup(self, files_to_clean: List[str]) -> int:
         """Execute actual file cleanup"""
         total_freed = 0
@@ -401,8 +414,11 @@ class UltimateIntegrationHub:
             try:
                 filepath = Path(filepath_str)
                 if filepath.exists():
-                    size = filepath.stat().st_size
-                    shutil.rmtree(filepath) if filepath.is_dir() else filepath.unlink()
+                    size = self._path_size(filepath)
+                    if filepath.is_dir():
+                        shutil.rmtree(filepath)
+                    else:
+                        filepath.unlink()
                     total_freed += size
                     
                     # Record decision for neural learning
@@ -434,7 +450,7 @@ class UltimateIntegrationHub:
         
         # Award achievements
         if self.gamification and space_freed > 1024**3:  # >1GB
-            self.gamification.unlock_achievement("gigabyte_hero")
+            self.gamification.unlock_achievement("gigabyte_hero", datetime.now())
     
     def get_comprehensive_status(self) -> Dict[str, Any]:
         """Get complete system status overview"""

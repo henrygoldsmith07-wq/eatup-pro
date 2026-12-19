@@ -105,11 +105,17 @@ GET /api/v1/scan/results/{scan_id}
 POST /api/v1/scan/cancel/{scan_id}
 ```
 
+The scan stops cooperatively at the next checkpoint and its status becomes
+`cancelled`. No results are saved and no files are changed. `POST
+/api/v1/scan/cancel` with `{"scan_id": "..."}` is also accepted. While a scan
+runs, `/scan/status/{scan_id}` reports its real `phase` and `files_scanned`;
+`progress` is only set to 100 on completion.
+
 ---
 
 ## Cleanup Operations
 
-### Execute Smart Cleanup
+### Execute Cleanup
 ```http
 POST /api/v1/cleanup/run
 ```
@@ -117,22 +123,31 @@ POST /api/v1/cleanup/run
 **Body:**
 ```json
 {
-  "scan_id": "scan_1234567890",
-  "cleanup_types": ["temp", "duplicates", "game_cache"],
-  "delete_permanently": false,
-  "auto_approve_safe": true
+  "type": "smart",
+  "preview_id": "uuid returned by /cleanup/preview",
+  "dry_run": false,
+  "min_size_gb": 1.0
 }
 ```
+
+`type` is `temp`, `duplicates`, `large` or `smart`; `min_size_gb` applies only
+to `large`. `preview_id` is optional, but when supplied the server only acts on
+the exact paths shown in that review and consumes the id (single use).
 
 **Response:**
 ```json
 {
-  "success": true,
-  "job_id": "cleanup_job_987654",
-  "files_processed": 1247,
-  "space_reclaimed_bytes": 125000000000,
-  "recycle_bin_location": "C:\\$RECYCLE.BIN\\cleanup_987654",
-  "status": "completed"
+  "status": "success",
+  "cleanup_type": "smart",
+  "files_deleted": 2,
+  "space_freed_bytes": 2097152,
+  "space_freed_mb": 2.0,
+  "intended_actions": ["C:\\Users\\me\\AppData\\Local\\Temp\\a.tmp"],
+  "skips": [],
+  "adapter_failures": [],
+  "errors": [],
+  "cleanup_id": "uuid",
+  "timestamp": "2026-11-28T01:00:00"
 }
 ```
 
@@ -141,7 +156,59 @@ POST /api/v1/cleanup/run
 POST /api/v1/cleanup/preview
 ```
 
-**Body:** Same as `/cleanup/run` but returns planned actions without executing
+**Body:** Same as `/cleanup/run` but returns planned actions without executing.
+The response includes a `preview_id`, `intended_actions`, `skips` (each with a
+reason) and `adapter_failures`. `/cleanup/run` returns the same three itemised
+fields after an actual cleanup.
+
+The browser passes `preview_id` back on confirmation. If the scan changed, the
+category differs, the review is older than 15 minutes, or the id is unknown or
+already used, `/cleanup/run` returns `409` with `No files were changed` and
+nothing is sent to the adapter. Candidates added after the review are skipped
+with the reason `not_in_preview`. Omitting `preview_id` keeps the legacy
+behaviour for CLI and older clients.
+
+Both endpoints return `409` when the exclusion list exists but cannot be read
+or parsed: the error starts with `Cleanup blocked`, no files are changed, and
+the response states `No files were changed`. A missing exclusion list is an
+empty list and does not block cleanup.
+
+## Exclusion List (Protected Paths)
+
+Protected paths are never sent to the Recycle Bin adapter, in a preview or a
+real cleanup. A protected folder covers its descendants. These endpoints read
+and write the same store the CLI and scheduler use.
+
+### List Protected Paths
+```http
+GET /api/v1/exclusions
+```
+Returns `{"status": "ok", "paths": [...]}` with the normalized protected paths.
+
+### Protect a Path
+```http
+POST /api/v1/exclusions/add
+```
+```json
+{"path": "C:\\Users\\me\\Documents\\keep"}
+```
+Returns `{"status": "protected", "path": ..., "paths": [...]}`. Adding the same
+path twice is idempotent.
+
+### Unprotect a Path
+```http
+POST /api/v1/exclusions/remove
+```
+```json
+{"path": "C:\\Users\\me\\Documents\\keep"}
+```
+Returns `{"status": "unprotected", "path": ..., "paths": [...]}`. Removing a
+path that is not protected is idempotent.
+
+Writes require `path` to be a non-empty string (`400` otherwise) and, like all
+write endpoints, `Content-Type: application/json`. All three endpoints return
+`409` when the exclusion list exists but is unreadable or malformed; cleanup is
+blocked until it is repaired or removed.
 
 ---
 

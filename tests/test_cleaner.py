@@ -30,6 +30,22 @@ def test_classify_file(path, expected):
     assert EatUpCleaner._classify_file(PureWindowsPath(path)) == expected
 
 
+def test_scan_drive_can_be_aborted(tmp_path, monkeypatch):
+    (tmp_path / "a.txt").write_text("data")
+    monkeypatch.setattr(EatUpCleaner, "_walk",
+                        staticmethod(lambda root, depth, skip=(): iter([(str(tmp_path), [], ["a.txt"])])))
+    c = EatUpCleaner()
+    with pytest.raises(cleaner.ScanCancelled):
+        c.scan_drive(str(tmp_path), should_abort=lambda: True)
+
+
+def test_find_duplicates_can_be_aborted(tmp_path, monkeypatch):
+    c = EatUpCleaner()
+    c.scan_results = cleaner.ScanResult(0, 0, {}, [], [], [], 0, str(tmp_path), 0, 0)
+    with pytest.raises(cleaner.ScanCancelled):
+        c.find_duplicates(should_abort=lambda: True)
+
+
 def test_drive_root():
     assert drive_root("C:") == "C:" + os.sep
     assert drive_root("/data") == "/data"

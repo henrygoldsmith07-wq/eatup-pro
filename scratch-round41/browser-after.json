@@ -1,0 +1,57 @@
+{
+  "fixture": "Controlled in-memory scan data on http://127.0.0.1:4880/; real displayScanResults, renderFilesList and checkbox change handler; no live backend or user data",
+  "desktop": {
+    "viewportWidth": 1280,
+    "documentWidth": 1265,
+    "light": {
+      "color": "rgb(37, 99, 235)",
+      "background": "rgb(250, 250, 250)",
+      "ratio": 4.951837303020133,
+      "fontSize": "16px",
+      "fontWeight": "700",
+      "target": "D:/Projects",
+      "checked": true
+    },
+    "dark": {
+      "color": "rgb(96, 165, 250)",
+      "background": "rgb(23, 23, 23)",
+      "ratio": 7.051479043845973,
+      "fontSize": "16px",
+      "fontWeight": "700",
+      "target": "D:/Projects",
+      "checked": true
+    }
+  },
+  "phone": {
+    "viewportWidth": 375,
+    "documentWidth": 360,
+    "bodyWidth": 360,
+    "light": {
+      "color": "rgb(37, 99, 235)",
+      "background": "rgb(250, 250, 250)",
+      "target": "D:/Projects"
+    },
+    "dark": {
+      "color": "rgb(96, 165, 250)",
+      "background": "rgb(23, 23, 23)",
+      "target": "D:/Projects"
+    }
+  },
+  "emptyLargeFileState": {
+    "note": "No large files were found in the last scan.",
+    "total": "0 B",
+    "previewHidden": false,
+    "target": "D:/Projects",
+    "viewportWidth": 375,
+    "documentWidth": 360
+  },
+  "reducedMotion": true,
+  "screenshotsInspected": [
+    "desktop-after-light.png",
+    "desktop-after-dark.png",
+    "phone-after-light.png",
+    "phone-after-dark.png"
+  ],
+  "discardedReads": "An early dark read and the first phone-light image caught theme or reveal transitions. They were discarded and retaken after settled fresh reads; only the final values and images above are counted.",
+  "environmentLimit": "The static-only server returned the expected 404 for /api/v1/exclusions. No live API, disk scan, deletion or protected-path backend was exercised."
+}

@@ -1,0 +1,12 @@
+{
+  "round": 45,
+  "date": "2026-12-19",
+  "fixture": "Ordinary controlled nine-category scan response, light theme, reduced-motion emulation on",
+  "input": "D:/Projects",
+  "results": [
+    { "viewport": 320, "documentClientWidth": 305, "documentScrollWidth": 305, "progressBars": 9, "fill": "rgb(37, 99, 235)", "track": "rgb(229, 229, 229)" },
+    { "viewport": 375, "documentClientWidth": 360, "documentScrollWidth": 360, "progressBars": 9, "fill": "rgb(37, 99, 235)", "track": "rgb(229, 229, 229)" },
+    { "viewport": 768, "documentClientWidth": 753, "documentScrollWidth": 753, "progressBars": 9, "fill": "rgb(37, 99, 235)", "track": "rgb(229, 229, 229)" },
+    { "viewport": 1280, "documentClientWidth": 1265, "documentScrollWidth": 1265, "progressBars": 9, "fill": "rgb(37, 99, 235)", "track": "rgb(229, 229, 229)" }
+  ]
+}

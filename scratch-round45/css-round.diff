@@ -1,0 +1,19 @@
+--- /c/Users/rober/OpenBot/Agents/agent-0e189f92-1cdf-4c0b-81c7-0204ec5fea23/eatup-pro/scratch-round45/app-before.css	2026-12-19 04:44:54.843378600 +0000
++++ /c/Users/rober/OpenBot/Agents/agent-0e189f92-1cdf-4c0b-81c7-0204ec5fea23/eatup-pro/static/app.css	2026-12-19 04:49:18.785330100 +0000
+@@ -169,3 +169,16 @@
+ #storageResults .glass-nav > div:first-child > .text-right > p {
+     overflow-wrap: anywhere;
+ }
++
++/* Progress fills are meaningful graphics, not text. The original #3b82f6
++   measured 2.920:1 on the light neutral track and 2.819:1 on the dark
++   track, below the 3:1 non-text minimum. Keep the established blue job,
++   with theme-specific fills and passing indeterminate gradient stops. */
++#categoryBars .progress-bar, #scanProgress { background-color: #2563eb; }
++#scanProgress.progress-indeterminate {
++    background-image: linear-gradient(90deg, #2563eb, #1d4ed8, #2563eb);
++}
++.dark #categoryBars .progress-bar, .dark #scanProgress { background-color: #60a5fa; }
++.dark #scanProgress.progress-indeterminate {
++    background-image: linear-gradient(90deg, #60a5fa, #93c5fd, #60a5fa);
++}

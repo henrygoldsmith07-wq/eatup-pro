@@ -1,0 +1,41 @@
+{
+  "round": 45,
+  "date": "2026-12-19",
+  "viewport": "375x812, reduced-motion emulation on",
+  "fixture": "Controlled in-memory renderers on the real local page; no backend, disk scan, user file or Recycle Bin operation",
+  "emptyState": {
+    "text": "No category data in this scan. The selected location may be empty.",
+    "tiles": 0,
+    "documentClientWidth": 360,
+    "documentScrollWidth": 360,
+    "input": "D:/Projects"
+  },
+  "loadingState": {
+    "open": true,
+    "activeElement": "cancelScanButton",
+    "outline": "rgb(229, 151, 0) auto 1px",
+    "image": "linear-gradient(90deg, rgb(37, 99, 235), rgb(29, 78, 216), rgb(37, 99, 235))",
+    "documentClientWidth": 360,
+    "documentScrollWidth": 360,
+    "input": "D:/Projects"
+  },
+  "errorState": {
+    "role": "alertdialog",
+    "labelledby": "apiErrorTitle",
+    "activeElement": "Dismiss",
+    "documentClientWidth": 360,
+    "documentScrollWidth": 360,
+    "input": "D:/Projects"
+  },
+  "successState": {
+    "title": "Cleanup Complete!",
+    "tone": "success",
+    "amount": "1.0 GB",
+    "activeElement": "resultsTitle",
+    "documentClientWidth": 360,
+    "documentScrollWidth": 360,
+    "input": "D:/Projects",
+    "note": "Direct controlled result renderer only; no cleanup request or file movement occurred"
+  },
+  "reducedMotion": true
+}

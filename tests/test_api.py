@@ -19,6 +19,7 @@ def client(tmp_path, monkeypatch):
     monkeypatch.setattr(api_server, "task_jobs", {})
     monkeypatch.setattr(api_server, "latest_scan_id", None)
     monkeypatch.delenv("API_KEY", raising=False)
+    monkeypatch.setenv("EATUP_SESSION_PATH", str(tmp_path / "session.json"))
     (tmp_path / "files").mkdir()
     (tmp_path / "files" / "note.txt").write_text("hello")
     api_server.app.config["TESTING"] = True
@@ -66,6 +67,69 @@ def test_scan_lifecycle(client):
     assert results["files_scanned"] == 1
     assert client.get("/api/v1/analytics/scans").get_json()["count"] == 1
     assert client.get("/api/v1/scan/status/unknown").status_code == 404
+
+
+def test_scan_session_survives_restart(client, monkeypatch):
+    scan_id = client.post("/api/v1/scan/start", json={"drive": client.scan_root}).get_json()["scan_id"]
+    assert wait_for_scan(client, scan_id)["status"] == "complete"
+    assert client.get("/api/v1/scan/latest").status_code == 200
+
+    # Simulate a process restart: drop the in-memory cleaner and reload it.
+    monkeypatch.setattr(api_server, "cleaner", None)
+    restored = client.get("/api/v1/scan/latest")
+    assert restored.status_code == 200
+    assert restored.get_json()["files_scanned"] == 1
+
+
+def test_scan_id_survives_restart(client, monkeypatch):
+    scan_id = client.post("/api/v1/scan/start", json={"drive": client.scan_root}).get_json()["scan_id"]
+    assert wait_for_scan(client, scan_id)["status"] == "complete"
+
+    monkeypatch.setattr(api_server, "cleaner", None)
+    monkeypatch.setattr(api_server, "latest_scan_id", None)
+    restored = client.get(f"/api/v1/scan/results/{scan_id}")
+    assert restored.status_code == 200
+    assert restored.get_json()["files_scanned"] == 1
+    assert client.get("/api/v1/scan/latest").get_json()["scan_id"] == scan_id
+
+    exported = client.get("/api/v1/export/report").get_json()
+    assert exported["scan_id"] == scan_id
+    assert exported["scan_date"] == api_server.get_cleaner().scan_results.completed_at
+
+
+def test_scan_cancel_stops_job_without_saving_results(client, monkeypatch):
+    def slow_scan(self, drive, max_depth=5, should_abort=None):
+        self.files_scanned = 42
+        for _ in range(200):
+            if should_abort and should_abort():
+                raise cleaner.ScanCancelled("Scan cancelled by test")
+            time.sleep(0.01)
+        return cleaner.ScanResult(0, 0, {}, [], [], [], 0, drive, 42, 0)
+
+    monkeypatch.setattr(cleaner.EatUpCleaner, "scan_drive", slow_scan)
+    scan_id = client.post("/api/v1/scan/start", json={"drive": client.scan_root}).get_json()["scan_id"]
+    for _ in range(100):
+        status = client.get(f"/api/v1/scan/status/{scan_id}").get_json()
+        if status["phase"] == "walking" and status["files_scanned"] == 42:
+            break
+        time.sleep(0.01)
+    assert status["status"] == "running"
+    assert status["phase"] == "walking"
+    assert status["files_scanned"] == 42
+
+    cancelled = client.post(f"/api/v1/scan/cancel/{scan_id}", json={})
+    assert cancelled.status_code == 200
+    assert cancelled.get_json()["status"] == "cancelling"
+
+    for _ in range(100):
+        state = client.get(f"/api/v1/scan/status/{scan_id}").get_json()
+        if state["status"] != "running":
+            break
+        time.sleep(0.02)
+    assert state["status"] == "cancelled"
+    assert client.get("/api/v1/scan/latest").status_code == 404
+    assert client.get("/api/v1/analytics/scans").get_json()["count"] == 0
+    assert client.post(f"/api/v1/scan/cancel/{scan_id}", json={}).status_code == 409
 
 
 def test_failed_scan_reports_failure(client):

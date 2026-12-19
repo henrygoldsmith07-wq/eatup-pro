@@ -1,0 +1,59 @@
+{
+  "fixture": "Local static page with an in-memory exclusions API on 127.0.0.1:4338. No real backend, disk scan, protected path, Recycle Bin operation, or user file was used.",
+  "preFix": {
+    "observedAt": "2026-12-19T01:55:08Z",
+    "accessibleNames": ["Unprotect", "Unprotect"],
+    "ariaLabels": [null, null],
+    "screenshot": "desktop-before.png"
+  },
+  "finalSource": {
+    "desktop": {
+      "capturedAt": "2026-12-19T01:59:50Z",
+      "innerWidth": 1280,
+      "documentWidth": 1265,
+      "accessibleNames": ["Unprotect C:\\keep", "Unprotect D:\\important folder"],
+      "rowBounds": [[48, 1217], [48, 1217]],
+      "reducedMotion": true,
+      "screenshot": "desktop-final.png"
+    },
+    "phone": {
+      "capturedAt": "2026-12-19T01:59:49Z",
+      "innerWidth": 375,
+      "documentWidth": 360,
+      "accessibleNames": ["Unprotect C:\\keep", "Unprotect D:\\important folder"],
+      "rowBounds": [[48, 312], [48, 312]],
+      "reducedMotion": true,
+      "menuClosedAndFocusReturnedToMobileMenuButton": true,
+      "screenshot": "phone-final.png"
+    }
+  },
+  "keyboardJourney": [
+    {
+      "action": "Enter on the role/name target Unprotect D:\\important folder",
+      "status": "Unprotected D:\\important folder.",
+      "remainingRows": ["C:\\keep\nUnprotect"],
+      "activeElement": {"tag": "BUTTON", "accessibleName": "Unprotect C:\\keep"},
+      "typedInputPreserved": "D:/typed",
+      "requests": ["/api/v1/exclusions", "/api/v1/exclusions/remove"]
+    },
+    {
+      "action": "Enter on the role/name target Unprotect C:\\keep",
+      "status": "Unprotected C:\\keep.",
+      "remainingRows": ["No protected paths yet."],
+      "activeElement": {"tag": "INPUT", "id": "exclusionPath"},
+      "typedInputPreserved": "D:/typed",
+      "requests": ["/api/v1/exclusions", "/api/v1/exclusions/remove", "/api/v1/exclusions/remove"],
+      "documentWidthAtPhone": 360,
+      "innerWidthAtPhone": 375
+    }
+  ],
+  "preFocusFixObservation": {
+    "activeElementAfterSuccessfulKeyboardRemoval": "BODY",
+    "evidence": "focus-before.json"
+  },
+  "limits": [
+    "Controlled fixture responses, not a real API backend or real protected-path store.",
+    "No real disk scan, Recycle Bin deletion, screen-reader software, real-device, no-script, contrast, performance, or motion recording test ran.",
+    "The browser success journeys used reduced motion; the failed-request path was exercised in the Node VM suite, not in the browser."
+  ]
+}

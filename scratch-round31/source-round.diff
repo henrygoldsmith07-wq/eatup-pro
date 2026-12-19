@@ -1,0 +1,51 @@
+--- /c/Users/rober/OpenBot/Agents/agent-0e189f92-1cdf-4c0b-81c7-0204ec5fea23/eatup-pro/scratch-round31/app-before.html	2026-12-19 01:34:36.163578600 +0000
++++ /c/Users/rober/OpenBot/Agents/agent-0e189f92-1cdf-4c0b-81c7-0204ec5fea23/eatup-pro/app.html	2026-12-19 01:34:58.370814700 +0000
+@@ -66,29 +66,30 @@
+                 <p class="text-neutral-600 dark:text-neutral-400">Analyze your disk usage and free up space</p>
+             </div>
+ 
+-            <!-- Quick Actions -->
+-            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+-                <button data-action="quick-temp" class="bg-white dark:bg-neutral-800 p-6 rounded-xl border border-neutral-200 dark:border-neutral-700 hover:border-brand-500 transition-all">
+-                    <div class="text-3xl mb-2">🗑️</div>
+-                    <h2 class="font-bold">Clear Temp Files</h2>
+-                    <p class="text-sm text-neutral-500">Remove temporary files</p>
++            <!-- Quick Actions: every action opens a review before any deletion -->
++            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4">
++                <button data-action="quick-temp" aria-describedby="quickActionNote" class="bg-white dark:bg-neutral-800 p-6 rounded-xl border border-neutral-200 dark:border-neutral-700 hover:border-brand-500 transition-all">
++                    <div class="text-3xl mb-2" aria-hidden="true">🗑️</div>
++                    <h2 class="font-bold">Review temporary files</h2>
++                    <p class="text-sm text-neutral-500">Preview temporary files first</p>
+                 </button>
+-                <button data-action="quick-duplicates" class="bg-white dark:bg-neutral-800 p-6 rounded-xl border border-neutral-200 dark:border-neutral-700 hover:border-brand-500 transition-all">
+-                    <div class="text-3xl mb-2">🔄</div>
+-                    <h2 class="font-bold">Find Duplicates</h2>
+-                    <p class="text-sm text-neutral-500">Identify duplicate files</p>
++                <button data-action="quick-duplicates" aria-describedby="quickActionNote" class="bg-white dark:bg-neutral-800 p-6 rounded-xl border border-neutral-200 dark:border-neutral-700 hover:border-brand-500 transition-all">
++                    <div class="text-3xl mb-2" aria-hidden="true">🔄</div>
++                    <h2 class="font-bold">Review duplicate files</h2>
++                    <p class="text-sm text-neutral-500">Preview duplicate files first</p>
+                 </button>
+-                <button data-action="quick-large" class="bg-white dark:bg-neutral-800 p-6 rounded-xl border border-neutral-200 dark:border-neutral-700 hover:border-brand-500 transition-all">
+-                    <div class="text-3xl mb-2">💾</div>
+-                    <h2 class="font-bold">Large Files</h2>
+-                    <p class="text-sm text-neutral-500">Find files >1GB</p>
++                <button data-action="quick-large" aria-describedby="quickActionNote" class="bg-white dark:bg-neutral-800 p-6 rounded-xl border border-neutral-200 dark:border-neutral-700 hover:border-brand-500 transition-all">
++                    <div class="text-3xl mb-2" aria-hidden="true">💾</div>
++                    <h2 class="font-bold">Review large files</h2>
++                    <p class="text-sm text-neutral-500">Preview files over 1 GB first</p>
+                 </button>
+-                <button data-action="quick-all" class="bg-gradient-to-br from-brand-500 to-brand-700 text-white p-6 rounded-xl hover:shadow-lg transition-all">
+-                    <div class="text-3xl mb-2">⚡</div>
+-                    <h2 class="font-bold">Smart Cleanup</h2>
+-                    <p class="text-sm opacity-90">Auto-cleanup recommended</p>
++                <button data-action="quick-all" aria-describedby="quickActionNote" class="bg-gradient-to-br from-brand-500 to-brand-700 text-white p-6 rounded-xl hover:shadow-lg transition-all">
++                    <div class="text-3xl mb-2" aria-hidden="true">⚡</div>
++                    <h2 class="font-bold">Review smart cleanup</h2>
++                    <p class="text-sm opacity-90">Preview recommended files first</p>
+                 </button>
+             </div>
++            <p id="quickActionNote" class="text-sm text-neutral-600 dark:text-neutral-400 mb-8">Every quick action opens a review. Nothing moves to the Recycle Bin until you confirm.</p>
+ 
+             <!-- Storage Analysis Results -->
+             <div id="storageResults" class="hidden">

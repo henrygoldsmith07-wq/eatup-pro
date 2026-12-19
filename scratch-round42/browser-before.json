@@ -1,0 +1,373 @@
+{
+  "details": "Select a category tile (click, or Tab to it and press Enter) for details.",
+  "document": {
+    "bodyWidth": 1265,
+    "width": 1265
+  },
+  "fixture": "Controlled in-memory scan data on the real local page; visible-label audit with transitions disabled; no backend, user files or Recycle Bin operation",
+  "map": {
+    "gridTemplateRows": "14.2188px 14.2188px 14.2188px 14.2188px 14.2188px 14.2188px 14.2188px 14.2188px 14.2344px",
+    "height": 192,
+    "scrollHeight": 195,
+    "scrollWidth": 1169,
+    "width": 1169
+  },
+  "target": "D:/Projects",
+  "tiles": [
+    {
+      "className": "bg-blue-500 rounded-lg treemap-item relative group cursor-pointer hover:opacity-90 transition-opacity",
+      "gridColumn": "span 8",
+      "gridRow": "span 4",
+      "index": 0,
+      "label": {
+        "background": "rgba(0, 0, 0, 0)",
+        "clientHeight": 81,
+        "clientWidth": 1169,
+        "color": "rgb(255, 255, 255)",
+        "fontSize": "14px",
+        "fontWeight": "700",
+        "opacity": "1",
+        "ratio": 3.6779011537825332,
+        "scrollHeight": 81,
+        "scrollWidth": 1169
+      },
+      "name": "Applications: 45.00 GB. Show category details.",
+      "rect": {
+        "height": 80.875,
+        "width": 1169,
+        "x": 48,
+        "y": 490
+      },
+      "size": {
+        "background": "rgba(0, 0, 0, 0)",
+        "clientHeight": 16,
+        "clientWidth": 1153,
+        "color": "rgb(0, 0, 0)",
+        "fontSize": "12px",
+        "opacity": "0.9",
+        "ratio": 5.29232656852367,
+        "scrollHeight": 16,
+        "scrollWidth": 1153,
+        "text": "45.00 GB"
+      },
+      "tileBackground": "rgb(59, 130, 246)",
+      "tileOpacity": "1"
+    },
+    {
+      "className": "bg-green-500 rounded-lg treemap-item relative group cursor-pointer hover:opacity-90 transition-opacity",
+      "gridColumn": "span 5",
+      "gridRow": "span 3",
+      "index": 1,
+      "label": {
+        "background": "rgba(0, 0, 0, 0)",
+        "clientHeight": 59,
+        "clientWidth": 728,
+        "color": "rgb(255, 255, 255)",
+        "fontSize": "14px",
+        "fontWeight": "700",
+        "opacity": "1",
+        "ratio": 2.2786093403477246,
+        "scrollHeight": 59,
+        "scrollWidth": 728
+      },
+      "name": "Videos: 24.00 GB. Show category details.",
+      "rect": {
+        "height": 58.671875,
+        "width": 727.625,
+        "x": 48,
+        "y": 578.875
+      },
+      "size": {
+        "background": "rgba(0, 0, 0, 0)",
+        "clientHeight": 16,
+        "clientWidth": 712,
+        "color": "rgb(0, 0, 0)",
+        "fontSize": "12px",
+        "opacity": "0.9",
+        "ratio": 8.329354743207842,
+        "scrollHeight": 16,
+        "scrollWidth": 712,
+        "text": "24.00 GB"
+      },
+      "tileBackground": "rgb(34, 197, 94)",
+      "tileOpacity": "1"
+    },
+    {
+      "className": "bg-purple-500 rounded-lg treemap-item relative group cursor-pointer hover:opacity-90 transition-opacity",
+      "gridColumn": "span 4",
+      "gridRow": "span 2",
+      "index": 2,
+      "label": {
+        "background": "rgba(0, 0, 0, 0)",
+        "clientHeight": 36,
+        "clientWidth": 581,
+        "color": "rgb(255, 255, 255)",
+        "fontSize": "14px",
+        "fontWeight": "700",
+        "opacity": "1",
+        "ratio": 3.956705284868563,
+        "scrollHeight": 36,
+        "scrollWidth": 581
+      },
+      "name": "Documents: 18.00 GB. Show category details.",
+      "rect": {
+        "height": 36.453125,
+        "width": 580.5,
+        "x": 48,
+        "y": 645.546875
+      },
+      "size": {
+        "background": "rgba(0, 0, 0, 0)",
+        "clientHeight": 16,
+        "clientWidth": 565,
+        "color": "rgb(0, 0, 0)",
+        "fontSize": "12px",
+        "opacity": "0.9",
+        "ratio": 4.9410618644724025,
+        "scrollHeight": 16,
+        "scrollWidth": 565,
+        "text": "18.00 GB"
+      },
+      "tileBackground": "rgb(168, 85, 247)",
+      "tileOpacity": "1"
+    },
+    {
+      "className": "bg-orange-500 rounded-lg treemap-item relative group cursor-pointer hover:opacity-90 transition-opacity",
+      "gridColumn": "span 2",
+      "gridRow": "span 1",
+      "index": 3,
+      "label": {
+        "background": "rgba(0, 0, 0, 0)",
+        "clientHeight": 14,
+        "clientWidth": 286,
+        "color": "rgb(255, 255, 255)",
+        "fontSize": "14px",
+        "fontWeight": "700",
+        "opacity": "1",
+        "ratio": 2.8030548103399218,
+        "scrollHeight": 17,
+        "scrollWidth": 286
+      },
+      "name": "Images: 8.00 GB. Show category details.",
+      "rect": {
+        "height": 14.21875,
+        "width": 286.25,
+        "x": 636.5,
+        "y": 645.546875
+      },
+      "size": {
+        "background": "rgba(0, 0, 0, 0)",
+        "clientHeight": 16,
+        "clientWidth": 270,
+        "color": "rgb(0, 0, 0)",
+        "fontSize": "12px",
+        "opacity": "0.9",
+        "ratio": 6.859129588582729,
+        "scrollHeight": 16,
+        "scrollWidth": 270,
+        "text": "8.00 GB"
+      },
+      "tileBackground": "rgb(249, 115, 22)",
+      "tileOpacity": "1"
+    },
+    {
+      "className": "bg-red-500 rounded-lg treemap-item relative group cursor-pointer hover:opacity-90 transition-opacity",
+      "gridColumn": "span 1",
+      "gridRow": "span 1",
+      "index": 4,
+      "label": {
+        "background": "rgba(0, 0, 0, 0)",
+        "clientHeight": 14,
+        "clientWidth": 139,
+        "color": "rgb(255, 255, 255)",
+        "fontSize": "14px",
+        "fontWeight": "700",
+        "opacity": "1",
+        "ratio": 3.763127680148142,
+        "scrollHeight": 17,
+        "scrollWidth": 139
+      },
+      "name": "Music: 3.00 GB. Show category details.",
+      "rect": {
+        "height": 14.21875,
+        "width": 139.125,
+        "x": 930.75,
+        "y": 645.546875
+      },
+      "size": {
+        "background": "rgba(0, 0, 0, 0)",
+        "clientHeight": 16,
+        "clientWidth": 123,
+        "color": "rgb(0, 0, 0)",
+        "fontSize": "12px",
+        "opacity": "0.9",
+        "ratio": 5.210046009751522,
+        "scrollHeight": 16,
+        "scrollWidth": 123,
+        "text": "3.00 GB"
+      },
+      "tileBackground": "rgb(239, 68, 68)",
+      "tileOpacity": "1"
+    },
+    {
+      "className": "bg-teal-500 rounded-lg treemap-item relative group cursor-pointer hover:opacity-90 transition-opacity",
+      "gridColumn": "span 1",
+      "gridRow": "span 1",
+      "index": 5,
+      "label": {
+        "background": "rgba(0, 0, 0, 0)",
+        "clientHeight": 14,
+        "clientWidth": 139,
+        "color": "rgb(255, 255, 255)",
+        "fontSize": "14px",
+        "fontWeight": "700",
+        "opacity": "1",
+        "ratio": 2.489161732374787,
+        "scrollHeight": 17,
+        "scrollWidth": 139
+      },
+      "name": "Downloads: 1.00 GB. Show category details.",
+      "rect": {
+        "height": 14.21875,
+        "width": 139.125,
+        "x": 1077.875,
+        "y": 645.546875
+      },
+      "size": {
+        "background": "rgba(0, 0, 0, 0)",
+        "clientHeight": 16,
+        "clientWidth": 123,
+        "color": "rgb(0, 0, 0)",
+        "fontSize": "12px",
+        "opacity": "0.9",
+        "ratio": 7.6726406259306446,
+        "scrollHeight": 16,
+        "scrollWidth": 123,
+        "text": "1.00 GB"
+      },
+      "tileBackground": "rgb(20, 184, 166)",
+      "tileOpacity": "1"
+    },
+    {
+      "className": "bg-indigo-500 rounded-lg treemap-item relative group cursor-pointer hover:opacity-90 transition-opacity",
+      "gridColumn": "span 1",
+      "gridRow": "span 1",
+      "index": 6,
+      "label": {
+        "background": "rgba(0, 0, 0, 0)",
+        "clientHeight": 14,
+        "clientWidth": 139,
+        "color": "rgb(255, 255, 255)",
+        "fontSize": "14px",
+        "fontWeight": "700",
+        "opacity": "1",
+        "ratio": 4.466894269549531,
+        "scrollHeight": 17,
+        "scrollWidth": 139
+      },
+      "name": "System: 1.00 GB. Show category details.",
+      "rect": {
+        "height": 14.234375,
+        "width": 139.125,
+        "x": 636.5,
+        "y": 667.765625
+      },
+      "size": {
+        "background": "rgba(0, 0, 0, 0)",
+        "clientHeight": 16,
+        "clientWidth": 123,
+        "color": "rgb(0, 0, 0)",
+        "fontSize": "12px",
+        "opacity": "0.9",
+        "ratio": 4.392320361176935,
+        "scrollHeight": 16,
+        "scrollWidth": 123,
+        "text": "1.00 GB"
+      },
+      "tileBackground": "rgb(99, 102, 241)",
+      "tileOpacity": "1"
+    },
+    {
+      "className": "bg-pink-500 rounded-lg treemap-item relative group cursor-pointer hover:opacity-90 transition-opacity",
+      "gridColumn": "span 1",
+      "gridRow": "span 1",
+      "index": 7,
+      "label": {
+        "background": "rgba(0, 0, 0, 0)",
+        "clientHeight": 14,
+        "clientWidth": 139,
+        "color": "rgb(255, 255, 255)",
+        "fontSize": "14px",
+        "fontWeight": "700",
+        "opacity": "1",
+        "ratio": 3.5273363438432357,
+        "scrollHeight": 17,
+        "scrollWidth": 139
+      },
+      "name": "Temporary: 2.00 GB. Show category details.",
+      "rect": {
+        "height": 14.234375,
+        "width": 139.125,
+        "x": 783.625,
+        "y": 667.765625
+      },
+      "size": {
+        "background": "rgba(0, 0, 0, 0)",
+        "clientHeight": 16,
+        "clientWidth": 123,
+        "color": "rgb(0, 0, 0)",
+        "fontSize": "12px",
+        "opacity": "0.9",
+        "ratio": 5.531991584983093,
+        "scrollHeight": 16,
+        "scrollWidth": 123,
+        "text": "2.00 GB"
+      },
+      "tileBackground": "rgb(236, 72, 153)",
+      "tileOpacity": "1"
+    },
+    {
+      "className": "bg-blue-500 rounded-lg treemap-item relative group cursor-pointer hover:opacity-90 transition-opacity",
+      "gridColumn": "span 1",
+      "gridRow": "span 1",
+      "index": 8,
+      "label": {
+        "background": "rgba(0, 0, 0, 0)",
+        "clientHeight": 14,
+        "clientWidth": 139,
+        "color": "rgb(255, 255, 255)",
+        "fontSize": "14px",
+        "fontWeight": "700",
+        "opacity": "1",
+        "ratio": 3.6779011537825332,
+        "scrollHeight": 17,
+        "scrollWidth": 139
+      },
+      "name": "Other: 512.0 MB. Show category details.",
+      "rect": {
+        "height": 14.234375,
+        "width": 139.125,
+        "x": 930.75,
+        "y": 667.765625
+      },
+      "size": {
+        "background": "rgba(0, 0, 0, 0)",
+        "clientHeight": 16,
+        "clientWidth": 123,
+        "color": "rgb(0, 0, 0)",
+        "fontSize": "12px",
+        "opacity": "0.9",
+        "ratio": 5.29232656852367,
+        "scrollHeight": 16,
+        "scrollWidth": 123,
+        "text": "512.0 MB"
+      },
+      "tileBackground": "rgb(59, 130, 246)",
+      "tileOpacity": "1"
+    }
+  ],
+  "viewport": {
+    "height": 900,
+    "width": 1280
+  }
+}

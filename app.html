@@ -42,7 +42,7 @@
         <div class="fixed right-0 top-0 h-full w-80 glass-nav p-6">
             <div class="flex justify-between items-center mb-8">
                 <span class="font-bold text-xl">Menu</span>
-                <button data-action="toggle-menu" class="p-2 hover:bg-neutral-100 dark:hover:bg-neutral-800 rounded-lg">
+                <button aria-label="Close navigation menu" data-action="toggle-menu" class="p-2 hover:bg-neutral-100 dark:hover:bg-neutral-800 rounded-lg">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
                 </button>
             </div>
@@ -50,6 +50,8 @@
                 <button data-action="scan-menu" class="block py-2 text-neutral-600 dark:text-neutral-400 hover:text-brand-500">Scan Drive</button>
                 <button data-action="storage-menu" class="block py-2 text-neutral-600 dark:text-neutral-400 hover:text-brand-500">Storage</button>
                 <button data-action="cleanup-menu" class="block py-2 text-neutral-600 dark:text-neutral-400 hover:text-brand-500">Cleanup</button>
+                <button id="apiKeyMenuButton" data-action="api-key-menu" aria-label="Set API key" class="block py-2 text-neutral-600 dark:text-neutral-400 hover:text-brand-500">API key</button>
+                <button id="themeMenuButton" data-action="theme-menu" aria-label="Switch to dark mode" class="block py-2 text-neutral-600 dark:text-neutral-400 hover:text-brand-500">Dark mode</button>
             </nav>
         </div>
     </div>
@@ -60,40 +62,41 @@
         <!-- Storage Overview Section -->
         <section id="storage-section" class="max-w-7xl mx-auto reveal active">
             <div class="mb-8">
-                <h1 class="text-3xl md:text-4xl font-bold mb-2">Storage Overview</h1>
+                <h1 id="storageHeading" tabindex="-1" class="text-3xl md:text-4xl font-bold mb-2">Storage Overview</h1>
                 <p class="text-neutral-600 dark:text-neutral-400">Analyze your disk usage and free up space</p>
             </div>
 
-            <!-- Quick Actions -->
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
-                <button data-action="quick-temp" class="bg-white dark:bg-neutral-800 p-6 rounded-xl border border-neutral-200 dark:border-neutral-700 hover:border-brand-500 transition-all">
-                    <div class="text-3xl mb-2">🗑️</div>
-                    <h2 class="font-bold">Clear Temp Files</h2>
-                    <p class="text-sm text-neutral-500">Remove temporary files</p>
+            <!-- Quick Actions: every action opens a review before any deletion -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4">
+                <button data-action="quick-temp" aria-describedby="quickActionNote" class="bg-white dark:bg-neutral-800 p-6 rounded-xl border border-neutral-200 dark:border-neutral-700 hover:border-brand-500 transition-all">
+                    <div class="text-3xl mb-2" aria-hidden="true">🗑️</div>
+                    <h2 class="font-bold">Review temporary files</h2>
+                    <p class="text-sm text-neutral-500">Preview temporary files first</p>
                 </button>
-                <button data-action="quick-duplicates" class="bg-white dark:bg-neutral-800 p-6 rounded-xl border border-neutral-200 dark:border-neutral-700 hover:border-brand-500 transition-all">
-                    <div class="text-3xl mb-2">🔄</div>
-                    <h2 class="font-bold">Find Duplicates</h2>
-                    <p class="text-sm text-neutral-500">Identify duplicate files</p>
+                <button data-action="quick-duplicates" aria-describedby="quickActionNote" class="bg-white dark:bg-neutral-800 p-6 rounded-xl border border-neutral-200 dark:border-neutral-700 hover:border-brand-500 transition-all">
+                    <div class="text-3xl mb-2" aria-hidden="true">🔄</div>
+                    <h2 class="font-bold">Review duplicate files</h2>
+                    <p class="text-sm text-neutral-500">Preview duplicate files first</p>
                 </button>
-                <button data-action="quick-large" class="bg-white dark:bg-neutral-800 p-6 rounded-xl border border-neutral-200 dark:border-neutral-700 hover:border-brand-500 transition-all">
-                    <div class="text-3xl mb-2">💾</div>
-                    <h2 class="font-bold">Large Files</h2>
-                    <p class="text-sm text-neutral-500">Find files >1GB</p>
+                <button data-action="quick-large" aria-describedby="quickActionNote" class="bg-white dark:bg-neutral-800 p-6 rounded-xl border border-neutral-200 dark:border-neutral-700 hover:border-brand-500 transition-all">
+                    <div class="text-3xl mb-2" aria-hidden="true">💾</div>
+                    <h2 class="font-bold">Review large files</h2>
+                    <p class="text-sm text-neutral-500">Preview files over 1 GB first</p>
                 </button>
-                <button data-action="quick-all" class="bg-gradient-to-br from-brand-500 to-brand-700 text-white p-6 rounded-xl hover:shadow-lg transition-all">
-                    <div class="text-3xl mb-2">⚡</div>
-                    <h2 class="font-bold">Smart Cleanup</h2>
-                    <p class="text-sm opacity-90">Auto-cleanup recommended</p>
+                <button data-action="quick-all" aria-describedby="quickActionNote" class="bg-gradient-to-br from-brand-500 to-brand-700 text-white p-6 rounded-xl hover:shadow-lg transition-all">
+                    <div class="text-3xl mb-2" aria-hidden="true">⚡</div>
+                    <h2 class="font-bold">Review smart cleanup</h2>
+                    <p class="text-sm opacity-90">Preview recommended files first</p>
                 </button>
             </div>
+            <p id="quickActionNote" class="text-sm text-neutral-600 dark:text-neutral-400 mb-8">Every quick action opens a review. Nothing moves to the Recycle Bin until you confirm.</p>
 
             <!-- Storage Analysis Results -->
             <div id="storageResults" class="hidden">
                 <!-- Storage Map -->
                 <div class="glass-nav rounded-2xl p-6 mb-8 shadow-xl">
                     <div class="flex justify-between items-center mb-6">
-                        <h2 class="text-xl font-bold">C: Drive Usage</h2>
+                        <h2 id="storageDriveHeading" class="text-xl font-bold">C: Drive Usage</h2>
                         <div class="text-right">
                             <p class="text-2xl font-bold" id="totalUsed">-- GB used</p>
                             <p class="text-sm text-neutral-500">of -- GB total</p>
@@ -102,6 +105,7 @@
                     <div class="grid grid-cols-8 gap-2 h-48" id="storageMap">
                         <!-- Will be populated by JavaScript -->
                     </div>
+                    <p id="categoryDetails" role="status" aria-live="polite" class="mt-4 text-sm text-neutral-600 dark:text-neutral-400">Select a category tile or a Details button in Category Distribution for storage information. Keyboard users can Tab to a control and press Enter or Space.</p>
                 </div>
 
                 <!-- Category Breakdown -->
@@ -114,7 +118,7 @@
                     </div>
                     <div class="bg-gradient-to-br from-green-500 to-emerald-600 rounded-xl p-6 text-white">
                         <h3 class="font-bold mb-4">Free Up Space</h3>
-                        <p class="mb-4">You can free up <strong class="text-2xl">12.4 GB</strong> of space by cleaning temporary files, duplicates, and old downloads.</p>
+                        <p class="mb-4">Scan your drive to see how much space temporary files and duplicates are using. Cleanable estimate: <strong class="text-2xl">--</strong>.</p>
                         <button data-action="performCleanup" class="bg-white text-green-600 px-6 py-3 rounded-lg font-semibold hover:bg-neutral-100 transition-colors">Start Cleanup</button>
                     </div>
                 </div>
@@ -124,7 +128,7 @@
         <!-- Cleanup Section -->
         <section id="cleanup-section" class="max-w-7xl mx-auto hidden reveal active">
             <div class="mb-8">
-                <h1 class="text-3xl md:text-4xl font-bold mb-2">File Cleanup</h1>
+                <h1 id="cleanupHeading" tabindex="-1" class="text-3xl md:text-4xl font-bold mb-2">File Cleanup</h1>
                 <p class="text-neutral-600 dark:text-neutral-400">Review and remove unwanted files safely</p>
             </div>
 
@@ -135,40 +139,66 @@
 
             <!-- Cleanup Preview -->
             <div id="cleanupPreview" class="hidden mt-8 bg-white dark:bg-neutral-800 rounded-2xl p-6">
-                <h2 class="text-xl font-bold mb-4">Files Ready for Cleanup</h2>
+                <h2 class="text-xl font-bold mb-4">Cleanup preview</h2>
                 <div id="filesList" class="space-y-3">
                     <!-- Files will be listed here -->
                 </div>
-                <div class="mt-6 flex justify-between items-center pt-6 border-t border-neutral-200 dark:border-neutral-700">
+                <div class="cleanup-preview-actions mt-6 pt-6 border-t border-neutral-200 dark:border-neutral-700">
                     <div>
-                        <p class="text-sm text-neutral-500">Total space to free:</p>
+                        <p class="text-sm text-neutral-500">Estimated space to free (from the last scan):</p>
                         <p class="text-2xl font-bold text-green-500" id="totalSpace">0 bytes</p>
+                        <p id="cleanupReviewNote" class="text-xs text-neutral-500 mt-1">Estimate only. The review step lists exactly what would be removed before anything is deleted.</p>
                     </div>
-                    <div class="flex gap-3">
+                    <div class="cleanup-preview-buttons flex gap-3">
                         <button data-action="deselectAll" class="px-6 py-3 rounded-lg border border-neutral-300 dark:border-neutral-600 font-semibold hover:bg-neutral-100 dark:hover:bg-neutral-700">Deselect All</button>
-                        <button data-action="confirmCleanup" class="px-6 py-3 rounded-lg bg-green-500 text-white font-semibold hover:bg-green-600">Send to Recycle Bin</button>
+                        <button id="reviewCleanupButton" data-action="confirmCleanup" aria-describedby="cleanupReviewNote" class="px-6 py-3 rounded-lg bg-green-500 text-white font-semibold hover:bg-green-600">Review cleanup…</button>
                     </div>
                 </div>
+            </div>
+
+            <!-- Protected paths (exclusion list) -->
+            <div class="mt-8 bg-white dark:bg-neutral-800 rounded-2xl p-6">
+                <h2 class="text-xl font-bold mb-2">Protected paths</h2>
+                <p class="text-sm text-neutral-600 dark:text-neutral-400 mb-4">
+                    Protected files and folders are skipped in previews and cleanups. Protecting a folder covers everything inside it.
+                </p>
+                <form id="exclusionForm" class="flex flex-col sm:flex-row gap-3 mb-3">
+                    <label for="exclusionPath" class="sr-only">Path to protect</label>
+                    <input id="exclusionPath" type="text" spellcheck="false" autocomplete="off"
+                           placeholder="e.g. C:\Users\me\Documents\keep"
+                           class="flex-1 px-3 py-2 rounded-lg border border-neutral-300 dark:border-neutral-600 bg-white dark:bg-neutral-900">
+                    <button data-action="addExclusion" type="button" class="px-6 py-2 rounded-lg bg-brand-500 text-white font-semibold hover:bg-brand-600">Protect path</button>
+                </form>
+                <p id="exclusionStatus" role="status" aria-live="polite" class="text-sm text-neutral-600 dark:text-neutral-400 mb-4"></p>
+                <ul id="exclusionList" class="space-y-2"></ul>
             </div>
         </section>
 
         <!-- Results Section -->
-        <section id="results-section" class="max-w-7xl mx-auto hidden reveal active">
+        <section id="results-section" data-result-tone="success" class="max-w-7xl mx-auto hidden reveal active">
             <div class="text-center mb-8">
-                <div class="w-20 h-20 bg-green-500/20 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <svg class="w-12 h-12 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                <div id="resultsIcon" aria-hidden="true" class="w-20 h-20 bg-green-500/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <svg class="w-12 h-12 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path id="resultsIconPath" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
                 </div>
-                <h1 class="text-3xl md:text-4xl font-bold mb-2">Cleanup Complete!</h1>
-                <p class="text-neutral-600 dark:text-neutral-400">Successfully freed up space on your drive</p>
+                <h1 id="resultsTitle" tabindex="-1" class="text-3xl md:text-4xl font-bold mb-2">Cleanup Complete!</h1>
+                <p id="resultsIntro" class="text-neutral-600 dark:text-neutral-400">Successfully freed up space on your drive</p>
             </div>
             
-            <div class="bg-gradient-to-br from-green-500 to-emerald-600 rounded-2xl p-8 text-white mb-8">
+            <div id="resultsAmountPanel" class="bg-gradient-to-br from-green-500 to-emerald-600 rounded-2xl p-8 text-white mb-8">
                 <div class="text-center">
-                    <p class="text-sm opacity-90 mb-2">Space Freed</p>
-                    <p class="text-6xl font-bold mb-4">12.4 GB</p>
-                    <p class="text-lg opacity-90">Your disk has more breathing room now!</p>
+                    <p id="resultsAmountLabel" class="text-sm opacity-90 mb-2">Space Freed</p>
+                    <p class="text-6xl font-bold mb-4" id="freedAmount">0 GB</p>
+                    <p class="text-lg opacity-90" id="freedMessage">Your disk has more breathing room now!</p>
                 </div>
             </div>
+
+            <section id="cleanupResultDetails" class="hidden max-w-2xl mx-auto mb-8 text-left" style="overflow-wrap:anywhere" aria-labelledby="cleanupResultDetailsTitle">
+                <h2 id="cleanupResultDetailsTitle" class="text-xl font-bold mb-2">Cleanup details</h2>
+                <p id="cleanupResultSummary" role="status" aria-live="polite" class="text-sm text-neutral-600 dark:text-neutral-400 mb-4"></p>
+                <div id="cleanupResultActions" class="mb-4"></div>
+                <div id="cleanupResultSkips" class="mb-4"></div>
+                <div id="cleanupResultFailures" class="mb-4"></div>
+            </section>
 
             <div class="text-center">
                 <button data-action="reload" class="bg-brand-500 hover:bg-brand-600 text-white px-8 py-4 rounded-lg font-semibold text-lg transition-colors">
@@ -179,31 +209,57 @@
 
     </main>
 
-            <!-- Scan Progress Modal -->
-            <div id="scanModal" role="dialog" aria-modal="true" aria-labelledby="scanTitle" tabindex="-1" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-6">
-                <div class="bg-white dark:bg-neutral-800 rounded-2xl p-8 max-w-md w-full shadow-2xl">
+            <!-- Scan Progress Modal: native dialog, same pattern as the review dialog -->
+            <dialog id="scanModal" aria-labelledby="scanTitle" class="p-0 rounded-2xl bg-white dark:bg-neutral-800 shadow-2xl w-full max-w-md backdrop:bg-black/50 backdrop:backdrop-blur-sm">
+                <div class="p-8">
                     <div class="flex items-center gap-4 mb-6">
                         <div class="w-12 h-12 bg-brand-500/20 rounded-full flex items-center justify-center">
                             <svg class="w-6 h-6 text-brand-500 spin-slow" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
                         </div>
-                        <h3 class="font-bold text-lg" id="scanTitle">Scanning...</h3>
+                        <h3 class="font-bold text-lg" id="scanTitle">Scan a drive</h3>
                     </div>
+                    <label id="scanTargetLabel" for="scanTarget" class="block text-sm font-semibold mb-2">Drive or folder</label>
+                    <input id="scanTarget" type="text" value="C:" spellcheck="false" autocomplete="off"
+                           class="w-full mb-4 px-3 py-2 rounded-lg border border-neutral-300 dark:border-neutral-600 bg-white dark:bg-neutral-900">
                     <div class="w-full bg-neutral-200 dark:bg-neutral-700 rounded-full h-3 overflow-hidden">
-                        <div id="scanProgress" role="progressbar" aria-label="Scan progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" class="w-0 bg-brand-500 h-full rounded-full progress-bar"></div>
+                        <div id="scanProgress" role="progressbar" aria-label="Scan progress" aria-valuemin="0" aria-valuemax="100" class="w-0 bg-brand-500 h-full rounded-full progress-bar"></div>
                     </div>
-                    <p id="scanStatus" role="status" aria-live="polite" class="mt-4 text-sm text-neutral-600 dark:text-neutral-400">Starting scan...</p>
+                    <p id="scanStatus" tabindex="-1" role="status" aria-live="polite" class="mt-4 text-sm text-neutral-600 dark:text-neutral-400">Enter a drive or folder, then scan.</p>
+                    <div id="scanActions" class="mt-6 flex gap-3">
+                        <button data-action="cancelScan" id="cancelScanButton" class="flex-1 px-6 py-3 rounded-lg border border-neutral-300 dark:border-neutral-600 font-semibold hover:bg-neutral-100 dark:hover:bg-neutral-700">Stop scan</button>
+                        <button data-action="startScan" id="startScanButton" class="flex-1 px-6 py-3 rounded-lg bg-brand-500 text-white font-semibold hover:bg-brand-600">Start scan</button>
+                    </div>
                 </div>
-            </div>
+            </dialog>
 
 
-    <!-- Confirmation Dialog -->
-    <dialog id="confirmDialog" class="p-0 rounded-2xl backdrop:bg-black/50 backdrop:backdrop-blur-sm">
-        <div class="bg-white dark:bg-neutral-800 p-8 rounded-2xl max-w-md w-full m-4">
-            <h3 class="text-xl font-bold mb-4">Confirm Deletion</h3>
-            <p class="text-neutral-600 dark:text-neutral-400 mb-6">These files will be moved to the Recycle Bin and can be restored later. Continue?</p>
+    <!-- API Key Dialog: in-page replacement for the old window.prompt() -->
+    <dialog id="apiKeyDialog" aria-labelledby="apiKeyTitle" class="p-0 rounded-2xl bg-white dark:bg-neutral-800 shadow-2xl w-full max-w-md backdrop:bg-black/50 backdrop:backdrop-blur-sm">
+        <div class="p-8">
+            <h3 class="font-bold text-lg mb-2" id="apiKeyTitle">Local EatUp API key</h3>
+            <p class="text-sm text-neutral-600 dark:text-neutral-400 mb-4">The key stays in this tab's session storage and is sent only to the local API. Save a blank value to clear it.</p>
+            <label for="apiKeyInput" class="block text-sm font-semibold mb-2">API key</label>
+            <input id="apiKeyInput" type="text" spellcheck="false" autocomplete="off"
+                   class="w-full mb-6 px-3 py-2 rounded-lg border border-neutral-300 dark:border-neutral-600 bg-white dark:bg-neutral-900">
             <div class="flex gap-3">
+                <button data-action="closeApiKeyDialog" class="flex-1 px-6 py-3 rounded-lg border border-neutral-300 dark:border-neutral-600 font-semibold hover:bg-neutral-100 dark:hover:bg-neutral-700">Cancel</button>
+                <button data-action="saveApiKey" class="flex-1 px-6 py-3 rounded-lg bg-brand-500 text-white font-semibold hover:bg-brand-600">Save</button>
+            </div>
+        </div>
+    </dialog>
+
+
+    <!-- Review Dialog: itemised preview before any deletion -->
+    <dialog id="confirmDialog" aria-labelledby="reviewTitle" class="p-0 rounded-2xl bg-white dark:bg-neutral-800 shadow-2xl w-full max-w-2xl backdrop:bg-black/50 backdrop:backdrop-blur-sm">
+        <div class="p-8" style="max-height:80vh;overflow-y:auto">
+            <h3 id="reviewTitle" class="text-xl font-bold mb-2">Review cleanup</h3>
+            <p id="reviewSummary" role="status" aria-live="polite" class="text-neutral-600 dark:text-neutral-400 mb-6"></p>
+            <div id="reviewActions" class="mb-6"></div>
+            <div id="reviewSkips" class="mb-6"></div>
+            <div id="reviewFailures" class="mb-6"></div>
+            <div class="flex gap-3 border-t border-neutral-200 dark:border-neutral-700 pt-6">
                 <button data-action="closeDialog" class="flex-1 px-6 py-3 rounded-lg border border-neutral-300 dark:border-neutral-600 font-semibold hover:bg-neutral-100 dark:hover:bg-neutral-700">Cancel</button>
-                <button data-action="executeCleanup" class="flex-1 px-6 py-3 rounded-lg bg-red-500 text-white font-semibold hover:bg-red-600">Delete</button>
+                <button id="confirmCleanupButton" data-action="executeCleanup" class="flex-1 px-6 py-3 rounded-lg bg-red-500 text-white font-semibold hover:bg-red-600">Move to Recycle Bin</button>
             </div>
         </div>
     </dialog>

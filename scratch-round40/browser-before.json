@@ -1,0 +1,34 @@
+{
+  "round": 40,
+  "fixture": {
+    "url": "http://127.0.0.1:4880/",
+    "realBackend": false,
+    "realDiskScan": false,
+    "realRecycleBinOperation": false,
+    "method": "Real page and real displayCleanupResults render function with controlled in-memory fixtures"
+  },
+  "before": {
+    "theme": "dark",
+    "viewportWidth": 1280,
+    "labelOpacity": "0.9",
+    "messageOpacity": "0.9",
+    "cases": {
+      "success": { "tone": "success", "ratios": [4.385, 6.561] },
+      "warning": { "tone": "warning", "ratios": [4.382] },
+      "failure": { "tone": "failure", "ratios": [5.465] },
+      "neutral": { "tone": "neutral", "ratios": [6.522] },
+      "zero-warning": { "tone": "warning", "ratios": [4.382] }
+    }
+  },
+  "focusedRegression": {
+    "command": "EATUP_APP_HTML=scratch-round40/app-before.html EATUP_APP_CSS=scratch-round40/app-before.css node tests/ui_app_result_panel_contrast_test.js",
+    "exitCode": 1,
+    "failure": "app.css contains #resultsAmountLabel, #freedMessage",
+    "log": "prefix-result-panel-contrast.log"
+  },
+  "notes": [
+    "Ratios are for both resultsAmountLabel and freedMessage; each case had the same computed color and opacity for those two elements.",
+    "Success ratios are against the gradient start and end respectively.",
+    "An initial inline-style candidate probe produced inconsistent values and was discarded; it is not used for any before or after claim."
+  ]
+}

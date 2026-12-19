@@ -1,0 +1,20 @@
+--- /c/Users/rober/OpenBot/Agents/agent-0e189f92-1cdf-4c0b-81c7-0204ec5fea23/eatup-pro/scratch-round32/treemap-before.js	2026-12-19 01:45:41.562198700 +0000
++++ /c/Users/rober/OpenBot/Agents/agent-0e189f92-1cdf-4c0b-81c7-0204ec5fea23/eatup-pro/tests/ui_app_treemap_labels_test.js	2026-12-19 01:46:20.398076000 +0000
+@@ -152,7 +152,7 @@
+             tiles[i].onclick();
+             const details = get('categoryDetails').textContent;
+             ok(details.startsWith(`${key} files:`), `clicking tile ${i} shows details for ${key}, matching its aria-label`);
+-            eq(details, `${key} files: ${sandbox.formatSize(BACKEND_CATEGORIES[key])}. This category could be cleaned up.`,
++            eq(details, `${key} files: ${sandbox.formatSize(BACKEND_CATEGORIES[key])}. This details view only shows storage information. Use the Cleanup screen to review files before anything moves to the Recycle Bin.`,
+                 `tile ${i} click details text is exact`);
+         });
+         // Keyboard activation reveals the same category the aria-label names.
+@@ -192,7 +192,7 @@
+             'aria-label carries the raw key via setAttribute, which is never parsed as HTML');
+         eq(tile.title, `${payload}: ${sandbox.formatSize(5)}`, 'tooltip carries the raw key via property assignment');
+         tile.onclick();
+-        eq(get('categoryDetails').textContent, `${payload} files: ${sandbox.formatSize(5)}. This category could be cleaned up.`,
++        eq(get('categoryDetails').textContent, `${payload} files: ${sandbox.formatSize(5)}. This details view only shows storage information. Use the Cleanup screen to review files before anything moves to the Recycle Bin.`,
+             'activation details carry the raw key via textContent, which is never parsed as HTML');
+     }
+ 

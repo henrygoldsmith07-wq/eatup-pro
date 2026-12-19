@@ -1,0 +1,23 @@
+--- scratch-round39/app-before.css	2026-12-19 03:17:31.777748200 +0000
++++ static/app.css	2026-12-19 03:20:54.506337400 +0000
+@@ -77,3 +77,20 @@
+         #results-section[data-result-tone="neutral"] #resultsIcon svg { color: #64748b; }
+         #results-section[data-result-tone="neutral"] #resultsAmountPanel { background: #475569; }
+         .dark #results-section[data-result-tone="neutral"] #resultsIcon svg { color: #94a3b8; }
++        /* Primary actions keep their established blue, green and red meanings
++           with darker default and hover tones for readable normal-sized text.
++           Scoped rules cover the gradients in the compiled Tailwind build
++           without changing any cleanup behavior or control state. */
++        button.bg-brand-500 { background-color: #2563eb; }
++        button.bg-brand-500:hover { background-color: #1d4ed8; }
++        button[data-action="quick-all"] { background-image: linear-gradient(to right bottom, #2563eb, #1e40af); }
++        button[data-action="quick-all"] .opacity-90 { opacity: 1; }
++        #storageResults .from-green-500.to-emerald-600 { background-image: linear-gradient(to right bottom, #15803d, #065f46); }
++        [data-action="performCleanup"] { color: #15803d; }
++        [data-action="performCleanup"]:hover { color: #065f46; }
++        #totalSpace { color: #15803d; }
++        .dark #totalSpace { color: #4ade80; }
++        #reviewCleanupButton.bg-green-500 { background-color: #15803d; }
++        #reviewCleanupButton.bg-green-500:hover { background-color: #166534; }
++        #confirmCleanupButton.bg-red-500 { background-color: #dc2626; }
++        #confirmCleanupButton.bg-red-500:hover { background-color: #b91c1c; }

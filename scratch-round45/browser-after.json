@@ -1,0 +1,45 @@
+{
+  "round": 45,
+  "date": "2026-12-19",
+  "fixture": "Controlled in-memory scan response on the real local app.html, static/app.js and edited static/app.css after a fresh reload; no backend, disk scan, user file or Recycle Bin operation.",
+  "viewport": "1280x900 custom viewport, reduced-motion emulation on",
+  "inputPreserved": "D:/Projects",
+  "results": [
+    {
+      "theme": "light",
+      "documentClientWidth": 1265,
+      "documentScrollWidth": 1265,
+      "track": "rgb(229, 229, 229)",
+      "categoryFill": "rgb(37, 99, 235)",
+      "categoryRatio": 4.103034654172985,
+      "categoryHeight": 12,
+      "scanIdleFill": "rgb(37, 99, 235)",
+      "scanIdleRatio": 4.103034654172985,
+      "scanIdleWidth": 134.390625,
+      "scanRunningImage": "linear-gradient(90deg, rgb(37, 99, 235), rgb(29, 78, 216), rgb(37, 99, 235))",
+      "scanRunningStopRatios": [4.103034654172985, 5.320049716145963, 4.103034654172985],
+      "scanRunningAnimation": "scan-indeterminate",
+      "scanRunningWidth": 153.59375,
+      "scanTrackWidth": 384,
+      "scanRunningWidthShare": 0.4
+    },
+    {
+      "theme": "dark",
+      "documentClientWidth": 1265,
+      "documentScrollWidth": 1265,
+      "track": "rgb(64, 64, 64)",
+      "categoryFill": "rgb(96, 165, 250)",
+      "categoryRatio": 4.078148704101391,
+      "categoryHeight": 12,
+      "scanIdleFill": "rgb(96, 165, 250)",
+      "scanIdleRatio": 4.078148704101391,
+      "scanIdleWidth": 134.390625,
+      "scanRunningImage": "linear-gradient(90deg, rgb(96, 165, 250), rgb(147, 197, 253), rgb(96, 165, 250))",
+      "scanRunningStopRatios": [4.078148704101391, 5.749749094154653, 4.078148704101391],
+      "scanRunningAnimation": "scan-indeterminate",
+      "scanRunningWidth": 153.59375,
+      "scanTrackWidth": 384,
+      "scanRunningWidthShare": 0.4
+    }
+  ]
+}

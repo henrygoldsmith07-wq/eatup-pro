@@ -1,0 +1,73 @@
+{
+  "round": 31,
+  "date": "2026-12-19",
+  "mode": "Real local static app.html in OpenBot Browser with controlled fetch responses. No real backend, disk scan, cleanup, Recycle Bin deletion or external service was used.",
+  "localUrl": "http://127.0.0.1:4317/app.html",
+  "desktop": {
+    "viewport": { "innerWidth": 1280, "clientWidth": 1265, "scrollWidth": 1265 },
+    "quickActionJourney": {
+      "actions": ["temp", "duplicates", "large", "all"],
+      "previewTypes": ["temp", "duplicates", "large", "smart"],
+      "previewRequestCount": 4,
+      "cleanupRunRequestCount": 0,
+      "reviewOpenedForEach": true,
+      "typedTargetPreserved": "D:/Projects",
+      "reviewTitle": "Review cleanup",
+      "focusAfterOpen": "Cancel button"
+    },
+    "keyboard": {
+      "tabReached": "quick-temp",
+      "focusOutline": "auto 3px",
+      "enterOpenedReview": true,
+      "focusAfterOpen": "Cancel button"
+    },
+    "accessibleDescriptions": "All four buttons reference quickActionNote; the note says every quick action opens a review and nothing moves to the Recycle Bin until confirmation.",
+    "screenshots": [
+      "C:\\Users\\rober\\OpenBot\\Agents\\agent-0e189f92-1cdf-4c0b-81c7-0204ec5fea23\\browser-screenshots\\screenshot-2026-12-19T01-37-26-259Z-91fb44f7.png",
+      "C:\\Users\\rober\\OpenBot\\Agents\\agent-0e189f92-1cdf-4c0b-81c7-0204ec5fea23\\browser-screenshots\\screenshot-2026-12-19T01-37-56-126Z-8057aa46.png"
+    ]
+  },
+  "phone": {
+    "viewport": { "innerWidth": 375, "clientWidth": 360, "scrollWidth": 360 },
+    "reducedMotion": true,
+    "mobileMenu": { "closedAfterStorageSelection": true, "ariaExpanded": "false", "focusReturnedTo": "mobileMenuBtn" },
+    "quickActionBounds": { "left": 24, "right": 336, "width": 312 },
+    "reviewJourney": {
+      "action": "duplicates",
+      "previewRequestCount": 1,
+      "cleanupRunRequestCount": 0,
+      "dialog": { "left": 16, "right": 344, "width": 328, "clientWidth": 328, "scrollWidth": 328 },
+      "typedTargetPreserved": "D:/Projects",
+      "focusAfterOpen": "Cancel button"
+    },
+    "note": {
+      "text": "Every quick action opens a review. Nothing moves to the Recycle Bin until you confirm.",
+      "boundsAfterScroll": { "left": 24, "right": 336, "width": 312 },
+      "pageScrollWidth": 360
+    },
+    "screenshots": [
+      "C:\\Users\\rober\\OpenBot\\Agents\\agent-0e189f92-1cdf-4c0b-81c7-0204ec5fea23\\browser-screenshots\\screenshot-2026-12-19T01-38-27-928Z-d0edf57b.png",
+      "C:\\Users\\rober\\OpenBot\\Agents\\agent-0e189f92-1cdf-4c0b-81c7-0204ec5fea23\\browser-screenshots\\screenshot-2026-12-19T01-38-37-917Z-79a17ee0.png",
+      "C:\\Users\\rober\\OpenBot\\Agents\\agent-0e189f92-1cdf-4c0b-81c7-0204ec5fea23\\browser-screenshots\\screenshot-2026-12-19T01-38-39-175Z-3f067d95.png"
+    ]
+  },
+  "checks": {
+    "baselineSuites": 18,
+    "baselineChecks": 853,
+    "finalSuites": 19,
+    "finalChecks": 904,
+    "focusedChecks": 51,
+    "focusedAfterExit": 0,
+    "focusedBeforeExit": 1,
+    "focusedBeforeFailure": "temp names the review action",
+    "nodeSyntax": "passed for static/app.js, every tests/ui_app_*.js file and the temporary static server",
+    "gitDiffCheck": "passed",
+    "pythonPytest": "unrun: py -m pytest --version reported No module named pytest",
+    "npmBuildTypecheckLint": "unrun: no package.json is present in the working tree"
+  },
+  "unrunOrLimited": [
+    "No real backend, disk scan, Recycle Bin deletion, screen-reader software, real-device motion, haptics, no-script rendering, computed contrast audit or performance-budget measurement.",
+    "No competitor executable was run; research used official public pages and documentation only.",
+    "Inspicado remained unavailable with HTTP 503."
+  ]
+}

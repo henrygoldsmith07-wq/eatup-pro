@@ -1,0 +1,54 @@
+{
+  "fixture": "Local static page with an in-memory exclusions API on 127.0.0.1:4339. No real backend, disk scan, protected path, Recycle Bin operation, or user file was used.",
+  "preFix": {
+    "observedAt": "2026-12-19T02:08:43Z",
+    "innerWidth": 1280,
+    "documentWidth": 1280,
+    "buttons": [
+      { "name": "Unprotect C:\\keep", "width": 95.89, "height": 22, "paddingTop": "0px", "paddingBottom": "0px" },
+      { "name": "Unprotect D:\\important folder", "width": 95.89, "height": 22, "paddingTop": "0px", "paddingBottom": "0px" }
+    ],
+    "coverageTest": "tests/css_utility_coverage_test.js exited 1, missing exactly: py-1 (coverage-before.log)",
+    "screenshot": "desktop-before.png"
+  },
+  "finalSource": {
+    "desktop": {
+      "capturedAt": "2026-12-19T02:10:45Z",
+      "innerWidth": 1280,
+      "documentWidth": 1280,
+      "readyState": "complete",
+      "sectionHidden": false,
+      "buttons": [
+        { "name": "Unprotect C:\\keep", "width": 95.89, "height": 30, "paddingTop": "4px", "paddingBottom": "4px" },
+        { "name": "Unprotect D:\\important folder", "width": 95.89, "height": 30, "paddingTop": "4px", "paddingBottom": "4px" }
+      ],
+      "reducedMotion": true,
+      "screenshot": "desktop-after.png"
+    },
+    "phone": {
+      "capturedAt": "2026-12-19T02:09:39Z",
+      "innerWidth": 375,
+      "documentWidth": 375,
+      "buttons": [
+        { "name": "Unprotect C:\\keep", "x": 204, "width": 95.89, "height": 30, "paddingTop": "4px", "paddingBottom": "4px" },
+        { "name": "Unprotect D:\\important folder", "x": 204, "width": 95.89, "height": 30, "paddingTop": "4px", "paddingBottom": "4px" }
+      ],
+      "reducedMotion": true,
+      "screenshot": "phone-after.png"
+    }
+  },
+  "keyboardJourney": {
+    "viewport": "375 px phone width",
+    "actions": "typed D:/typed into #exclusionPath, focused the first Unprotect button, pressed Enter",
+    "status": "Unprotected C:\\keep.",
+    "remainingNames": ["Unprotect D:\\important folder"],
+    "activeElement": { "tag": "BUTTON", "accessibleName": "Unprotect D:\\important folder" },
+    "typedInputPreserved": "D:/typed",
+    "apiRequests": ["/api/v1/exclusions", "/api/v1/exclusions/remove"]
+  },
+  "verificationNotes": [
+    "The first after-fix desktop screenshot caught the Storage section because the automation clicked Cleanup before the page load handler finished; the capture was retaken after document.readyState was complete and that retake is the desktop evidence above.",
+    "A fixture-restore POST sent with invalid JSON escaping crashed the temporary fixture server (exit 1, JSON.parse SyntaxError in the fixture add handler). This was a verification-script issue, not a product failure; the retake used a fresh fixture that starts with both paths.",
+    "No real backend, disk scan, Recycle Bin deletion, screen-reader software, real-device, no-script rendering, computed contrast audit, or performance measurement ran."
+  ]
+}

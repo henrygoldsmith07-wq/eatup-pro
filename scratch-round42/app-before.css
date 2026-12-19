@@ -1,0 +1,107 @@
+@media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+        }
+.reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        .dark body { color: #f5f5f5; }
+        .dark .text-neutral-500, .dark .text-neutral-600 { color: #d4d4d8; }
+        .glass-nav { background-color: rgba(255,255,255,0.95); backdrop-filter: blur(24px); }
+        .dark .glass-nav { background-color: rgba(7,9,14,0.95); }
+        @keyframes progress { 0% { width: 0%; } 100% { width: 100%; } }
+        .animate-progress { animation: progress 2s ease-out forwards; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        .spin-slow { animation: spin 1s linear infinite; }
+        .progress-bar { transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
+        @keyframes scan-indeterminate { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+        .progress-indeterminate {
+            width: 40% !important;
+            background-image: linear-gradient(90deg, #3b82f6, #93c5fd, #3b82f6);
+            animation: scan-indeterminate 1.4s ease-in-out infinite;
+        }
+        .progress-idle { background-image: none; animation: none; }
+        .file-card { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .file-card:hover { transform: translateX(4px); }
+        @media (max-width: 768px) {
+            .mobile-menu { transform: translateX(100%); transition: transform 0.3s ease-out; }
+            .mobile-menu.open { transform: translateX(0); }
+        }
+        /* Native dialogs would otherwise stretch edge to edge on narrow
+           screens; keep a gutter until the max-w-* caps take over. */
+        @media (max-width: 704px) {
+            dialog#scanModal, dialog#confirmDialog, dialog#apiKeyDialog { max-width: calc(100% - 2rem); }
+        }
+        /* Treemap tiles are buttons: show a clear focus indicator and reveal
+           the category label on keyboard focus, not only on hover. The
+           inset white outline stays visible on every tile colour. */
+        .treemap-item:focus-visible { outline: 3px solid #ffffff; outline-offset: -3px; }
+        .treemap-item:focus-visible .treemap-label { opacity: 1; }
+        /* Long drive and folder names wrap inside the scan dialog instead of
+           forcing a horizontal scrollbar on phone screens. */
+        #scanStatus { overflow-wrap: anywhere; }
+        /* Cleanup focus lands on the status when the drive input is hidden. */
+        #scanStatus:focus { outline: 2px solid currentColor; outline-offset: 4px; }
+        /* Stop looks unavailable while its request is queued or in flight. */
+        #cancelScanButton:disabled { opacity: 0.6; cursor: wait; }
+        /* A pending cleanup review is visibly unavailable as well as disabled
+           to pointer and assistive-technology users. */
+        [data-cleanup-pending="true"] { opacity: 0.6; cursor: wait; }
+        /* Keep the review explanation and its actions readable on a phone.
+           The desktop row retains its original spacing and alignment. */
+        .cleanup-preview-actions { display: flex; flex-direction: column; gap: 1rem; }
+        .cleanup-preview-buttons { flex-direction: column; }
+        @media (min-width: 768px) {
+            .cleanup-preview-actions { flex-direction: row; justify-content: space-between; align-items: center; }
+            .cleanup-preview-buttons { flex-direction: row; }
+        }
+        /* The compiled Tailwind build in static/tailwind.css predates the
+           py-1 utility used by the protected-paths Unprotect button, so the
+           class had no rule and the button rendered 22 px tall with no
+           vertical padding. Mirror the utility's exact value here until the
+           stylesheet is rebuilt; tests/css_utility_coverage_test.js fails if
+           any referenced class loses its rule again. */
+        .py-1 { padding-top: .25rem; padding-bottom: .25rem; }
+        /* Result outcomes keep their wording, icon shape and panel label in
+           sync. These ID-scoped rules override the static classes for each
+           tone. Success keeps its green check and gradient, darkened enough
+           for white text and a visible light-mode icon. */
+        #results-section[data-result-tone="success"] #resultsIcon svg { color: #15803d; }
+        #results-section[data-result-tone="success"] #resultsAmountPanel { background: linear-gradient(to right bottom, #15803d, #065f46); }
+        .dark #results-section[data-result-tone="success"] #resultsIcon svg { color: #22c55e; }
+        #results-section[data-result-tone="warning"] #resultsIcon { background-color: rgba(245, 158, 11, 0.2); }
+        #results-section[data-result-tone="warning"] #resultsIcon svg { color: #d97706; }
+        #results-section[data-result-tone="warning"] #resultsAmountPanel { background: #b45309; }
+        #results-section[data-result-tone="failure"] #resultsIcon { background-color: rgba(239, 68, 68, 0.2); }
+        #results-section[data-result-tone="failure"] #resultsIcon svg { color: #dc2626; }
+        #results-section[data-result-tone="failure"] #resultsAmountPanel { background: #b91c1c; }
+        #results-section[data-result-tone="neutral"] #resultsIcon { background-color: rgba(100, 116, 139, 0.2); }
+        #results-section[data-result-tone="neutral"] #resultsIcon svg { color: #64748b; }
+        #results-section[data-result-tone="neutral"] #resultsAmountPanel { background: #475569; }
+        .dark #results-section[data-result-tone="neutral"] #resultsIcon svg { color: #94a3b8; }
+        /* Primary actions keep their established blue, green and red meanings
+           with darker default and hover tones for readable normal-sized text.
+           Scoped rules cover the gradients in the compiled Tailwind build
+           without changing any cleanup behavior or control state. */
+        button.bg-brand-500 { background-color: #2563eb; }
+        button.bg-brand-500:hover { background-color: #1d4ed8; }
+        button[data-action="quick-all"] { background-image: linear-gradient(to right bottom, #2563eb, #1e40af); }
+        button[data-action="quick-all"] .opacity-90 { opacity: 1; }
+        #storageResults .from-green-500.to-emerald-600 { background-image: linear-gradient(to right bottom, #15803d, #065f46); }
+        [data-action="performCleanup"] { color: #15803d; }
+        [data-action="performCleanup"]:hover { color: #065f46; }
+        #totalSpace { color: #15803d; }
+        .dark #totalSpace { color: #4ade80; }
+        #reviewCleanupButton.bg-green-500 { background-color: #15803d; }
+        #reviewCleanupButton.bg-green-500:hover { background-color: #166534; }
+        #confirmCleanupButton.bg-red-500 { background-color: #dc2626; }
+        #confirmCleanupButton.bg-red-500:hover { background-color: #b91c1c; }
+        /* Result secondary text stays fully opaque: at 0.9 opacity the
+           success gradient start measured 4.385:1 and warning panels
+           4.382:1, below the 4.5:1 normal-text minimum. Full opacity
+           measures at least 5.016:1 on every current result tone. */
+        #resultsAmountLabel, #freedMessage { opacity: 1; }
+/* Large-file sizes are normal-sized text, not large-text headings. The
+   original brand-500 blue measured 3.524:1 on the light file panel. These
+   scoped brand tones keep that panel readable without changing any file
+   data, selection, review or cleanup behavior. */
+#filesList .text-brand-500 { color: #2563eb; }
+.dark #filesList .text-brand-500 { color: #60a5fa; }

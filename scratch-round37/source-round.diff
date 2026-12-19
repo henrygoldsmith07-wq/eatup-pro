@@ -1,0 +1,36 @@
+--- scratch-round37/app-before.js	2026-12-19 02:49:51.365668300 +0000
++++ static/app.js	2026-12-19 02:51:20.003837100 +0000
+@@ -218,12 +218,31 @@
+             }
+             
+             const catNames = ['Applications', 'Videos', 'Documents', 'Images', 'Music', 'Downloads', 'System', 'Other'];
+-            const icons = ['💿', '🎬', '📄', '🖼️', '🎵', '📥', '⚙️', '📦'];
+             const colors = ['text-blue-500', 'text-green-500', 'text-purple-500', 'text-orange-500', 'text-red-500', 'text-teal-500', 'text-indigo-500', 'text-pink-500'];
++
++            // Icons belong to category names, never to array positions. The
++            // backend category set and order can differ from any hardcoded
++            // list (the live backend also returns Temporary, which the old
++            // positional list did not include, so Other wrapped around to
++            // the Applications icon). Unknown names fall back to the box
++            // used for Other, the catch-all meaning. Temporary shares the
++            // wastebasket the cleanup screen already uses for its Temporary
++            // Files row, so one concept keeps one symbol across screens.
++            const categoryIcons = {
++                'Applications': '💿',
++                'Videos': '🎬',
++                'Documents': '📄',
++                'Images': '🖼️',
++                'Music': '🎵',
++                'Downloads': '📥',
++                'System': '⚙️',
++                'Temporary': '🗑️',
++                'Other': '📦',
++            };
+             
+             Object.entries(categories).forEach(([name, size], index) => {
+                 const percentage = ((size / total) * 100).toFixed(1);
+-                const icon = icons[index % icons.length];
++                const icon = categoryIcons[name] || '📦';
+                 const colorClass = colors[index % colors.length];
+                 
+                 const barContainer = document.createElement('div');

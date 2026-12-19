@@ -1,0 +1,35 @@
+--- /c/Users/rober/OpenBot/Agents/agent-0e189f92-1cdf-4c0b-81c7-0204ec5fea23/eatup-pro/scratch-round42/app-before.css	2026-12-19 03:52:31.379405800 +0000
++++ /c/Users/rober/OpenBot/Agents/agent-0e189f92-1cdf-4c0b-81c7-0204ec5fea23/eatup-pro/static/app.css	2026-12-19 03:58:11.025321600 +0000
+@@ -105,3 +105,32 @@
+    data, selection, review or cleanup behavior. */
+ #filesList .text-brand-500 { color: #2563eb; }
+ .dark #filesList .text-brand-500 { color: #60a5fa; }
++
++/* Treemap text stays fully opaque and dark on the unchanged tile colors.
++   Size text yields to the category name on hover and keyboard focus. Tiles
++   too narrow or short for either text layer suppress it instead of clipping
++   it; the existing tooltip, accessible name, details and category list keep
++   the full category and size available. */
++#storageMap .treemap-item { container-type: size; }
++#storageMap .treemap-item:hover { opacity: 1; }
++#storageMap .treemap-item:focus-visible { outline-color: #000000; }
++#storageMap .treemap-label {
++    display: block;
++    inset: 50% 0 auto 0;
++    transform: translateY(-50%);
++    height: 20px;
++    line-height: 20px;
++    padding: 0 .25rem;
++    text-align: center;
++    white-space: nowrap;
++    overflow: hidden;
++    text-overflow: ellipsis;
++    color: #000000;
++}
++#storageMap .treemap-item > div:last-child { color: #000000; opacity: 1; }
++#storageMap .treemap-item:hover > div:last-child,
++#storageMap .treemap-item:focus-visible > div:last-child { opacity: 0; }
++@container (max-width: 119px), (max-height: 23px) {
++    #storageMap .treemap-label,
++    #storageMap .treemap-item > div:last-child { display: none; }
++}

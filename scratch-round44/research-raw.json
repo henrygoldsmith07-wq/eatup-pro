@@ -1,0 +1,442 @@
+[
+  {
+    "name": "WinDirStat",
+    "url": "https://github.com/windirstat/windirstat/wiki/Reading-Results",
+    "title": "Reading Results · windirstat/windirstat Wiki · GitHub",
+    "finalUrl": "https://github.com/windirstat/windirstat/wiki/Reading-Results",
+    "text": "Skip to content\nNavigation Menu\nProducts\nDevelopers\nBusinesses\nResources\nPricing\nSearch\n/\nSign in\nSign up\nwindirstat\nwindirstat\nRepository navigation\nCode\nIssues\n34\n (34)\nPull requests\n6\n (6)\nDiscussions\nActions\nWiki\nSecurity and quality\nInsights\nReading Results\nEdit\n \nNew page\nBryan Berns edited this page  · 2 revisions\nReading Results\n\nWinDirStat presents one scan through several linked views. Start with the largest files and folders, then use the visualization and other tabs to understand what occupies the space.\n\nFile Tree\n\nThe All Files tab is the primary result view. Expand large folders, sort by size columns, and work down until you find specific files or folders that explain disk usage. Right-click a list header to choose which columns are visible. The Folder List settings page also controls optional columns in the main tree.\n\nCommon columns:\n\nColumn\tMeaning\nSize Proportion\tVisual size bar showing an item's share of its parent and the total scan.\nPercentage\tShare of the total scan or parent folder, depending on the percentage display mode.\nPhysical Size\tDisk space allocated to the item. This can differ from logical size because of compression, sparse files, hardlinks, cluster size, or file-system behavior.\nLogical Size\tFile content length reported by the file system. This is the size most programs show as file size.\nFiles, Folders, Items\tCounts below a folder.\nLast Change\tLast write time.\nAttributes\tFile attribute letters.\nOwner\tFile owner, if the owner column is enabled.\nHash Prefix\tHash state or prefix for files involved in duplicate detection or manual hashing.\n\nUse View > Use Physical Size or Use Logical Size to choose the size basis for the visualization, size proportions, and percentages. View > Show Absolute Percentages uses the total scan as the denominator; uncheck it to show percentages relative to the item's parent. Absolute percentages are enabled by default.\n\nHover over a size proportion bar to see both the total-scan and parent-folder percentages.\n\nAttribute letters:\n\nLetter\tMeaning\nR\tRead-only\nH\tHidden\nS\tSystem\nA\tArchive\n@\tReparse point, such as a symlink, junction, or mount point\nC\tCompressed\nO\tOffline\nE\tEncrypted\nZ\tSparse\n\nThe status bar shows selection counts and size statistics, including the number of selected items, files, and folders.\n\nFree and Unknown Space\n\nOptions > Show Free Space adds a <Free Space> item under drives. It represents space Windows reports as free.\n\nOptions > Show Unknown adds an <Unknown> item under drives. Unknown space is the difference between drive usage reported by Windows and the files WinDirStat could account for. It can come from file-system metadata, restore points and shadow storage, inaccessible folders, excluded paths, hardlinks, or changes made while scanning.\n\nVolume and free-space statistics are also available for administrative drive shares such as \\\\server\\C$. Flame graphs and sunbursts label free and unknown space when these items are shown.\n\nHardlinks\n\nWhen hardlink processing is enabled, WinDirStat can identify files that share the same file record. This prevents duplicate physical space from being counted multiple times. Hardlinked files can appear under a <Hardlinks> item, and selecting the physical size of a hardlink can navigate between the hardlink summary and the actual file entry.\n\nExtension List\n\nThe extension list groups files by extension. It shows extension, color, description, total bytes, percentage of bytes, and file count. Use it to find which file types use the most space and identify their visualization colors.\n\nRight-click an extension to search for matching files, or double-click it. Options > Group Unregistered Types combines file extensions that Windows does not recognize into a shared group and color.\n\nVisualizations and Window Layouts\n\nThe View menu selects the visualization:\n\nView\tWhat it shows\nTreemap > Rows\tNested rectangles arranged in rows; the traditional KDirStat layout. Each file occupies an area proportional to its size.\nTreemap > Squarified\tNested rectangles arranged to favor square shapes; the traditional SequoiaView layout.\nTreemap > Hilbert or Moore\tAlternative rectangle layouts following space-filling curves.\nFlame Graph\tFolder depth in stacked rows, with widths proportional to size.\nSunburst\tFolder depth in concentric rings, with angular spans proportional to size.\n\nFile colors correspond to the extension list. Selecting a shape selects the corresponding item; hovering shows its path and size in the status bar.",
+    "links": [
+      {
+        "href": "https://github.com/windirstat/windirstat/wiki/Reading-Results#start-of-content",
+        "text": "Skip to content"
+      },
+      {
+        "href": "https://github.com/login?return_to=https%3A%2F%2Fgithub.com%2Fwindirstat%2Fwindirstat%2Fwiki%2FReading-Results",
+        "text": "Sign in"
+      },
+      {
+        "href": "https://github.com/login?return_to=https%3A%2F%2Fgithub.com%2Fwindirstat%2Fwindirstat%2Fwiki%2FReading-Results",
+        "text": "Sign in"
+      },
+      {
+        "href": "https://github.com/windirstat/windirstat/wiki/Reading-Results",
+        "text": "Reload"
+      },
+      {
+        "href": "https://github.com/windirstat/windirstat/wiki/Reading-Results",
+        "text": "Reload"
+      },
+      {
+        "href": "https://github.com/windirstat/windirstat/wiki/Reading-Results",
+        "text": "Reload"
+      },
+      {
+        "href": "https://github.com/windirstat/windirstat/wiki/Reading-Results#wiki-pages-box",
+        "text": "Jump to bottom"
+      },
+      {
+        "href": "https://github.com/windirstat/windirstat/wiki/Reading-Results/_edit",
+        "text": "Edit"
+      },
+      {
+        "href": "https://github.com/windirstat/windirstat/wiki/Reading-Results/_history",
+        "text": "2 revisions"
+      },
+      {
+        "href": "https://github.com/windirstat/windirstat/wiki/Reading-Results#reading-results",
+        "text": ""
+      },
+      {
+        "href": "https://github.com/windirstat/windirstat/wiki/Reading-Results#file-tree",
+        "text": ""
+      },
+      {
+        "href": "https://github.com/windirstat/windirstat/wiki/Reading-Results#free-and-unknown-space",
+        "text": ""
+      },
+      {
+        "href": "https://github.com/windirstat/windirstat/wiki/Reading-Results#hardlinks",
+        "text": ""
+      },
+      {
+        "href": "https://github.com/windirstat/windirstat/wiki/Reading-Results#extension-list",
+        "text": ""
+      },
+      {
+        "href": "https://github.com/windirstat/windirstat/wiki/Reading-Results#visualizations-and-window-layouts",
+        "text": ""
+      },
+      {
+        "href": "https://github.com/windirstat/windirstat/wiki/Reading-Results#largest-duplicate-and-search-tabs",
+        "text": ""
+      }
+    ],
+    "status": "completed"
+  },
+  {
+    "name": "WizTree",
+    "url": "https://diskanalyzer.com/",
+    "title": "WizTree - The Fastest Disk Space Analyzer",
+    "finalUrl": "https://diskanalyzer.com/",
+    "text": "WizTree is now available for macOS & Linux!  \n WizTree\nDONATE/BUY\nDOWNLOAD\nABOUT\nSUPPORT\nGUIDES\nAPPS\n© 2026\nAntibody Software\n\n\n\n\nWizTree\n Windows  /   macOS  /  \n Linux\n\n\nThe FASTEST Disk Space Analyzer\n\n46x faster than WinDirStat!\n\n\nFind the files and folders using the most space on your hard drive - QUICKLY!\n\n\nFree for personal use.\n\n\n\nDOWNLOAD\n\n\nDONATE/BUY\nWizTree is used and trusted by many large organizations, such as:\n\nMeta Platforms (facebook), Rolex, Valve Software, CD Projekt Red, Activision, U-Haul, Square Enix, Panasonic, Nvidia, KPMG, ZeniMax Media, ...\n\n... and more!\n\nWizTree is my go-to program when it comes to finding large files on Windows to free up disk space... super easy to use, lightning fast...\n\nMartin Brinkmann (ghacks.net)\n\nFind the largest files on your hard drive\nPrev\nNext\n1\n2\n3\n4\n5\n6\n7\n8\n\n\nLEARN MORE ABOUT WIZTREE...\n\n\nBENEFITS\nWhy use WizTree?\nFree up your disk space\n\nWizTree makes it very easy to locate and remove \"Space hogs\" from your hard drive. The visual tree map displays the sizes of all of your files visually, helping you to quickly locate large files and folders.\n\nSave Time\n\nDon't waste time waiting for the disk scan results. WizTree does in seconds what similar applications take minutes to do.\n\nRegular updates\n\nWizTree is in active development and new features are added regularly. If you have any suggestions for new features please contact us.\n\nIt's FAST\n\nWhen scanning NTFS formatted drives, WizTree reads the hard drive's Master File Table (MFT) directly from the disk (like Everything Search does). It can also quickly scan non NTFS and network drives.\n\nIt's ACCURATE\n\nUnlike similar applications, WizTree correctly handles hard linked files (doesn't count them more than once). The total allocated space reported by WizTree will actually match what Windows reports.\n\nIt's FREE\n\nWizTree is free for personal use. However you can help support further development and use it commercially by purchasing a \"Supporter Code\". Large organisations should purchase an Enterprise license for unlimited use.\n\nCopyright © 2026 Antibody Software Limited. All Rights Reserved. ()",
+    "links": [
+      {
+        "href": "https://diskanalyzer.com/wiztree-vs-wiztreemac-vs-wiztreenix",
+        "text": "WizTree is now available for macOS & Linux!"
+      },
+      {
+        "href": "https://diskanalyzer.com/",
+        "text": "WizTree"
+      },
+      {
+        "href": "https://diskanalyzer.com/donate",
+        "text": "DONATE/BUY"
+      },
+      {
+        "href": "https://diskanalyzer.com/donate",
+        "text": "Donate/Buy"
+      },
+      {
+        "href": "https://diskanalyzer.com/renewal",
+        "text": "Renew License (50% off regular price)"
+      },
+      {
+        "href": "https://diskanalyzer.com/distribution-license",
+        "text": "Distribution License"
+      },
+      {
+        "href": "https://diskanalyzer.com/download",
+        "text": "DOWNLOAD"
+      },
+      {
+        "href": "https://diskanalyzer.com/download",
+        "text": "Download WizTree"
+      },
+      {
+        "href": "https://diskanalyzer.com/download#updates",
+        "text": "Update/Upgrade WizTree"
+      },
+      {
+        "href": "https://diskanalyzer.com/wiztree-old-versions",
+        "text": "Download old versions of WizTree"
+      },
+      {
+        "href": "https://diskanalyzer.com/about",
+        "text": "ABOUT"
+      },
+      {
+        "href": "https://diskanalyzer.com/about",
+        "text": "What is WizTree?"
+      },
+      {
+        "href": "https://diskanalyzer.com/about#features",
+        "text": "Features"
+      },
+      {
+        "href": "https://diskanalyzer.com/whats-new",
+        "text": "What's new?"
+      },
+      {
+        "href": "https://diskanalyzer.com/wiztreemac-vs-wiztree",
+        "text": "WizTreeMac (macOS) vs WizTree (Windows)"
+      },
+      {
+        "href": "https://diskanalyzer.com/wiztree-vs-windirstat",
+        "text": "WizTree vs WinDirStat"
+      }
+    ],
+    "status": "completed"
+  },
+  {
+    "name": "Microsoft Storage",
+    "url": "https://support.microsoft.com/en-us/windows/experience/storage-filemanagement/free-up-drive-space-in-windows",
+    "title": "Free up drive space in Windows | Microsoft Support",
+    "finalUrl": "https://support.microsoft.com/en-us/windows/experience/storage-filemanagement/free-up-drive-space-in-windows",
+    "text": "Skip to main content\nSupport\nMicrosoft 365\nOffice\nProducts\nDevices\nAccount & billing\nResources\nBuy Microsoft 365\nSearch\nSign in\nME\nFree up drive space in Windows\nApplies To\nGet help with Copilot\nHow do I run antivirus software to free up space?\nHow do I create a storage space to expand capacity?\nHow do I turn on OneDrive Files On-Demand?\n\nIf your PC is running out of storage space, you may notice slower performance or trouble installing Windows updates. Freeing up space can help your device run better and stay secure. Below are several easy ways to free up space in Windows. Try them in order—after each step, check to see if you’ve freed up enough space before moving on to the next one.\n\nWindows 11\nWindows 10\n\nTo check the total disk space left on your Windows 11 device, select File Explorer from the taskbar, and then select This PC on the left. The available space on your drive will appear under Devices and drives.\n\nNote\n\nIf you follow the steps below and continue to have trouble updating Windows because of low disk space, resetting or reinstalling Windows might help. For more info, see Reinstall Windows.\n\nIf you're getting a Low Disk Space error because of a full Temp folder\n\nIf you used Cleanup recommendations to free up space on your device and then see a Low Disk Space error, it’s possible that your Temp folder is quickly filling up with application (.appx) files that are used by Microsoft Store. To fix this problem, you’ll need to reset the Store, clear the Store cache, and run the Windows Update troubleshooter:\n\nTo reset Microsoft Store, select Start   > Settings   > System   > Troubleshoot   > Other troubleshooters  , then next to Windows Store Apps  , select Run.\nTo clear the Microsoft Store cache, press the Windows Logo Key  + R to open the Run dialog box, then type wsreset.exe and select OK. A blank Command Prompt window will open, and after about ten seconds the window will close and the Store will open automatically.\nTo reset Windows Update, select Start   > Settings   > System   > Troubleshoot   > Other troubleshooters  , then next to Windows Update  , select Run.\nRestart your computer and see if you are still experiencing the issue.\nFree up space with Storage Sense\n\nStorage Sense can automatically free up drive space for you by getting rid of items that you don't need, like temporary files and items in your Recycle Bin.\n\nTip\n\nDownload the Microsoft PC Assist app to clean up unnecessary files and free up storage in a few steps.\n\nFor more info, see Manage drive space with Storage Sense.\n\nFree up space with Cleanup recommendations\n\nIf you don't want to use Storage Sense, Cleanup recommendations can help you identify and clean up temporary files and system files from your device.\n\nSelect Start   > Settings  > System   > Storage  > Cleanup recommendations.\n\nReview each of the categories, including Temporary files, Large or unused files, Files synced to the cloud, and Unused apps, and select the items you'd like to remove. Windows will suggest files for you and show the amount of space you'll save when you remove those items.\n\nAfter you've selected items to remove, select the Clean up button for each section.\n\nNote\n\nIf it’s been fewer than 10 days since you upgraded Windows, your previous version of Windows will be listed as a system file you can delete. If you need to free up drive space, you can delete it, but keep in mind that you'll be deleting your Windows.old folder, which contains files that give you the option to go back to your previous version of Windows. If you delete your previous version of Windows, this can't be undone, and you won't be able to go back to your previous version of Windows.\n\nUse external storage to install the latest Windows update\n\nWindows may indicate that it needs more space to get the latest Windows feature update. You can use an external storage device to help you complete the update.\n\nTo learn more, see Get more space with external storage.\n\nDelete personal files or move them to an external storage device\n\nPersonal files such as videos, music, photos, and documents can take up a lot of space on your device. To see which files are using the most space:\n\nSelect File Explorer  from the taskbar and find the files you want to move.\nUnder This PC in the menu on the left, select a folder to see what files are saved in it. The Videos, Music, Pictures, and Downloads folders usually contain the largest files that you’ve saved to your device.\nTo see the size of the files in a folder, s",
+    "links": [
+      {
+        "href": "https://support.microsoft.com/en-us/windows/experience/storage-filemanagement/free-up-drive-space-in-windows#supArticleContent",
+        "text": "Skip to main content"
+      },
+      {
+        "href": "https://m365.cloud.microsoft/chat/entity1-d870f6cd-4aa5-4d42-9626-ab690c041429/eyJpZCI6ImM0YTYzMzMyLWZlMWEtNGFkNC1iYjM0LWMzYTc2ZTA2NzMyYSIsInNjZW5hcmlvIjoidHJ5aW5hcHB0dXJibyIsInJlZmVycmFsIjp7ImNtbWlkIjoiY21tZmNjbzNxd20ifSwidmVyc2lvbiI6MS4zLCJjaGF0VHlwZSI6IndvcmsiLCJwcm9wZXJ0aWVzIjp7ImNsaWNrVGltZXN0YW1wIjoiMjAyNi0wNi0xMlQwNDowNzoyNi44MTlaIn0sInR1cmJvUHJvbXB0SWQiOiJjNGE2MzMzMi1mZTFhLTRhZDQtYmIzNC1jM2E3NmUwNjczMmEiLCJ0dXJib1Byb21wdEVudmlyb25tZW50IjoiUFJPRCIsImNvcnJlbGF0aW9uSWQiOiI0NzdlOWRmYS05YjZhLTQ3MTctODc5MS1lNjMxNmRlMjJjMDQifQ==?fromcode=cmmfcco3qwm&cmmid=cmmfcco3qwm&ocid=cmmfcco3qwm",
+        "text": "How do I create a storage space to expand capacity?"
+      },
+      {
+        "href": "https://support.microsoft.com/en-us/windows/experience/storage-filemanagement/free-up-drive-space-in-windows#tabpanel_1_windows-11",
+        "text": "Windows 11"
+      },
+      {
+        "href": "https://support.microsoft.com/en-us/windows/experience/storage-filemanagement/free-up-drive-space-in-windows#tabpanel_1_windows-10",
+        "text": "Windows 10"
+      },
+      {
+        "href": "https://aka.ms/PCAssist/StorageCleanup",
+        "text": "Microsoft PC Assist app"
+      },
+      {
+        "href": "https://support.microsoft.com/en-us/windows/experience/storage-filemanagement/manage-drive-space-with-storage-sense",
+        "text": "Manage drive space with Storage Sense"
+      },
+      {
+        "href": "https://support.microsoft.com/en-us/topic/429b12ba-f514-be0b-4924-ca6d16fa1d65#bkmk_external_storage",
+        "text": "Get more space with external storage"
+      },
+      {
+        "href": "ms-settings:storagesense?activationSource=SMC-Article-12425",
+        "text": "Open Storage settings"
+      },
+      {
+        "href": "https://go.microsoft.com/fwlink/p/?linkid=860939",
+        "text": "Save disk space with OneDrive Files On-Demand for Windows"
+      },
+      {
+        "href": "https://support.microsoft.com/en-us/windows/experience/storage-filemanagement/manage-drive-space-with-storage-sense",
+        "text": "Manage drive space with Storage Sense"
+      },
+      {
+        "href": "https://support.microsoft.com/en-us/topic/429b12ba-f514-be0b-4924-ca6d16fa1d65#bkmk_external_storage",
+        "text": "Get more space with external storage"
+      },
+      {
+        "href": "ms-settings:storagesense?activationSource=SMC-Article-12425",
+        "text": "Open Storage settings"
+      },
+      {
+        "href": "https://go.microsoft.com/fwlink/p/?linkid=860939",
+        "text": "Save disk space with OneDrive Files On-Demand for Windows"
+      },
+      {
+        "href": "https://visualstudio.microsoft.com/",
+        "text": "Visual Studio"
+      },
+      {
+        "href": "https://support.microsoft.com/en-us/windows/experience/storage-filemanagement/free-up-drive-space-in-windows#",
+        "text": "Manage cookies"
+      }
+    ],
+    "status": "completed"
+  },
+  {
+    "name": "BleachBit",
+    "url": "https://docs.bleachbit.org/doc/general-usage/",
+    "title": "General usage | BleachBit Documentation",
+    "finalUrl": "https://docs.bleachbit.org/doc/general-usage/",
+    "text": "BleachBit Documentation\n\nMain site | Download | Get Help | View page source\n\nHome\nDOCUMENTATION\nWindows Install\nLinux Install\nPreferences\nExpert mode\nCookie Manager\nUsage\nCLI\nFAQ\nShred Files\nWinapp2.ini\nChaff\nTroubleshooting\nCLEANERML\nCleanerML Intro\nFinding Files\nVariables\nContributing\nDEVELOPERS\nTesting\nAudit\nSource Code\nGeneral usage\n\nGetting started\n\nLast updated November 19, 2026\n\nThe general usage is as follows:\n\nNotice on the left of the main window is a list of cleaners and options. (Each cleaner has one or more options.)\nClick on the label of the cleaner that interests you. (The label is the text next to the checkbox.)\nRead the cleaner’s description (which appears on the right).\nCheck any options you want to clean.\nClose any applications you will be cleaning. For example, you should not clean Firefox while Firefox is running.\nClick the Preview button, and review the list of files. The preview button is “safe” and makes no changes to your system.\nMake any adjustments to your selection of options, and preview again until you are comfortable with the changes. Disable any options which you don’t understand or make you uncomfortable.\nClick the Delete button.\n\nWatch the videos for narrated walk-through of usage.\n\n© BleachBit\n\nbleachbit.org asks for your consent to use your personal data to:\nPersonalised advertising and content, advertising and content measurement, audience research and services development\nStore and/or access information on a device\nLearn more\n\nYour personal data will be processed and information from your device (cookies, unique identifiers, and other device data) may be stored by, accessed by and shared with 211 partners, or used specifically by this site. List of partners.\n\nSome vendors may process your personal data on the basis of legitimate interest, which you can object to by managing your options below. Look for a link at the bottom of this page or in the site menu to manage or withdraw consent in privacy and cookie settings.\n\nConsent\n\nManage options",
+    "links": [
+      {
+        "href": "https://docs.bleachbit.org/doc/shred-files-and-wipe-disks/",
+        "text": "Shred Files"
+      },
+      {
+        "href": "https://docs.bleachbit.org/cml/cleanerml/",
+        "text": "CleanerML Intro"
+      },
+      {
+        "href": "https://docs.bleachbit.org/doc/general-usage/#",
+        "text": "Storage details"
+      },
+      {
+        "href": "https://docs.bleachbit.org/doc/general-usage/#",
+        "text": "Storage details"
+      },
+      {
+        "href": "https://docs.bleachbit.org/doc/general-usage/#",
+        "text": "Storage details"
+      },
+      {
+        "href": "https://docs.bleachbit.org/doc/general-usage/#",
+        "text": "Storage details"
+      },
+      {
+        "href": "https://docs.bleachbit.org/doc/general-usage/#",
+        "text": "Storage details"
+      },
+      {
+        "href": "https://docs.bleachbit.org/doc/general-usage/#",
+        "text": "Storage details"
+      },
+      {
+        "href": "https://docs.bleachbit.org/doc/general-usage/#",
+        "text": "Storage details"
+      },
+      {
+        "href": "https://docs.bleachbit.org/doc/general-usage/#",
+        "text": "Storage details"
+      },
+      {
+        "href": "https://docs.bleachbit.org/doc/general-usage/#",
+        "text": "Storage details"
+      },
+      {
+        "href": "https://docs.bleachbit.org/doc/general-usage/#",
+        "text": "Storage details"
+      },
+      {
+        "href": "https://docs.bleachbit.org/doc/general-usage/#",
+        "text": "Storage details"
+      },
+      {
+        "href": "https://docs.bleachbit.org/doc/general-usage/#",
+        "text": "Storage details"
+      },
+      {
+        "href": "https://docs.bleachbit.org/doc/general-usage/#",
+        "text": "Storage details"
+      },
+      {
+        "href": "https://docs.bleachbit.org/doc/general-usage/#",
+        "text": "Storage details"
+      }
+    ],
+    "status": "completed"
+  },
+  {
+    "name": "Wise Disk Cleaner",
+    "url": "https://www.wisecleaner.com/wise-disk-cleaner.html",
+    "title": "Wise Disk Cleaner - Free Disk Cleanup and Defrag Too",
+    "finalUrl": "https://www.wisecleaner.com/wise-disk-cleaner.html",
+    "text": "Download Center\nPartners\nMedia Center\nEnglish\nFrançais\nDeutsch\n日本語\nРусский\n简体中文\nTiếng Việt\nHome\nProduct\nSupport\nArticles\nStore\nWise Disk Cleaner\n\nFree Disk Cleaner & Defragmenter\n\nA 100% free, lightweight Windows utility built to free up disk space and safely clean your C drive. Easily remove system junk, clear privacy traces, and optimize your HDD/SSD to keep Windows 11/10 running at peak performance.\n\nFree Download\n\nVersion: 12.0.1 Size: 8.58 MB\n\nFeatures User Guide Reference Review (337) \nClean and Free Up Disk Space\nReclaim Your Storage and Boost Windows Performance\n\nOver time, temporary files, outdated Windows updates, system logs, and uninstalled residues accumulate and clog your computer. This digital clutter takes up valuable storage space and drastically slows down your entire Windows system.\n\nKeep your PC running at peak performance with Wise Disk Cleaner! By regularly scanning and removing these useless files, you can instantly free up valuable disk space, clean up your C drive, and prevent storage bottlenecks from freezing your workflow.\n\nWipe Digital Traces to Protect Your Privacy\nSecurely Erase Browsing History and Activity Logs\n\nEvery digital action—browsing the web, watching videos, or editing documents—leaves confidential traces cached on your system. Wise Disk Cleaner safeguards your personal information by clearing recently accessed files, Quick Access records, and tracking indicators like browser cache, history, and cookies.\n\nFor ultimate security, Wise Disk Cleaner features an advanced Safe Deletion mode. By securely overwriting deleted data, it severely lowers the risk of data recovery software retrieving your sensitive files, keeping your privacy locked away from unauthorized access.\n\nDefragment and Optimize Your Drives\nMaximize Speed with Smart HDD Defrag & SSD TRIM Support\n\nKeeping your hard drives and solid-state drives optimized is key to faster boot times and a smoother Windows experience. Wise Disk Cleaner detects your drive architecture and applies targeted optimization to boost overall system responsiveness:\n\nFor HDDs (Hard Disk Drives): It runs an advanced defragmentation engine that consolidates scattered data fragments into contiguous blocks. This shortens file access times and drastically improves disk read/write speeds.\nFor SSDs (Solid State Drives): It triggers the native SSD TRIM command. This properly manages unused data blocks and minimizes background write cycles, maximizing write performance and extending your SSD's lifespan.\nSchedule Automatic Disk Cleanups\nSet-and-Forget Automated PC Maintenance\n\nWith the built-in AutoClean feature, you can put your PC maintenance on autopilot. Simply schedule the program to run silently in the background—daily, weekly, monthly, at system logon, or when your PC is idle—and customize exactly which junk items to clear.\n\nNeed a quick boost between schedules? Enable the Clean with one-click feature in your settings. This places an optimization widget directly on your desktop, allowing you to instantly free up disk space with a single click without even opening the main app interface.\n\nSleek Visual Upgrade: Light & Dark Modes\nPersonalized Interfaces Optimized for Eyestrain Relief\n\nWise Disk Cleaner offers fully responsive user interface scaling (100% to 200%) along with beautiful Light and Dark modes to match your desktop environment.\n\nLight Mode: Provides crisp, high-contrast visibility—perfect for daytime productivity and standard office environments.\nDark Mode: Softens the interface with a low-light theme designed to reduce eye strain during late-night sessions or in darker workspaces.\n\nSwitch themes seamlessly anytime to enjoy a more comfortable, customized user experience.\n\n100% Free & Low Resource Consumption\nThe Lightweight, High-Efficiency Alternative to Windows Disk Cleanup\n\nWise Disk Cleaner is completely free to download and use. It delivers a far deeper, more comprehensive scan than the default Windows Disk Cleanup tool while maintaining a strict zero-bloat policy. This ultra-lightweight, virus-free utility operates with minimal CPU and RAM usage, ensuring your computer stays fast and responsive even during deep optimization scans. If you need a reliable, feature-rich PC cleaner, Wise Disk Cleaner is the ultimate choice.\n\nAwards\n\nEditor's choice\n\nRecommended by Microsoft TechNet Magazine\n\nPicked by Toggle Editor\n\nVideo Tutorial\n\nClean up and optimize your computer drive by Wise Disk Cleaner\n\nOnline Help Document\n\nProduct documentatio",
+    "links": [
+      {
+        "href": "https://www.wisecleaner.com/download.html",
+        "text": "Download Center"
+      },
+      {
+        "href": "https://www.wisecleaner.com/partner.html",
+        "text": "Partners"
+      },
+      {
+        "href": "https://www.wisecleaner.com/awards.html",
+        "text": "Media Center"
+      },
+      {
+        "href": "https://www.wisecleaner.com/fr/index.html",
+        "text": "Français"
+      },
+      {
+        "href": "https://www.wisecleaner.eu/",
+        "text": "Deutsch"
+      },
+      {
+        "href": "https://jp.wisecleaner.com/",
+        "text": "日本語"
+      },
+      {
+        "href": "https://ru.wisecleaner.com/",
+        "text": "Русский"
+      },
+      {
+        "href": "https://www.wisecleaner.com.cn/",
+        "text": "简体中文"
+      },
+      {
+        "href": "https://www.wisecleaner.vn/",
+        "text": "Tiếng Việt"
+      },
+      {
+        "href": "https://www.wisecleaner.com/",
+        "text": ""
+      },
+      {
+        "href": "https://www.wisecleaner.com/",
+        "text": "Home"
+      },
+      {
+        "href": "https://www.wisecleaner.com/products.html",
+        "text": "Product"
+      },
+      {
+        "href": "https://www.wisecleaner.com/wise-care-365.html",
+        "text": "Wise Care 365"
+      },
+      {
+        "href": "https://www.wisecleaner.com/wise-data-recovery.html",
+        "text": "Wise Data Recovery"
+      },
+      {
+        "href": "https://www.wisecleaner.com/free-data-recovery-mac",
+        "text": "Data Recovery for Mac"
+      },
+      {
+        "href": "https://www.wisecleaner.com/wise-folder-hider.html",
+        "text": "Wise Folder Hider"
+      }
+    ],
+    "status": "completed"
+  },
+  {
+    "name": "W3C Reflow",
+    "url": "https://www.w3.org/WAI/WCAG22/Understanding/reflow.html",
+    "title": "Understanding Success Criterion 1.4.10: Reflow | WAI | W3C",
+    "finalUrl": "https://www.w3.org/WAI/WCAG22/Understanding/reflow.html",
+    "text": "Skip to content\nWCAG 2.2 Understanding Docs\n\nInformative explanations, not required to meet WCAG\n\nAbout WCAG Understanding Docs\nAll Understanding Docs  Guideline: Distinguishable  Previous SC: Images of Text (No Exception) Next SC: Non-text Contrast \nPage Contents\nIn Brief\nSuccess Criterion\nIntent\nBasic text reflow\nReflowing websites and web applications\nWhy specifically 320px and 256px?\nOverlap with other success criteria\nExamples\nRelated Resources\nTechniques\nGlossary\nTest Rules\nUnderstanding SC 1.4.10\nReflow (Level AA)\nIn Brief\nGoal\nContent can be enlarged without increasing line length.\nWhat to do\nMake lines of text reflow within the viewport.\nWhy it's important\nPeople who need bigger text find it difficult if they must scroll to read long lines.\nSuccess Criterion (SC)\n\nContent can be presented without loss of information or functionality, and without requiring scrolling in two dimensions for:\n\nVertical scrolling content at a width equivalent to 320 CSS pixels;\nHorizontal scrolling content at a height equivalent to 256 CSS pixels.\n\nExcept for parts of the content which require two-dimensional layout for usage or meaning.\n\nNOTE 1\n\n320 CSS pixels is equivalent to a starting viewport width of 1280 CSS pixels wide at 400% zoom. For web content which is designed to scroll horizontally (e.g., with vertical text), 256 CSS pixels is equivalent to a starting viewport height of 1024 CSS pixels at 400% zoom.\n\nNOTE 2\n\nExamples of content which requires two-dimensional layout are images required for understanding (such as maps and diagrams), video, games, presentations, data tables (not individual cells), and interfaces where it is necessary to keep toolbars in view while manipulating content. It is acceptable to provide two-dimensional scrolling for such parts of the content.\n\nIntent\n\nThe intent of this success criterion is to let users enlarge text and other related content without having to scroll in two dimensions to read. When lines of text extend beyond the edge of a viewport, users will be forced to scroll back-and-forth to read line by line. This can cause them to lose their place and can significantly increase both physical and cognitive effort. Therefore, most sections of content are expected to reflow within the appropriate sizing requirement defined by this success criterion.\n\nA section of content that requires two-dimensional layout for understanding or functionality, such as a table or map, has an exception to this success criterion. However, sections of content within the two-dimensional layout, such as each cell within a table, would still need to meet this success criterion. Although there is an exception for sections of content that require two-dimensional layout for understanding or functionality, authors can improve the user's experience by making efforts to reduce scrolling for that type of content.\n\nBasic text reflow\n\nThe most basic form of reflow occurs on a text-only page. By default, a long line of text will wrap to fit within the available viewport. For text written in left-to-right (LTR) and right-to-left (RTL) horizontal languages, it will wrap within the width of the viewport. For languages that are written vertically, the text will wrap within the height of the viewport.\n\nFigure 1. For pages written in a language where one typically vertically scrolls the page to read (such as English), it is not desired to also need to scroll horizontally back-and-forth to read lines of text. Similarly, users reading content written in a language where one scrolls horizontally to read (such as traditional Chinese or Japanese) it is not desired to also need to vertically scroll back-and-forth to read.\n\nUsers who need to enlarge (zoom) text to read it benefit significantly when it reflows. Regardless of the size of the text, it continues to wrap within the visible viewport. A whole line of text is visible, making it easier for the eye to track from the end of one line to the start of the next. Users only need to scroll in the direction of reading to read additional lines of text.\n\nFigure 2. As text is resized, the words wrap so that the text lines do not exceed the viewport. (This quick demo to 200% is not intended to illustrate a test for conformance.)\n\nThis criterion requires non-excepted sections of content that are written in horizontal languages reflow when narrowed to a width equivalent to 320 CSS pixels. Similarly, sections of content that are written in vertical languages (which are not as commonly used on ",
+    "links": [
+      {
+        "href": "https://www.w3.org/WAI/WCAG22/Understanding/reflow.html#main",
+        "text": "Skip to content"
+      },
+      {
+        "href": "https://www.w3.org/WAI/WCAG22/Understanding/reflow.html#brief",
+        "text": "In Brief"
+      },
+      {
+        "href": "https://www.w3.org/WAI/WCAG22/Understanding/reflow.html#success-criterion",
+        "text": "Success Criterion"
+      },
+      {
+        "href": "https://www.w3.org/WAI/WCAG22/Understanding/reflow.html#intent",
+        "text": "Intent"
+      },
+      {
+        "href": "https://www.w3.org/WAI/WCAG22/Understanding/reflow.html#basic-text-reflow",
+        "text": "Basic text reflow"
+      },
+      {
+        "href": "https://www.w3.org/WAI/WCAG22/Understanding/reflow.html#reflowing-websites-and-web-applications",
+        "text": "Reflowing websites and web applications"
+      },
+      {
+        "href": "https://www.w3.org/WAI/WCAG22/Understanding/reflow.html#why-specifically-320px-and-256px",
+        "text": "Why specifically 320px and 256px?"
+      },
+      {
+        "href": "https://www.w3.org/WAI/WCAG22/Understanding/reflow.html#overlap-with-other-success-criteria",
+        "text": "Overlap with other success criteria"
+      },
+      {
+        "href": "https://www.w3.org/WAI/WCAG22/Understanding/reflow.html#examples",
+        "text": "Examples"
+      },
+      {
+        "href": "https://www.w3.org/WAI/WCAG22/Understanding/reflow.html#resources",
+        "text": "Related Resources"
+      },
+      {
+        "href": "https://www.w3.org/WAI/WCAG22/Understanding/reflow.html#techniques",
+        "text": "Techniques"
+      },
+      {
+        "href": "https://www.w3.org/WAI/WCAG22/Understanding/reflow.html#glossary",
+        "text": "Glossary"
+      },
+      {
+        "href": "https://www.w3.org/WAI/WCAG22/Understanding/reflow.html#test-rules",
+        "text": "Test Rules"
+      },
+      {
+        "href": "https://w3.org/TR/WCAG22#reflow",
+        "text": "SC 1.4.10"
+      },
+      {
+        "href": "https://www.w3.org/WAI/WCAG22/Understanding/reflow.html#dfn-css-pixel",
+        "text": "CSS pixels"
+      },
+      {
+        "href": "https://www.w3.org/WAI/WCAG22/Understanding/reflow.html#dfn-css-pixel",
+        "text": "CSS pixels"
+      }
+    ],
+    "status": "completed"
+  }
+]

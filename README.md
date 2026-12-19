@@ -13,6 +13,7 @@ A modern, powerful disk space analyzer and cleanup tool for Windows. Analyze you
 - **Large File Finder** - Identify files consuming massive space (configurable threshold)
 - **Smart Cleanup** - Automated intelligent cleanup recommendations based on safety scoring
 - **Safe Deletion** - All files moved to Recycle Bin first (restorable for 14+ days)
+- **Exclusion List** - Protect specific files or folders so cleanup never touches them
 
 ### User Experience
 - Modern dark/light theme support
@@ -70,7 +71,25 @@ A modern, powerful disk space analyzer and cleanup tool for Windows. Analyze you
 2. Open http://localhost:5000/app.html
 3. Follow the on-screen instructions
 
-Opening `app.html` directly from disk (or from the Vercel deployment) runs it in demo mode with sample data.
+The scan dialog accepts a drive letter or folder path and shows the server's
+real phase and file count while scanning. The progress bar is indeterminate
+until the scan completes, because the total file count is not known in advance.
+"Stop scan" (or Escape) sends `POST /api/v1/scan/cancel/<scan_id>`; a cancelled
+scan records no results and changes no files.
+
+The browser's cleanup buttons now run a real `POST /api/v1/cleanup/preview` first.
+The review dialog lists each intended file, every skip with its reason, and
+adapter failures; nothing is sent to the Recycle Bin until "Move to Recycle Bin"
+is pressed. Quick actions and "Start Cleanup" go through the same review step.
+
+That confirmation is bound to the preview: the server returns a `preview_id`
+and only deletes the exact paths shown in the dialog. If a new scan changes the
+candidate set, the review expires (15 minutes), or the id is reused, cleanup is
+refused with `No files were changed` and the user is asked to review again.
+Files that appear after the review are skipped with the reason `not_in_preview`.
+The CLI and older clients that omit `preview_id` keep the previous behaviour.
+
+Opening `app.html` directly from disk (or from the Vercel deployment) cannot reach the API and shows an error; it does not show sample figures.
 
 The server only listens on localhost by default. Set `API_KEY` to require an `X-API-Key` header on
 destructive endpoints, `HOST` to change the bind address, and `CORS_ORIGINS` (comma-separated) if a UI
@@ -78,7 +97,8 @@ on another origin needs access.
 
 #### Method 2: Command Line
 ```bash
-python cleaner.py
+python cleaner.py            # scans C: by default
+python cleaner.py D:\         # scans a specific drive or folder
 ```
 
 Then select from the menu:
@@ -89,6 +109,49 @@ Then select from the menu:
 - **5** - Smart Cleanup (All recommended items)
 - **6** - Export Report (JSON format)
 - **7** - Exit
+- **8** - Save Session
+- **9** - Reload Session
+- **10** - Protect Path (add to the exclusion list)
+- **11** - Unprotect Path
+- **12** - List Protected Paths
+
+The last scan is saved to `data/scan_session.json` after every scan, duplicate
+search and completed cleanup, and restored automatically at startup. Set
+`EATUP_SESSION_PATH` to store it elsewhere. Writes are atomic: if a save fails,
+the previous session is left intact, a warning is shown, and the current
+results stay usable in memory until the next successful save. The REST API
+uses the same session file, so `/api/v1/scan/latest` and the scan-id results
+endpoint survive a server restart. Exported reports use the scan's recorded
+completion time and include its id, rather than stamping export time.
+
+A saved duplicate preview is revalidated when it is reopened: if a candidate
+was modified, replaced at the same path, or its keeper changed or disappeared,
+that group is skipped with a reason instead of being recycled. Before asking
+for confirmation the CLI lists each intended action and every skip with its
+reason, so the review step can be judged item by item. The exported report
+records `intended_actions`, `skips` and `adapter_failures` separately.
+For testing, `EATUP_RECYCLE_LOG` replaces deletion with a recording-only
+adapter that appends each intended action as JSONL and never touches a file;
+`EATUP_RECYCLE_FAIL_CONTAINS` makes that adapter fail for matching paths.
+
+**Exclusion list.** Paths added with menu option 10 are never passed to the
+Recycle Bin adapter: they are skipped in previews and in real cleanups, exactly
+as a whitelist behaves in comparable cleaners. A protected folder covers all of
+its descendants; matching is case-insensitive on Windows. The list is stored
+at `data/whitelist.json` (override with `EATUP_WHITELIST_PATH`), survives a
+restart, and appears as `excluded` skips in the exported report. Every entry
+point - CLI, REST API and scheduler - honours it. Note that protected bytes
+still appear in the reported cleanable size; only the action is suppressed.
+If the list exists but cannot be read or parsed, cleanup fails closed: preview
+and cleanup are refused with an error and no file is touched. A missing file is
+treated as an empty list, which lets a fresh install start normally.
+
+Protected paths can also be managed from the web app: the **Protected paths**
+panel on the Cleanup screen lists them and lets you add or remove entries. The
+same store is exposed by the REST API (`GET /api/v1/exclusions`,
+`POST /api/v1/exclusions/add`, `POST /api/v1/exclusions/remove`), so a path
+protected in the UI is skipped by the CLI, API and scheduler alike. All three
+endpoints fail closed with `409` when the exclusion list is unreadable.
 
 ### Understanding Results
 

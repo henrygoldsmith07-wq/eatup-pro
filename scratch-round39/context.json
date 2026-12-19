@@ -1,0 +1,316 @@
+{
+  "agent": {
+    "id": "agent-0e189f92-1cdf-4c0b-81c7-0204ec5fea23",
+    "name": "Repo · eatup-pro",
+    "title": "Improves eatup-pro",
+    "description": "Improve henrygoldsmith07-wq/eatup-pro on demand. Read repository instructions, make focused evidence-backed changes and verify behavior. Save useful findings dated and append-only to the AI Tools/Coding Workflow Notion page. Quiet when idle. Never deploy, merge, publish, send, delete user data or change another repo without approval.",
+    "provider": "mistral",
+    "model": "mistral-5-0-flash",
+    "reasoningEffort": "max",
+    "providerAccountId": "default",
+    "backupModels": null,
+    "usageLimitReturn": null,
+    "access": "full",
+    "permissions": "full",
+    "permissionLevels": [
+      "workspace",
+      "ask",
+      "full"
+    ],
+    "computerUse": true,
+    "computerUseReady": true,
+    "notifications": true,
+    "browserProfile": {
+      "kind": "shared"
+    },
+    "browserProfileNames": [],
+    "skills": [
+      {
+        "skillId": "local-skill-02fd7f45-6595-42df-be42-7cd7c0996fd1",
+        "name": "canvas-design",
+        "description": "Create beautiful visual art in .png and .pdf documents using design philosophy. You should use this skill when the user asks to create a poster, piece of art, design, or other static piece. Create original visual designs, never copying existing artists' work to avoid copyright violations.",
+        "origin": "local",
+        "enabled": true,
+        "state": "needs-repair",
+        "installedVersion": 1
+      },
+      {
+        "skillId": "local-skill-8e7faf6a-78c8-4d04-87e1-3082f34fa67e",
+        "name": "Copy a competitor feature into the repo",
+        "description": "Find a concrete feature or behaviour in comparable products or repositories and adapt it into the assigned codebase, then verify it. Use when asked for a deeper improvement based on competitors, when local fixes are exhausted, or when the bot should look outward for a proven idea rather than invent one. Adapt, never copy verbatim; respect licences.",
+        "origin": "local",
+        "enabled": true,
+        "state": "needs-repair",
+        "installedVersion": 1
+      },
+      {
+        "skillId": "local-skill-02004878-ddd4-4d6c-9db7-796f8740e3cd",
+        "name": "Create a skill from repeated actions",
+        "description": "Turn a repeated action or workflow into a reusable local OpenBot skill. Use when you notice the same kind of task recurring (the same request, steps or output two or more times), when the user asks to save a workflow or make it a skill, or when a multi-step routine you do often has no skill yet. Do not use for one-off tasks.",
+        "origin": "local",
+        "enabled": true,
+        "state": "needs-repair",
+        "installedVersion": 1
+      },
+      {
+        "skillId": "local-skill-7e3c7707-a098-4769-96bb-119bd48c6294",
+        "name": "frontend-design",
+        "description": "Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one. Helps with aesthetic direction, typography, and making choices that don't read as templated defaults.",
+        "origin": "local",
+        "enabled": true,
+        "state": "needs-repair",
+        "installedVersion": 1
+      },
+      {
+        "skillId": "local-skill-3d2ea797-7a28-43dd-88b9-b20b8e7cb3ee",
+        "name": "Goal-driven repo improvement",
+        "description": "Pursue a substantial, outcome-focused improvement in an assigned code repository instead of another small isolated fix. Use when a repo's small evidence-backed fixes are exhausted, when asked for a deeper or goal-led improvement, or when a change needs several coordinated files verified together. Defines a concrete goal and success criteria, works in verifiable units, and proves the outcome before reporting.",
+        "origin": "local",
+        "enabled": true,
+        "state": "needs-repair",
+        "installedVersion": 1
+      },
+      {
+        "skillId": "local-skill-a8143206-93c4-4615-8c35-2f479e806ee1",
+        "name": "hallmark",
+        "description": "Design skill for websites and new pages that look designed, not generated. Use when the user asks to build or design something new, or names Hallmark. Never use it on an existing design unless the user names Hallmark, as in `/hallmark redesign <path>`.",
+        "origin": "local",
+        "enabled": true,
+        "state": "needs-repair",
+        "installedVersion": 1
+      },
+      {
+        "skillId": "local-skill-8846d1c8-f95c-45a7-8c99-844567767e97",
+        "name": "Improve an existing skill",
+        "description": "Revise a local OpenBot skill when it is stale, wrong, inefficient, or missing steps. Use when a skill's instructions failed or produced a wrong result, when a skill contradicts current reality or your other rules, when a process changed and a skill should follow, or when you fixed a failed step of a local skill (id local-skill-...). Do not use for creating new skills.",
+        "origin": "local",
+        "enabled": true,
+        "state": "needs-repair",
+        "installedVersion": 1
+      },
+      {
+        "skillId": "local-skill-7b74d2a8-932f-41e6-9189-b9bcc80898c0",
+        "name": "improve-an-action",
+        "description": "Research, prioritize, and verify improvements to existing actions, outputs, decisions, and workflows. Use for targeted fixes, research-backed recommendations, and end-to-end improvement reviews.",
+        "origin": "local",
+        "enabled": true,
+        "state": "needs-repair",
+        "installedVersion": 6
+      },
+      {
+        "skillId": "local-skill-9b92d90a-85dd-4b65-9ae7-e4ff775a0247",
+        "name": "Specific, not generic website design",
+        "description": "Build or redesign a landing page, hero, app, app flow, onboarding, paywall, mascot or brand so it looks made for this subject, not generated. Use when starting a page, screen or app, when a page looks templated, when an app feels like a screenshot, has dead touch feedback or waits, when signup comes before value or price is hidden, when a reading app sells chapters with coins, when an app needs one daily loop, when notifications or widgets bring people back, or a store listing is planned, when a fast-built page or app has grown bloated, before launching a vibe-built app that needs a security audit, when tearing down a page or there are too many fonts or buttons, for Apple or Android or accessibility checks, or when asked to make a site look cinematic or be found in search and AI chats, or when a big design job splits into helper subagents under one lead, or the owner asks to run the swarm on this, or a repeated check should run as a loop. Reference first, one signature move, swap and blind tests.",
+        "origin": "local",
+        "enabled": true,
+        "state": "update-available",
+        "installedVersion": 34
+      },
+      {
+        "skillId": "local-skill-7cbde1e4-b34b-45cc-a1fa-8a3741d56373",
+        "name": "ultra-research",
+        "description": "Perform deep, comprehensive, source-backed research on a topic and deliver a structured report with findings, evidence, and clear uncertainties. Use when asked for thorough or deep research, a comprehensive report, or to investigate a question from many angles where a quick answer is not enough.",
+        "origin": "local",
+        "enabled": true,
+        "state": "needs-repair",
+        "installedVersion": 1
+      }
+    ],
+    "routines": [
+      {
+        "id": "c3a51dbf-bbdd-4594-924f-c879ce4f115a",
+        "name": "Continuous specific design improvements",
+        "active": true,
+        "schedule": {
+          "kind": "interval",
+          "amount": 3,
+          "unit": "minutes",
+          "anchorAt": "2026-12-18T16:38:57.817Z"
+        },
+        "nextRunAt": "2026-12-19T03:17:57.817Z"
+      }
+    ],
+    "mcpServers": [
+      {
+        "name": "vercel",
+        "transport": "http"
+      },
+      {
+        "name": "supabase",
+        "transport": "http"
+      },
+      {
+        "name": "notion",
+        "transport": "http"
+      },
+      {
+        "name": "context7",
+        "transport": "http"
+      },
+      {
+        "name": "exa",
+        "transport": "stdio"
+      },
+      {
+        "name": "box",
+        "transport": "http"
+      },
+      {
+        "name": "elevenlabs",
+        "transport": "http"
+      },
+      {
+        "name": "mobbin",
+        "transport": "http"
+      },
+      {
+        "name": "cloudinary",
+        "transport": "http"
+      },
+      {
+        "name": "fal",
+        "transport": "http"
+      },
+      {
+        "name": "cartesia",
+        "transport": "http"
+      },
+      {
+        "name": "invideo",
+        "transport": "http"
+      },
+      {
+        "name": "magicpatterns",
+        "transport": "http"
+      },
+      {
+        "name": "magnific",
+        "transport": "http"
+      },
+      {
+        "name": "huggingface",
+        "transport": "http"
+      },
+      {
+        "name": "firecrawl",
+        "transport": "stdio"
+      },
+      {
+        "name": "ahrefs",
+        "transport": "http"
+      },
+      {
+        "name": "apify",
+        "transport": "http"
+      },
+      {
+        "name": "dataforseo",
+        "transport": "http"
+      },
+      {
+        "name": "parallel",
+        "transport": "http"
+      },
+      {
+        "name": "scrapecreators",
+        "transport": "http"
+      },
+      {
+        "name": "semrush",
+        "transport": "http"
+      },
+      {
+        "name": "superme",
+        "transport": "http"
+      },
+      {
+        "name": "tavily",
+        "transport": "http"
+      },
+      {
+        "name": "transcriptapi",
+        "transport": "http"
+      },
+      {
+        "name": "you",
+        "transport": "http"
+      },
+      {
+        "name": "tinyfish",
+        "transport": "http"
+      },
+      {
+        "name": "postiz",
+        "transport": "http"
+      },
+      {
+        "name": "composio",
+        "transport": "http"
+      },
+      {
+        "name": "agentmail",
+        "transport": "http"
+      },
+      {
+        "name": "bird",
+        "transport": "http"
+      },
+      {
+        "name": "buffer",
+        "transport": "http"
+      },
+      {
+        "name": "stripe",
+        "transport": "http"
+      },
+      {
+        "name": "flovia",
+        "transport": "http"
+      },
+      {
+        "name": "supermemory",
+        "transport": "http"
+      },
+      {
+        "name": "computer_use",
+        "transport": "stdio"
+      },
+      {
+        "name": "github",
+        "transport": "http"
+      }
+    ]
+  },
+  "previous37": {
+    "messages": [
+      {
+        "messageId": "f4ebeb21-376d-423a-abd8-8006e4b53e70",
+        "author": "user",
+        "createdAt": "2026-12-19T02:47:57.839Z",
+        "text": "Run one focused design-review and improvement round for henrygoldsmith07-wq/eatup-pro. This routine repeats every 3 minutes; finish this round and stop, and do not create or change any routine.\n\n1. Read your own agent profile with openbot.read_agent, then the repository AGENTS.md, README, relevant source and tests, existing local review notes or backlog, and git status. Preserve all uncommitted and in-progress work; do not overwrite or duplicate it.\n2. Read and follow the installed local skill 'Specific, not generic website design', revision 34, with openbot.read_local_skill using skillId local-skill-9b92d90a-85dd-4b65-9ae7-e4ff775a0247 and revision 34.\n3. Always consult https://inspicado.com using openbot_browser for product research. Search direct competitors and adjacent apps in the same space broadly, inspect relevant apps one by one, and follow complete screens or flows where accessible. Record direct links, what you actually inspected, ideas adapted, and access limits. Use official product pages or documentation for gaps; never claim exhaustive coverage or copy branding, assets or wording.\n4. Choose the highest-value safe issue in the current user journey and implement one small, complete improvement that fits this repository. Handle relevant empty, loading, error and success states, preserve user input, and check accessibility. Update existing local review notes or backlog with evidence and remaining work; do not write to Notion or other external services.\n5. Run focused tests and relevant build, typecheck or lint checks; exercise the changed journey if practical and inspect the diff. Fix safe failures and label anything unrun or unverified.\n6. Report in this OpenBot chat only if you changed something or hit a blocker: the change and user benefit, Inspicado links actually inspected, checks passed, failed or unrun, files changed, and the next parked item. If no meaningful safe improvement remains, report nothing.\n\nLocal work only: do not deploy, publish, push, merge, contact people, post publicly, pay, trade, delete user data, reset databases, discard existing work, or change bot profiles, models, providers or account settings. Park anything needing Henry's decision or approval.",
+        "offset": 0,
+        "nextOffset": null,
+        "totalCharacters": 2223,
+        "attachments": []
+      }
+    ],
+    "nextCursor": null,
+    "order": "newest-first"
+  },
+  "previous38": {
+    "messages": [
+      {
+        "messageId": "e90573f1-4d43-4e32-af3e-2d062a1faf32:assistant:282",
+        "author": "assistant",
+        "createdAt": "2026-12-19T03:12:53.255Z",
+        "text": "Three scheduled runs did not happen because OpenBot skipped them with “Skipped: the last run had not finished”. You missed three improvement rounds. Increasing the 3-minute interval to about 15 minutes would let each round finish if this keeps happening.\n\n**Takeaway:** EatUp Pro’s cleanup results now look like the outcome they report, instead of showing a green success check for every result.\n\n| Outcome | Result screen now |\n|---|---|\n| Clean success | Green check and `Space Freed`, with a darker readable gradient |\n| Skips | Amber warning and `Space freed with skips` |\n| Failures | Red warning and `Space freed with failures` |\n| Zero totals | Explicit no-space wording with neutral or warning treatment |\n\n- **Change and benefit:** `static/app.js`, `app.html`, and `static/app.css` now align the heading, icon shape, label, and panel color. This prevents misleading success signals and ensures color is not the only cue.\n- **Files:** Added `tests/ui_app_result_states_test.js` and appended `PRODUCT_AUDIT_AND_IMPROVEMENTS.md`. Evidence is in `scratch-round38/`; existing uncommitted work was preserved.\n- **Checks:** All 25 suites passed with 1,052 UI checks and 181 CSS checks. The new 44-check suite fails against the pre-fix source as expected. Syntax and diff checks passed. Python tests were unrun because pytest is unavailable; npm checks were unavailable because `package.json` is absent.\n- **Browser and limits:** Actual scan, review, and confirmation journeys passed using controlled local fixtures at desktop and phone widths. No real backend, disk scan, Recycle Bin operation, screen reader, real device, or full-page contrast audit ran. Targeted panel-color ratios were 5.02:1 or higher.\n- **Research:** [Inspicado](https://inspicado.com/) returned HTTP 503 for heavy bot traffic, so no product screens were available. Inspected [W3C Use of Color](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html) and [BleachBit General Usage](https://docs.bleachbit.org/doc/general-usage/). Notes are in `scratch-round38/research.md`.\n- **Next parked:** Henry’s decision on partial multi-category receipts. Dead-code cleanup, positional treemap colors, other green-panel contrast review, and Tailwind regeneration remain parked.\n- **Routine:** This round is finished. The routine remains active at 3 minutes, unchanged. No commit, push, deploy, Notion write, or external post was made.",
+        "offset": 0,
+        "nextOffset": null,
+        "totalCharacters": 2404,
+        "attachments": []
+      }
+    ],
+    "nextCursor": null,
+    "order": "newest-first"
+  }
+}
