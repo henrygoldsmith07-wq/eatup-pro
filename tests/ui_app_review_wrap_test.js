@@ -71,7 +71,7 @@ function run() {
         const body = JSON.parse((init && init.body) || '{}');
         calls.push({ url, body });
         const payload = url.includes('/cleanup/preview')
-            ? { ...previewResponse, preview_id: 'review-' + body.type }
+            ? { ...previewResponse, preview_id: 'review-' + body.type, cleanup_type: body.type }
             : { ...runResponse, cleanup_type: body.type };
         return { ok: true, status: 200, json: async () => payload };
     };
@@ -145,7 +145,7 @@ function run() {
     const emptyPreviewFetch = async (url, init) => ({
         ok: true, status: 200,
         json: async () => ({
-            status: 'preview', preview_id: 'review-temp', files_deleted: 0,
+            status: 'preview', preview_id: 'review-temp', cleanup_type: 'temp', files_deleted: 0,
             space_freed_bytes: 0, intended_actions: [], skips: [], adapter_failures: [],
         }),
     });

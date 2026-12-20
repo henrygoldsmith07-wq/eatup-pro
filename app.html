@@ -13,8 +13,8 @@
 <body class="bg-[#fbfbfd] dark:bg-[#07090e] transition-colors duration-300 min-h-screen">
 
     <!-- Navigation -->
-    <a href="#storage-section" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-[60] focus:bg-white focus:px-4 focus:py-2 focus:rounded">Skip to main content</a>
-    <nav aria-label="Primary" class="glass-nav fixed w-full z-50 border-b border-neutral-200/20 dark:border-neutral-800/20">
+    <a id="skipToContent" href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-[60] focus:bg-white focus:px-4 focus:py-2 focus:rounded">Skip to main content</a>
+    <nav id="primaryNavigation" aria-label="Primary" class="glass-nav fixed w-full z-50 border-b border-neutral-200/20 dark:border-neutral-800/20">
         <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
             <a href="#" class="flex items-center gap-2">
                 <svg class="w-8 h-8 text-brand-500" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 7l10 5 10-5-10-5zm0 9l2-1-2-1-2 1 2 1zm0-3.5L12 3l2 0.5-2 1.5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
@@ -37,12 +37,12 @@
     </nav>
 
     <!-- Mobile Menu -->
-    <div id="mobileMenu" class="fixed inset-0 z-50 hidden">
+    <div id="mobileMenu" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-labelledby="mobileMenuTitle" tabindex="-1">
         <div class="fixed inset-0 bg-black/50 backdrop-blur-sm" data-action="toggle-menu"></div>
         <div class="fixed right-0 top-0 h-full w-80 glass-nav p-6">
             <div class="flex justify-between items-center mb-8">
-                <span class="font-bold text-xl">Menu</span>
-                <button aria-label="Close navigation menu" data-action="toggle-menu" class="p-2 hover:bg-neutral-100 dark:hover:bg-neutral-800 rounded-lg">
+                <span id="mobileMenuTitle" class="font-bold text-xl">Menu</span>
+                <button id="mobileMenuClose" aria-label="Close navigation menu" data-action="toggle-menu" class="p-2 hover:bg-neutral-100 dark:hover:bg-neutral-800 rounded-lg">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
                 </button>
             </div>
@@ -57,7 +57,7 @@
     </div>
 
     <!-- Main Content -->
-    <main class="pt-20 px-6 pb-12">
+    <main id="main-content" tabindex="-1" class="pt-20 px-6 pb-12">
         
         <!-- Storage Overview Section -->
         <section id="storage-section" class="max-w-7xl mx-auto reveal active">
@@ -170,6 +170,7 @@
                     <button data-action="addExclusion" type="button" class="px-6 py-2 rounded-lg bg-brand-500 text-white font-semibold hover:bg-brand-600">Protect path</button>
                 </form>
                 <p id="exclusionStatus" role="status" aria-live="polite" class="text-sm text-neutral-600 dark:text-neutral-400 mb-4"></p>
+                <button id="retryExclusionsButton" type="button" data-action="retryExclusions" aria-controls="exclusionList" aria-describedby="exclusionStatus" aria-label="Retry loading protected paths" class="hidden mb-4 px-6 py-3 rounded-lg border border-neutral-300 dark:border-neutral-600 font-semibold hover:bg-neutral-100 dark:hover:bg-neutral-700" disabled>Retry</button>
                 <ul id="exclusionList" class="space-y-2"></ul>
             </div>
         </section>
@@ -222,7 +223,7 @@
                     <input id="scanTarget" type="text" value="C:" spellcheck="false" autocomplete="off"
                            class="w-full mb-4 px-3 py-2 rounded-lg border border-neutral-300 dark:border-neutral-600 bg-white dark:bg-neutral-900">
                     <div class="w-full bg-neutral-200 dark:bg-neutral-700 rounded-full h-3 overflow-hidden">
-                        <div id="scanProgress" role="progressbar" aria-label="Scan progress" aria-valuemin="0" aria-valuemax="100" class="w-0 bg-brand-500 h-full rounded-full progress-bar"></div>
+                        <div id="scanProgress" role="progressbar" aria-label="Scan progress" aria-describedby="scanStatus" aria-valuemin="0" aria-valuemax="100" class="w-0 bg-brand-500 h-full rounded-full progress-bar"></div>
                     </div>
                     <p id="scanStatus" tabindex="-1" role="status" aria-live="polite" class="mt-4 text-sm text-neutral-600 dark:text-neutral-400">Enter a drive or folder, then scan.</p>
                     <div id="scanActions" class="mt-6 flex gap-3">

@@ -66,7 +66,7 @@ function run() {
         const body = JSON.parse((init && init.body) || '{}');
         calls.push({ url, body });
         const payload = url.includes('/cleanup/preview')
-            ? { ...previewResponse, preview_id: 'review-' + body.type }
+            ? { ...previewResponse, preview_id: 'review-' + body.type, cleanup_type: body.type }
             : { ...runResponse, cleanup_type: body.type };
         return { ok: true, status: 200, get_json: null, json: async () => payload };
     };

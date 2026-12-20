@@ -50,11 +50,13 @@ const renderer = source.slice(rendererStart, rendererEnd);
 ok(rendererStart >= 0 && rendererEnd > rendererStart, 'the category renderer is present');
 ok(!renderer.includes('truncate'), 'category rows do not truncate their text');
 
+const details = '#categoryDetails';
 const heading = '#categoryBars > div > div:first-child';
 const nameGroup = '#categoryBars > div > div:first-child > div:first-child';
 const name = '#categoryBars > div > div:first-child > div:first-child > span:last-child';
 const value = '#categoryBars > div > div:first-child > span:last-child';
 
+declaration(details, 'overflow-wrap', 'anywhere');
 declaration(heading, 'flex-wrap', 'wrap');
 declaration(heading, 'row-gap', '.25rem');
 declaration(nameGroup, 'min-width', '0');

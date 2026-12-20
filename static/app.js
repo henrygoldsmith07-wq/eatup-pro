@@ -102,6 +102,9 @@
 
         // Display actual scan results from API
         async function displayScanResults(results, scanId) {
+            // New results replace the candidate set, so an older dry-run reply
+            // must not reopen a review after this render.
+            invalidateCleanupPreview();
             lastScanResults = results;
             const map = document.getElementById('storageMap');
             const colors = ['bg-blue-500', 'bg-green-500', 'bg-purple-500', 'bg-orange-500', 'bg-red-500', 'bg-teal-500', 'bg-indigo-500', 'bg-pink-500'];
@@ -288,6 +291,13 @@
             const cleanupSection = document.getElementById('cleanup-section');
             cleanupSection.classList.remove('hidden');
 
+            // A new scan invalidates the previous selection and its estimate.
+            // Clear the old presentation before rebuilding the category controls;
+            // a deliberate new selection will render from the new scan results.
+            deselectAll();
+            document.getElementById('filesList').innerHTML = '';
+            document.getElementById('totalSpace').textContent = formatSize(0);
+
             const results = lastScanResults || {};
             const gb = value => formatSize(value);
             const categories = [
@@ -366,13 +376,36 @@
         }
 
         // Mobile Menu
+        // A modal menu must make the covered page inert for assistive
+        // technology as well as pointer and keyboard users. The menu and
+        // native dialogs live outside these three background regions.
+        function setMobileMenuBackgroundInert(open) {
+            [
+                document.getElementById('skipToContent'),
+                document.getElementById('primaryNavigation'),
+                document.getElementById('main-content'),
+            ].forEach(element => {
+                if (!element) return;
+                if (open) element.setAttribute('inert', '');
+                else element.removeAttribute('inert');
+            });
+        }
+
         function toggleMobileMenu() {
             const menu = document.getElementById('mobileMenu');
             const button = document.getElementById('mobileMenuBtn');
             const open = menu.classList.toggle('hidden') === false;
+            setMobileMenuBackgroundInert(open);
             if (button) {
                 button.setAttribute('aria-expanded', String(open));
                 button.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+            }
+            // A visual overlay is not enough for keyboard and assistive-technology
+            // users: opening moves focus into the named dialog, not a covered control.
+            if (open) {
+                const closeButton = document.getElementById('mobileMenuClose');
+                if (closeButton) closeButton.focus();
+                else menu.focus();
             }
         }
 
@@ -517,9 +550,34 @@
         let lastScanResults = null;
         let activeScanId = null;
         let scanStartPending = false;
+        let scanResultsPending = false;
         let scanStopRequested = false;
         let scanReturnFocus = null;
         let scanModalMode = 'scan';
+        let scanCloseGeneration = 0;
+
+        // A delayed close belongs to the operation that scheduled it. Incrementing
+        // the generation on every new open, start, or close makes an already-queued
+        // callback harmless even when the browser cannot cancel that callback.
+        function invalidateScanClose() {
+            scanCloseGeneration += 1;
+        }
+
+        function scheduleScanClose(delay) {
+            const generation = ++scanCloseGeneration;
+            setTimeout(() => {
+                if (generation === scanCloseGeneration) closeScanModal();
+            }, delay);
+        }
+
+        // Stop replies share the dialog with newer scan operations. The close
+        // generation changes on every new open/start/close and when a terminal
+        // scan schedules its close, so it also identifies the owning operation.
+        function isCurrentScanCancel(generation, scanId) {
+            return generation === scanCloseGeneration &&
+                activeScanId === scanId &&
+                !scanResultsPending;
+        }
 
         // Cleanup and scanning share a native dialog, but not a job or a set
         // of actions. Keep the drive value intact while hiding scan-only
@@ -555,6 +613,10 @@
         }
 
         function openScanModal(drive, mode = 'scan') {
+            // Opening the scan dialog is already a new user operation. Do not
+            // let an older preview cover it before Start is pressed.
+            if (mode !== 'cleanup') invalidateCleanupPreview();
+            invalidateScanClose();
             setScanModalMode(mode);
             const modal = document.getElementById('scanModal');
             const target = document.getElementById('scanTarget');
@@ -572,7 +634,9 @@
             const bar = document.getElementById('scanProgress');
             bar.classList.remove('progress-indeterminate');
             bar.style.width = '0%';
-            bar.setAttribute('aria-valuetext', '');
+            // A new operation must not inherit a previous operation's value.
+            bar.removeAttribute('aria-valuenow');
+            bar.removeAttribute('aria-valuetext');
             if (statusText) {
                 statusText.textContent = scanModalMode === 'cleanup'
                     ? 'Preparing cleanup...'
@@ -598,8 +662,11 @@
         // (Escape). Idempotent, so running it twice is harmless.
         function handleScanClosed() {
             const modal = document.getElementById('scanModal');
-            // A late close event must not reset a newly opened dialog.
-            if (modal && !modal.open) setScanModalMode('scan');
+            // A late close event must not reset or invalidate a newly opened dialog.
+            if (modal && !modal.open) {
+                invalidateScanClose();
+                setScanModalMode('scan');
+            }
             // If the scan ended while its stop error was open, do not leave
             // that error hidden inside the closed native dialog. Hand it back
             // to the page and keep focus on Dismiss; the queued second close
@@ -639,6 +706,7 @@
         }
 
         function closeScanModal() {
+            invalidateScanClose();
             const modal = document.getElementById('scanModal');
             if (modal.open) modal.close();
             handleScanClosed();
@@ -649,15 +717,36 @@
             const startButton = document.getElementById('startScanButton');
             const cleanup = scanModalMode === 'cleanup';
             if (cancelButton) cancelButton.classList.toggle('hidden', cleanup || !running);
-            if (startButton) startButton.classList.toggle('hidden', cleanup || running);
+            if (startButton) {
+                startButton.classList.toggle('hidden', cleanup || running || scanResultsPending);
+                startButton.disabled = cleanup || scanResultsPending;
+            }
             const bar = document.getElementById('scanProgress');
+            const modal = document.getElementById('scanModal');
             bar.classList.toggle('progress-indeterminate', running);
-            if (!running) bar.removeAttribute('aria-valuetext');
+            if (running) {
+                // An indeterminate bar has no numeric value. The live status
+                // referenced by aria-describedby carries the actual phase.
+                bar.removeAttribute('aria-valuenow');
+                bar.removeAttribute('aria-valuetext');
+                // Keep the whole scan journey busy, including results loading;
+                // the existing close path clears this through setScanModalMode.
+                if (modal && scanModalMode === 'scan') modal.setAttribute('aria-busy', 'true');
+            } else {
+                bar.removeAttribute('aria-valuetext');
+            }
         }
 
         async function cancelScan() {
             const cancelButton = document.getElementById('cancelScanButton');
             const statusText = document.getElementById('scanStatus');
+            // Complete status ends scanning, not the results request. Escape must
+            // not turn that wait into a Stop request for an already complete scan.
+            if (scanResultsPending) {
+                statusText.textContent = 'Scan complete. Loading results...';
+                if (statusText && typeof statusText.focus === 'function') statusText.focus();
+                return;
+            }
             // The API needs a scan id. If start is still pending, remember one
             // Stop request and send it as soon as the validated id arrives.
             if (scanStartPending && !activeScanId) {
@@ -670,6 +759,7 @@
             }
             if (!activeScanId) return;
             const scanId = activeScanId;
+            const generation = scanCloseGeneration;
             if (cancelButton) cancelButton.disabled = true;
             statusText.textContent = 'Stopping scan...';
             try {
@@ -678,8 +768,10 @@
                     headers: {'Content-Type': 'application/json'},
                     body: '{}'
                 });
+                if (!isCurrentScanCancel(generation, scanId)) return;
                 if (!response.ok) {
                     const detail = await response.json().catch(() => ({}));
+                    if (!isCurrentScanCancel(generation, scanId)) return;
                     throw new Error(detail.error || `Stop failed (${response.status})`);
                 }
                 statusText.textContent = 'Stop requested. Finishing current file...';
@@ -687,28 +779,53 @@
                 // A failed request is not a cancelled scan. Leave the current
                 // scan and its typed target alone, and make the visible Stop
                 // control usable for a retry instead of stranding it disabled.
-                if (activeScanId === scanId) {
-                    if (cancelButton) cancelButton.disabled = false;
-                    statusText.textContent = 'Stop request failed. Try again or wait for the scan to finish.';
-                }
+                // An older operation must not write status or open an error over
+                // a newer scan while its response is settling.
+                if (!isCurrentScanCancel(generation, scanId)) return;
+                if (cancelButton) cancelButton.disabled = false;
+                statusText.textContent = 'Stop request failed. Try again or wait for the scan to finish.';
                 showApiError(error.message || 'The scan could not be stopped.', 'scan-cancel');
             }
         }
 
         document.addEventListener('keydown', event => {
-            if (event.key !== 'Escape') return;
-            // The phone menu is a plain div, so give its own keyboard path
-            // the same Escape behavior as the native dialogs. Limit this to
-            // events from the menu or its toggle: Escape elsewhere must keep
-            // the established dialog and page behavior untouched.
             const menu = document.getElementById('mobileMenu');
+            const menuOpen = menu && !menu.classList.contains('hidden');
+            if (event.key === 'Tab' && menuOpen) {
+                // Keep both directions inside the visible modal menu. The
+                // outside-focus cases also recover safely if focus was moved
+                // programmatically while the overlay was open.
+                const tabbable = [...menu.querySelectorAll(
+                    'button:not(:disabled), a[href], input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])'
+                )].filter(el => !isHiddenElement(el));
+                const first = tabbable[0];
+                const last = tabbable[tabbable.length - 1];
+                const active = document.activeElement;
+                const outside = active === menu || !menu.contains(active);
+                if (!first) {
+                    event.preventDefault();
+                    menu.focus();
+                } else if (event.shiftKey && (active === first || outside)) {
+                    event.preventDefault();
+                    last.focus();
+                } else if (!event.shiftKey && (active === last || outside)) {
+                    event.preventDefault();
+                    first.focus();
+                }
+                return;
+            }
+            if (event.key !== 'Escape') return;
+            // The phone menu is not a native dialog, so give its own keyboard
+            // path the same Escape behavior as the native dialogs. Limit this
+            // to events from the menu or its toggle: Escape elsewhere must
+            // keep the established dialog and page behavior untouched.
             const menuButton = document.getElementById('mobileMenuBtn');
             const target = event.target;
             const fromMenu = target && (
                 target === menuButton ||
                 (typeof target.closest === 'function' && target.closest('#mobileMenu, #mobileMenuBtn'))
             );
-            if (menu && !menu.classList.contains('hidden') && fromMenu) {
+            if (menuOpen && fromMenu) {
                 event.preventDefault();
                 toggleMobileMenu();
                 focusMenuButton();
@@ -725,7 +842,11 @@
             const bar = document.getElementById('scanProgress');
             bar.style.width = value;
             const numeric = parseInt(String(value), 10);
-            if (Number.isFinite(numeric)) bar.setAttribute('aria-valuenow', String(numeric));
+            if (Number.isFinite(numeric)) {
+                bar.setAttribute('aria-valuenow', String(numeric));
+                // A determinate value must not be hidden by stale value text.
+                bar.removeAttribute('aria-valuetext');
+            }
         }
 
         function formatSize(gb) {
@@ -859,7 +980,11 @@
 
         async function scanDrive(drive) {
             const statusText = document.getElementById('scanStatus');
-            if (scanStartPending || activeScanId) return;
+            if (scanStartPending || activeScanId || scanResultsPending) return;
+            // Starting a scan invalidates any dry run built from the previous
+            // candidate set, even if its network response arrives later.
+            invalidateCleanupPreview();
+            invalidateScanClose();
             const target = drive || (document.getElementById('scanTarget')?.value || 'C:');
             const cancelButton = document.getElementById('cancelScanButton');
             scanStartPending = true;
@@ -911,16 +1036,20 @@
                     if (statusData.status === 'cancelled') {
                         statusText.textContent = 'Scan cancelled. No files were changed.';
                         activeScanId = null;
-                        setTimeout(closeScanModal, 700);
+                        scheduleScanClose(700);
                         return;
                     }
                     if (statusData.status === 'failed') {
                         throw new Error(statusData.message || 'The scan failed. Run the scan again.');
                     }
                     if (statusData.status === 'complete') {
+                        scanResultsPending = true;
                         setScanRunning(false);
                         setProgress('100%');
                         statusText.textContent = 'Scan complete. Loading results...';
+                        // Both action buttons are hidden during this wait. Keep
+                        // keyboard focus on the visible live status instead.
+                        if (statusText && typeof statusText.focus === 'function') statusText.focus();
                         const resultsResponse = await fetch(`${API_BASE_URL}/scan/results/${encodeURIComponent(activeScanId)}`);
                         if (!resultsResponse.ok) {
                             throw new Error('Scan finished but its results are no longer available. Run a new scan.');
@@ -929,7 +1058,8 @@
                         validateScanResults(scanResults);
                         await displayScanResults(scanResults, activeScanId);
                         activeScanId = null;
-                        setTimeout(closeScanModal, 500);
+                        scanResultsPending = false;
+                        scheduleScanClose(500);
                         return;
                     }
                     if (attempts >= maxAttempts) {
@@ -950,6 +1080,7 @@
                 );
                 if (DEMO_MODE) showDemoBanner();
             } finally {
+                scanResultsPending = false;
                 setScanRunning(false);
             }
         }
@@ -1188,7 +1319,9 @@
                 });
                 
                 if (!response.ok) {
-                    throw new Error(`Cleanup failed: ${response.statusText}`);
+                    const detail = await response.json().catch(() => ({}));
+                    const message = detail && typeof detail.error === 'string' ? detail.error.trim() : '';
+                    throw new Error(message || `Cleanup failed: ${response.statusText || response.status}`);
                 }
 
                 let data;
@@ -1367,6 +1500,7 @@
         let cleanupPreviewPending = false;
         let cleanupPreviewTriggerStates = [];
         let cleanupReviewButtonLabel = null;
+        let cleanupPreviewGeneration = 0;
 
         // Prepare one review at a time. Disable every cleanup entry point and
         // selection control while the request is in flight, then restore their
@@ -1408,6 +1542,16 @@
             }
         }
 
+        // A dry-run reply belongs to the operation that requested it. A new
+        // scan invalidates older replies without touching files or typed input.
+        // The invalidating path restores the old pending controls once; stale
+        // finally blocks must not restore them again over a newer operation.
+        function invalidateCleanupPreview() {
+            cleanupPreviewGeneration += 1;
+            if (cleanupPreviewPending) setCleanupPreviewPending(false);
+            clearPendingCleanup();
+        }
+
         function selectedCleanupTypes() {
             const selected = [...document.querySelectorAll('#cleanupCategories input:checked')]
                 .map(cb => (cb.closest('[id]')?.id || '').replace('-card', ''))
@@ -1445,9 +1589,19 @@
             return error;
         }
 
-        function validateCleanupPreviewResponse(data) {
+        function validateCleanupPreviewResponse(data, expectedType) {
             if (!data || typeof data !== 'object' || Array.isArray(data)) {
                 throw invalidCleanupPreviewResponse('response');
+            }
+            // A preview is only valid for the operation and category requested by the
+            // browser. The API returns both fields; checking them here prevents a
+            // mismatched response from being presented as the user's chosen review.
+            if (data.status !== 'preview') {
+                throw invalidCleanupPreviewResponse('status');
+            }
+            if (typeof data.cleanup_type !== 'string' || !data.cleanup_type ||
+                (expectedType && data.cleanup_type !== expectedType)) {
+                throw invalidCleanupPreviewResponse('cleanup category');
             }
             // The review token binds confirmation to the exact itemised paths.
             // Never open a review without it: omitting it on the run request
@@ -1507,8 +1661,13 @@
                     const detail = await response.json().catch(() => ({}));
                     throw new Error(detail.error || `Preview failed (${response.status}). No files were changed.`);
                 }
-                const data = await response.json();
-                validateCleanupPreviewResponse(data);
+                let data;
+                try {
+                    data = await response.json();
+                } catch {
+                    throw invalidCleanupPreviewResponse('JSON');
+                }
+                validateCleanupPreviewResponse(data, type);
                 preview.preview_ids[type] = data.preview_id;
                 preview.files_deleted += data.files_deleted;
                 preview.space_freed_bytes += data.space_freed_bytes;
@@ -1523,10 +1682,15 @@
             pendingCleanupTypes = types;
             pendingPreviewIds = {...(preview.preview_ids || {})};
             const gigabytes = preview.space_freed_bytes / 1024 ** 3;
-            document.getElementById('reviewSummary').textContent =
-                `${preview.files_deleted} file(s), about ${formatSize(gigabytes)}, would be moved to the Recycle Bin. ` +
-                `${preview.skips.length} skipped, ${preview.adapter_failures.length} adapter failure(s). ` +
-                'Only the files listed below are removed; anything added since this review is skipped.';
+            const emptyReview = preview.files_deleted === 0 &&
+                preview.intended_actions.length === 0 &&
+                preview.skips.length === 0 &&
+                preview.adapter_failures.length === 0;
+            document.getElementById('reviewSummary').textContent = emptyReview
+                ? 'This cleanup review found 0 file(s). Nothing will be moved. Run a new scan or choose another category.'
+                : `${preview.files_deleted} file(s), about ${formatSize(gigabytes)}, would be moved to the Recycle Bin. ` +
+                  `${preview.skips.length} skipped, ${preview.adapter_failures.length} adapter failure(s). ` +
+                  'Only the files listed below are removed; anything added since this review is skipped.';
             reviewSection('reviewActions', 'Would remove', preview.intended_actions, path => path);
             reviewSection('reviewSkips', 'Skipped: changed since scan or ambiguous', preview.skips,
                 skip => `${skip.path} — ${skip.reason}`);
@@ -1544,18 +1708,22 @@
                 showApiError('Select at least one cleanup category first. No files were changed.');
                 return;
             }
+            const generation = ++cleanupPreviewGeneration;
             const returnFocus = document.activeElement;
             setCleanupPreviewPending(true);
             try {
-                showCleanupReview(await requestCleanupPreview(types), types, returnFocus);
+                const preview = await requestCleanupPreview(types);
+                if (generation !== cleanupPreviewGeneration) return;
+                showCleanupReview(preview, types, returnFocus);
             } catch (error) {
+                if (generation !== cleanupPreviewGeneration) return;
                 showApiError(
                     error.message || 'The cleanup preview could not be built. No files were changed.',
                     error.name === 'CleanupResponseError' ? 'cleanup-response' : 'api',
                     returnFocus
                 );
             } finally {
-                setCleanupPreviewPending(false);
+                if (generation === cleanupPreviewGeneration) setCleanupPreviewPending(false);
             }
         }
 
@@ -1653,6 +1821,13 @@
         }
 
         // ---- Protected paths (exclusion list) ----
+        let exclusionsListAvailable = false;
+        let exclusionMutationPending = false;
+        // Only the newest read or write may render or clean up shared pending
+        // and focus state. A write invalidates older reads because its response
+        // carries the authoritative protection list.
+        let exclusionsOperationGeneration = 0;
+
         function renderExclusions(paths) {
             const list = document.getElementById('exclusionList');
             list.innerHTML = '';
@@ -1661,6 +1836,7 @@
                 empty.className = 'text-sm text-neutral-500';
                 empty.textContent = 'No protected paths yet.';
                 list.appendChild(empty);
+                exclusionsListAvailable = true;
                 return;
             }
             paths.forEach(path => {
@@ -1684,46 +1860,194 @@
                 item.appendChild(remove);
                 list.appendChild(item);
             });
+            exclusionsListAvailable = true;
+        }
+
+        function renderExclusionsUnavailable() {
+            const list = document.getElementById('exclusionList');
+            list.innerHTML = '';
+            const item = document.createElement('li');
+            item.className = 'text-sm text-neutral-500';
+            item.textContent = 'Protected paths are unavailable. No list was loaded.';
+            list.appendChild(item);
         }
 
         async function loadExclusions() {
             const status = document.getElementById('exclusionStatus');
+            const list = document.getElementById('exclusionList');
+            const retryButton = document.getElementById('retryExclusionsButton');
+            // A pending write returns the authoritative paths itself. Do not
+            // start a competing read that could resolve after that write.
+            if (exclusionMutationPending) return;
+            const generation = ++exclusionsOperationGeneration;
+            const retryHadFocus = retryButton && document.activeElement === retryButton;
+            let loadSucceeded = false;
+            // Move focus before hiding a focused Retry control so the pending
+            // request never leaves keyboard focus on the body.
+            if (retryHadFocus) {
+                focusFirstVisible([
+                    document.getElementById('exclusionPath'),
+                    document.getElementById('cleanupHeading'),
+                ]);
+            }
+            if (retryButton) {
+                retryButton.classList.add('hidden');
+                retryButton.disabled = true;
+            }
+            status.textContent = exclusionsListAvailable
+                ? 'Refreshing protected paths...'
+                : 'Loading protected paths...';
+            list.setAttribute('aria-busy', 'true');
+            if (!exclusionsListAvailable) list.innerHTML = '';
             try {
                 const response = await fetch(`${API_BASE_URL}/exclusions`);
+                if (generation !== exclusionsOperationGeneration) return;
                 if (!response.ok) {
                     const detail = await response.json().catch(() => ({}));
                     throw new Error(detail.error || `Could not load protected paths (${response.status}).`);
                 }
-                const data = await response.json();
-                renderExclusions(data.paths || []);
+                let data;
+                try {
+                    data = await response.json();
+                } catch {
+                    throw new Error('The protected-path list returned unreadable data.');
+                }
+                if (generation !== exclusionsOperationGeneration) return;
+                // An unreadable success must never become a false empty list:
+                // this panel tells the user which paths cleanup will protect.
+                if (!data || typeof data !== 'object' || Array.isArray(data) ||
+                    !Array.isArray(data.paths) ||
+                    data.paths.some(path => typeof path !== 'string' || !path.trim())) {
+                    throw new Error('The protected-path list returned an invalid response.');
+                }
+                renderExclusions(data.paths);
                 status.textContent = '';
+                loadSucceeded = true;
             } catch (error) {
-                status.textContent = error.message || 'Could not load protected paths.';
+                if (generation !== exclusionsOperationGeneration) return;
+                const detail = error.message || 'Could not load protected paths.';
+                status.textContent = `${detail}${exclusionsListAvailable ? ' The list below may be out of date.' : ' No protected-path list is available.'} Use Retry to try again.`;
+                if (!exclusionsListAvailable) renderExclusionsUnavailable();
+                if (retryButton) {
+                    retryButton.disabled = false;
+                    retryButton.classList.remove('hidden');
+                }
+            } finally {
+                if (generation === exclusionsOperationGeneration) {
+                    list.setAttribute('aria-busy', 'false');
+                    // Hiding a focused Retry control must not strand keyboard focus
+                    // on the body. Failure returns to Retry; success moves to the
+                    // next logical input while preserving anything typed there.
+                    if (retryHadFocus) {
+                        if (loadSucceeded) {
+                            focusFirstVisible([
+                                document.getElementById('exclusionPath'),
+                                document.getElementById('cleanupHeading'),
+                            ]);
+                        } else if (retryButton && !retryButton.disabled) {
+                            retryButton.focus();
+                        }
+                    }
+                }
             }
+        }
+
+        function invalidExclusionMutationResponse(label) {
+            const error = new Error(`The protected-path update returned an invalid ${label}. No change was confirmed.`);
+            error.name = 'ExclusionMutationResponseError';
+            return error;
+        }
+
+        function validateExclusionMutationResponse(data, action, path) {
+            const expectedStatus = action === 'add' ? 'protected' : 'unprotected';
+            if (!data || typeof data !== 'object' || Array.isArray(data) ||
+                data.status !== expectedStatus ||
+                typeof data.path !== 'string' || !data.path.trim() ||
+                typeof path !== 'string' || data.path.trim() !== path.trim() ||
+                !Array.isArray(data.paths) ||
+                data.paths.some(entry => typeof entry !== 'string' || !entry.trim())) {
+                throw invalidExclusionMutationResponse('response');
+            }
+            return data;
         }
 
         async function changeExclusion(action, path) {
             const status = document.getElementById('exclusionStatus');
+            const form = document.getElementById('exclusionForm');
+            const list = document.getElementById('exclusionList');
+            const retryButton = document.getElementById('retryExclusionsButton');
+            // A second activation must not race the first write or render an
+            // older response over a newer safety list.
+            if (exclusionMutationPending) return false;
+            // The input stays editable during the request. Remember this
+            // write's value so its success cannot erase a newer entry.
+            const input = action === 'add' ? document.getElementById('exclusionPath') : null;
+            const inputValueAtStart = input ? input.value : null;
+            const generation = ++exclusionsOperationGeneration;
+            const retryWasDisabled = retryButton ? retryButton.disabled : null;
+            exclusionMutationPending = true;
+            if (form && typeof form.setAttribute === 'function') {
+                form.setAttribute('aria-busy', 'true');
+            }
+            if (list && typeof list.setAttribute === 'function') {
+                list.setAttribute('aria-busy', 'true');
+            }
+            if (retryButton) retryButton.disabled = true;
+            status.textContent = `${action === 'add' ? 'Protecting' : 'Unprotecting'} ${path}...`;
             try {
                 const response = await fetch(`${API_BASE_URL}/exclusions/${action}`, {
                     method: 'POST',
                     headers: {'Content-Type': 'application/json'},
                     body: JSON.stringify({path: path})
                 });
-                const data = await response.json().catch(() => ({}));
-                if (!response.ok) {
-                    throw new Error(data.error || `Could not update protected paths (${response.status}).`);
+                if (generation !== exclusionsOperationGeneration) return false;
+                let data;
+                try {
+                    data = await response.json();
+                } catch {
+                    if (generation !== exclusionsOperationGeneration) return false;
+                    if (!response.ok) {
+                        throw new Error(`Could not update protected paths (${response.status}).`);
+                    }
+                    throw invalidExclusionMutationResponse('JSON');
                 }
-                renderExclusions(data.paths || []);
-                status.textContent = `${action === 'add' ? 'Protected' : 'Unprotected'} ${data.path || path}.`;
-                if (action === 'add') {
-                    const input = document.getElementById('exclusionPath');
-                    if (input) input.value = '';
+                if (generation !== exclusionsOperationGeneration) return false;
+                if (!response.ok) {
+                    const detail = data && typeof data.error === 'string' ? data.error : '';
+                    throw new Error(detail || `Could not update protected paths (${response.status}).`);
+                }
+                // Validate before touching the rendered list. In particular,
+                // a missing paths array must never become a verified empty
+                // safety list or clear the typed path as a success.
+                validateExclusionMutationResponse(data, action, path);
+                renderExclusions(data.paths);
+                status.textContent = `${action === 'add' ? 'Protected' : 'Unprotected'} ${path}.`;
+                if (action === 'add' && input && input.value === inputValueAtStart) {
+                    input.value = '';
                 }
                 return true;
             } catch (error) {
-                status.textContent = error.message || 'Could not update protected paths.';
+                if (generation !== exclusionsOperationGeneration) return false;
+                const detail = error && error.message ? error.message : 'Could not update protected paths.';
+                const responseError = error && error.name === 'ExclusionMutationResponseError';
+                // Keep established HTTP/network error text compatible. An
+                // unreadable success additionally explains the uncertain list.
+                status.textContent = `${detail}${responseError ? (exclusionsListAvailable ? ' The list below may be out of date.' : ' No protected-path list is available.') : ''}`;
+                if (!exclusionsListAvailable) renderExclusionsUnavailable();
                 return false;
+            } finally {
+                if (generation === exclusionsOperationGeneration) {
+                    exclusionMutationPending = false;
+                    if (form && typeof form.removeAttribute === 'function') {
+                        form.removeAttribute('aria-busy');
+                    }
+                    if (list && typeof list.setAttribute === 'function') {
+                        list.setAttribute('aria-busy', 'false');
+                    }
+                    if (retryButton && retryWasDisabled !== null) {
+                        retryButton.disabled = retryWasDisabled;
+                    }
+                }
             }
         }
 
@@ -1820,6 +2144,7 @@
             closeDialog: () => closeDialog(),
             executeCleanup: () => executeCleanup(),
             addExclusion: () => addExclusion(),
+            retryExclusions: () => loadExclusions(),
             removeExclusion: (element) => removeExclusion(element),
             dismissDialog: (element) => closeApiErrorDialog(element.closest('[role="alertdialog"]')),
             saveApiKey: () => saveApiKey(),

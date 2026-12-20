@@ -1,5 +1,5 @@
 // Every non-empty category row offers the same details as its treemap tile
-// through a native, keyboard-focusable button with a minimum 24px target.
+// through a native, keyboard-focusable button with a minimum 44px target.
 // The treemap geometry and cleanup journey are not part of this renderer.
 // EATUP_APP_HTML, EATUP_APP_SOURCE and EATUP_APP_CSS support A/B checks.
 const fs = require('fs');
@@ -136,8 +136,8 @@ ok(source.includes("detailsButton.addEventListener('click', () => showCategoryDe
 
 const selector = '#categoryBars .category-details-button';
 declaration(selector, 'display', 'inline-flex');
-declaration(selector, 'min-width', '24px');
-declaration(selector, 'min-height', '24px');
+declaration(selector, 'min-width', '44px');
+declaration(selector, 'min-height', '44px');
 declaration(selector, 'border', '1px solid currentColor');
 declaration(selector, 'cursor', 'pointer');
 declaration(`${selector}:focus-visible`, 'outline', '2px solid #2563eb');
