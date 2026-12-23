@@ -12,6 +12,8 @@ from pathlib import Path
 from typing import List, Dict, Any, Tuple, Optional
 from dataclasses import dataclass
 
+from cleaner import SYSTEM_DIRS, TRASH_DIRS, TEMP_LOCATIONS, ROOT_TEMP_DIRS
+
 
 @dataclass
 class AIFeature:
@@ -157,34 +159,41 @@ class AISuggestionEngine:
         score = sum(value * weight for value, weight in components) / total_weight
         return max(0.0, min(1.0, score))
     
+    @staticmethod
+    def _is_temp_location(parts: List[str]) -> bool:
+        """True when the path sits in a known temp location (same rules as cleaner)"""
+        if len(parts) > 1 and parts[1] in ROOT_TEMP_DIRS:
+            return True
+        for location in TEMP_LOCATIONS:
+            n = len(location)
+            if any(tuple(parts[i:i + n]) == location for i in range(len(parts) - n + 1)):
+                return True
+        return False
+
     def _calculate_category_risk(self, path_obj: Path, ext: str) -> float:
-        """Calculate risk score based on file category (0=low risk, 1=high risk)"""
-        # Low risk categories (safe to delete)
+        """Calculate risk score based on file category (0=low risk, 1=high risk)
+
+        Path trust comes before extension trust: a .tmp file inside Windows or
+        Program Files is still a system file, while a file in a known temp
+        location stays low risk regardless of its extension.
+        """
         low_risk_extensions = {'.tmp', '.cache', '.log', '.bak', '.swp'}
-        
-        # Medium risk
-        medium_risk_paths = ['temp', 'cache', 'downloads']
-        
-        # High risk
-        high_risk_paths = ['windows', 'program files', 'appdata']
+        medium_risk_paths = {'temp', 'cache', 'downloads'}
         protected_extensions = {'.exe', '.dll', '.sys', '.msi'}
-        
-        path_str = str(path_obj).lower()
-        
-        # Check extension first
-        if ext in low_risk_extensions:
-            return 0.1  # Very safe
-        
-        # Check paths
-        if any(p in path_str for p in high_risk_paths):
-            return 0.9  # Dangerous
-        
+        parts = [p.lower() for p in path_obj.parts[:-1]]
+
+        if self._is_temp_location(parts):
+            return 0.1  # Known temp location
+        if set(parts) & (SYSTEM_DIRS | TRASH_DIRS):
+            return 0.9  # System, program or Recycle Bin path
         if ext in protected_extensions:
             return 0.85  # Program files
-        
-        if any(p in path_str for p in medium_risk_paths):
+        if 'appdata' in parts:
+            return 0.9  # User application data
+        if ext in low_risk_extensions:
+            return 0.1  # Very safe
+        if set(parts) & medium_risk_paths:
             return 0.4  # Moderate risk
-        
         return 0.6  # Default risk
     
     def _generate_recommendation(self, safety_score: float, features: AIFeature) -> Recommendation:
@@ -195,7 +204,7 @@ class AISuggestionEngine:
         so a normalised score cannot turn user data into a delete suggestion.
         """
         review_threshold = self.model_weights.get('review_threshold', 0.5)
-        safe_target = features.is_temp_like or features.category_risk <= 0.4
+        safe_target = features.category_risk <= 0.4
 
         if safety_score > 0.8 and safe_target:
             return Recommendation(
@@ -283,17 +292,19 @@ class AISuggestionEngine:
             
             if 'error' in analysis:
                 continue
-            if analysis['safety_score'] > 0.7:
-                rec = Recommendation(
-                    confidence=analysis['safety_score'],
-                    priority='high',
-                    action='delete',
-                    reason=f"Temporary file: {Path(temp_file['name']).name}",
-                    files_involved=[temp_file['path']],
-                    potential_savings_mb=temp_file.get('size', 0) / (1024 * 1024),
-                    risk_level='safe'
-                )
-                recommendations.append(rec)
+            recommendation = analysis['recommendation']
+            if recommendation.action != 'delete' or recommendation.risk_level != 'safe':
+                continue
+            rec = Recommendation(
+                confidence=analysis['safety_score'],
+                priority='high',
+                action='delete',
+                reason=f"Temporary file: {Path(temp_file['name']).name}",
+                files_involved=[temp_file['path']],
+                potential_savings_mb=temp_file.get('size', 0) / (1024 * 1024),
+                risk_level='safe'
+            )
+            recommendations.append(rec)
         
         return recommendations[:10]  # Top 10 recommendations
     
