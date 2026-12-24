@@ -1,5 +1,6 @@
 import json
 
+import api_server
 from api.index import handler
 
 
@@ -25,3 +26,55 @@ def test_handler_preserves_query_strings():
     response = handler(FakeRequest(url="http://localhost/api/v1/analytics/trends?days=7"))
     assert response["statusCode"] == 200
     assert json.loads(response["body"])["days_analyzed"] == 7
+
+
+def test_handler_accepts_the_deployment_host_on_vercel(monkeypatch):
+    monkeypatch.setenv("VERCEL", "1")
+    response = handler(FakeRequest(
+        url="https://eatup-pro-5kds.vercel.app/api/v1/health",
+        headers={"Host": "eatup-pro-5kds.vercel.app"},
+    ))
+    assert response["statusCode"] == 200
+    assert json.loads(response["body"])["status"] == "healthy"
+
+
+def test_handler_requires_api_key_on_vercel(monkeypatch):
+    monkeypatch.setenv("VERCEL", "1")
+    monkeypatch.delenv("API_KEY", raising=False)
+    response = handler(FakeRequest(
+        method="POST",
+        url="https://eatup-pro-5kds.vercel.app/api/v1/cleanup/run",
+        body=b'{"type":"temp"}',
+        headers={"Host": "eatup-pro-5kds.vercel.app", "Content-Type": "application/json"},
+    ))
+    assert response["statusCode"] == 403
+    assert "API_KEY" in json.loads(response["body"])["error"]
+
+
+def test_handler_rejects_wrong_api_key_on_vercel(monkeypatch):
+    monkeypatch.setenv("VERCEL", "1")
+    monkeypatch.setenv("API_KEY", "secret")
+    response = handler(FakeRequest(
+        method="POST",
+        url="https://eatup-pro-5kds.vercel.app/api/v1/cleanup/run",
+        body=b'{"type":"temp"}',
+        headers={"Host": "eatup-pro-5kds.vercel.app", "Content-Type": "application/json",
+                 "X-API-Key": "wrong"},
+    ))
+    assert response["statusCode"] == 401
+
+
+def test_handler_accepts_api_key_on_vercel(monkeypatch, tmp_path):
+    monkeypatch.setenv("VERCEL", "1")
+    monkeypatch.setenv("API_KEY", "secret")
+    monkeypatch.setenv("EATUP_SESSION_PATH", str(tmp_path / "session.json"))
+    monkeypatch.setattr(api_server, "cleaner", None)
+    response = handler(FakeRequest(
+        method="POST",
+        url="https://eatup-pro-5kds.vercel.app/api/v1/cleanup/run",
+        body=b'{"type":"temp"}',
+        headers={"Host": "eatup-pro-5kds.vercel.app", "Content-Type": "application/json",
+                 "X-API-Key": "secret"},
+    ))
+    assert response["statusCode"] == 400
+    assert json.loads(response["body"])["error"] == "Run a scan before cleaning up"
