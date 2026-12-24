@@ -6,7 +6,7 @@
         // Shown under the storage map before any category control is activated, and again
         // whenever a new scan replaces the category controls. Keep in sync with the
         // static text of #categoryDetails in app.html.
-        const CATEGORY_DETAILS_HINT = 'Select a category tile or a Details button in Category Distribution for storage information. Keyboard users can Tab to a control and press Enter or Space.';
+        const CATEGORY_DETAILS_HINT = 'Select a category to see its storage details.';
 
         // The scan API serialises sizes and counts as JSON numbers. Validate
         // them at the response boundary, before formatSize/toFixed or cleanup
@@ -249,7 +249,10 @@
                 const colorClass = colors[index % colors.length];
                 
                 const barContainer = document.createElement('div');
-                barContainer.className = 'mb-6';
+                barContainer.className = 'category-row mb-6';
+                barContainer.setAttribute('role', 'button');
+                barContainer.tabIndex = 0;
+                barContainer.setAttribute('aria-label', `Show ${name} details`);
                 // Category names come from the scan API, so render them as
                 // untrusted text, never as markup.
                 barContainer.innerHTML = `
@@ -258,17 +261,20 @@
                             <span class="text-lg">${icon}</span>
                             <span class="font-semibold text-neutral-700 dark:text-neutral-300">${escapeHtml(name)}</span>
                         </div>
-                        <span class="text-sm text-neutral-500"><span>${percentage}% (${formatSize(size)})</span> <button type="button" class="category-details-button" aria-label="Show ${escapeHtml(name)} details" title="Show category details">Details</button></span>
+                        <span class="text-sm text-neutral-500">${percentage}% (${formatSize(size)})</span>
                     </div>
                     <div class="w-full bg-neutral-200 dark:bg-neutral-700 rounded-full h-3 overflow-hidden">
                         <div class="bg-brand-500 h-full rounded-full progress-bar"></div>
                     </div>
                 `;
                 barContainer.querySelector('.progress-bar').style.width = `${percentage}%`;
-                const detailsButton = barContainer.querySelector('.category-details-button');
-                if (detailsButton) {
-                    detailsButton.addEventListener('click', () => showCategoryDetails(name, size));
-                }
+                barContainer.addEventListener('click', () => showCategoryDetails(name, size));
+                barContainer.addEventListener('keydown', event => {
+                    if (event.key === 'Enter' || event.key === ' ') {
+                        event.preventDefault();
+                        showCategoryDetails(name, size);
+                    }
+                });
                 container.appendChild(barContainer);
             });
         }
@@ -283,7 +289,7 @@
             const details = document.getElementById('categoryDetails');
             if (!details) return;
             details.textContent = `${category} files: ${formatSize(size)}. ` +
-                'This details view only shows storage information. Use the Cleanup screen to review files before anything moves to the Recycle Bin.';
+                'Review files on the Cleanup screen before removing anything.';
         }
         
         // Prepare cleanup categories based on scan results
@@ -301,14 +307,14 @@
             const results = lastScanResults || {};
             const gb = value => formatSize(value);
             const categories = [
-                { id: 'temp', name: 'Temporary Files', icon: '🗑️',
+                { id: 'temp', name: 'Temporary Files',
                   count: `${results.temp_files_count ?? 0} files`, size: gb(results.temp_gb) },
-                { id: 'duplicates', name: 'Duplicate Files', icon: '🔄',
+                { id: 'duplicates', name: 'Duplicate Files',
                   count: `${results.duplicate_groups ?? 0} groups`, size: gb(results.duplicate_gb) },
-                { id: 'large', name: 'Large Files (>1GB)', icon: '💾',
+                { id: 'large', name: 'Large Files (>1GB)',
                   count: `${results.large_files_count ?? 0} files`, size: 'See results' },
-                { id: 'downloads', name: 'Old Downloads', icon: '📥', count: 'Not scanned', size: '-' },
-                { id: 'cache', name: 'System Cache', icon: '💰', count: 'Not scanned', size: '-' }
+                { id: 'downloads', name: 'Old Downloads', count: 'Not scanned', size: '-' },
+                { id: 'cache', name: 'System Cache', count: 'Not scanned', size: '-' }
             ];
 
             renderCleanupCategoriesWithRealData(categories);
@@ -335,12 +341,10 @@
                         <div class="flex-1">
                             <div class="flex items-center justify-between">
                                 <div class="flex items-center gap-3">
-                                    <span class="text-2xl" aria-hidden="true">${cat.icon}</span>
                                     <h3 class="font-bold text-lg">${cat.name}</h3>
                                 </div>
                                 <span class="text-sm text-neutral-500">${escapeHtml(cat.count)} • ${escapeHtml(cat.size)}</span>
                             </div>
-                            <p class="text-sm text-neutral-600 dark:text-neutral-400 mt-1">${available ? 'Moved to Recycle Bin after confirmation' : 'Not included in the current scan'}</p>
                         </div>
                     </div>
                 `;
@@ -667,26 +671,6 @@
                 invalidateScanClose();
                 setScanModalMode('scan');
             }
-            // If the scan ended while its stop error was open, do not leave
-            // that error hidden inside the closed native dialog. Hand it back
-            // to the page and keep focus on Dismiss; the queued second close
-            // event then has no scan return target that could steal focus.
-            const containedError = modal && !modal.open &&
-                typeof modal.contains === 'function' && typeof modal.querySelector === 'function'
-                ? modal.querySelector('[role="alertdialog"]')
-                : null;
-            if (containedError && modal.contains(containedError)) {
-                document.body.appendChild(containedError);
-                containedError.classList.remove('absolute');
-                containedError.classList.add('fixed');
-                const message = containedError.querySelector('#apiErrorMessage');
-                const help = message && message.nextElementSibling;
-                if (help) help.textContent = 'The scan dialog closed. Dismiss this message to continue. No files were changed.';
-                scanReturnFocus = null;
-                const dismissButton = containedError.querySelector('button');
-                if (dismissButton) dismissButton.focus();
-                return;
-            }
             const target = scanReturnFocus;
             scanReturnFocus = null;
             if (!target || !document.contains(target)) return;
@@ -784,7 +768,6 @@
                 if (!isCurrentScanCancel(generation, scanId)) return;
                 if (cancelButton) cancelButton.disabled = false;
                 statusText.textContent = 'Stop request failed. Try again or wait for the scan to finish.';
-                showApiError(error.message || 'The scan could not be stopped.', 'scan-cancel');
             }
         }
 
@@ -858,6 +841,10 @@
             return `${gb.toFixed(2)} GB`;
         }
 
+        function fileCount(count) {
+            return `${count} ${count === 1 ? 'file' : 'files'}`;
+        }
+
         function escapeHtml(value) {
             return String(value).replace(/[&<>"']/g, ch => ({
                 '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
@@ -880,35 +867,25 @@
             // fail once per category within a single run).
             document.querySelectorAll('[role="alertdialog"]').forEach(closeApiErrorDialog);
             const scanResponseError = kind === 'scan-response';
-            const scanCancelError = kind === 'scan-cancel';
             const cleanupResponseError = kind === 'cleanup-response';
             const cleanupRunResponseError = kind === 'cleanup-run-response';
             const cleanupRunError = kind === 'cleanup-run' || cleanupRunResponseError;
             const title = scanResponseError
                 ? 'Scan results could not be read'
-                : scanCancelError
-                    ? 'Scan could not be stopped'
-                    : cleanupResponseError
-                        ? 'Cleanup review could not be read'
-                        : cleanupRunResponseError
-                            ? 'Cleanup result could not be read'
-                            : cleanupRunError ? 'Cleanup could not be completed' : 'Unable to reach the API';
+                : cleanupResponseError
+                    ? 'Cleanup review could not be read'
+                    : cleanupRunResponseError
+                        ? 'Cleanup result could not be read'
+                        : cleanupRunError ? 'Cleanup could not be completed' : 'Unable to reach the API';
             const help = scanResponseError
                 ? 'Run the scan again. No files were changed.'
-                : scanCancelError
-                    ? 'Try Stop scan again or wait for the current scan to finish. No files were changed.'
-                    : cleanupResponseError
-                        ? 'Run a new scan and review again. No files were changed.'
-                        : cleanupRunError
-                            ? 'Check the Recycle Bin and run a new scan before trying again.'
-                            : 'Run <code>python api_server.py</code> and reload this page. No files were changed.';
+                : cleanupResponseError
+                    ? 'Run a new scan and review again. No files were changed.'
+                    : cleanupRunError
+                        ? 'Check the Recycle Bin and run a new scan before trying again.'
+                        : 'Run <code>python api_server.py</code> and reload this page. No files were changed.';
             const dialog = document.createElement('div');
-            const scanModal = document.getElementById('scanModal');
-            // A native modal makes everything outside it inert and covers it
-            // with the top layer. Keep a stop error inside that active dialog
-            // so its Dismiss control is visible and keyboard-operable.
-            const insideScanModal = !!(scanCancelError && scanModal && scanModal.open);
-            dialog.className = `${insideScanModal ? 'absolute' : 'fixed'} inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-6`;
+            dialog.className = 'fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-6';
             dialog.setAttribute('role', 'alertdialog');
             dialog.setAttribute('aria-modal', 'true');
             dialog.setAttribute('aria-labelledby', 'apiErrorTitle');
@@ -925,8 +902,7 @@
             // pending cleanup can supply its original trigger explicitly,
             // because disabling that trigger may already have moved focus.
             apiErrorReturnFocus = returnFocus || document.activeElement || null;
-            if (insideScanModal) scanModal.appendChild(dialog);
-            else document.body.appendChild(dialog);
+            document.body.appendChild(dialog);
             const dismissButton = dialog.querySelector('button');
             dismissButton.focus();
             // The dialog holds one focusable control; keep Tab and Shift+Tab
@@ -1083,72 +1059,6 @@
                 scanResultsPending = false;
                 setScanRunning(false);
             }
-        }
-
-        // Populate Storage Data
-        function populateStorageData() {
-            const map = document.getElementById('storageMap');
-            const categories = ['Applications', 'Videos', 'Documents', 'Images', 'Music', 'Downloads', 'System', 'Other'];
-            const colors = ['bg-blue-500', 'bg-green-500', 'bg-purple-500', 'bg-orange-500', 'bg-red-500', 'bg-teal-500', 'bg-indigo-500', 'bg-pink-500'];
-            const sizes = [45, 24, 18, 8, 3, 1, 1, 0];
-            
-            map.innerHTML = '';
-            const totalSize = sizes.reduce((a, b) => a + b, 0);
-            
-            categories.forEach((cat, i) => {
-                const size = sizes[i];
-                const colSpan = Math.max(1, Math.floor(size / 5));
-                const rowSpan = Math.max(1, Math.floor(size / 10));
-                
-                const div = document.createElement('div');
-                div.className = `${colors[i]} rounded-lg treemap-item relative`;
-                div.style.gridColumn = `span ${colSpan}`;
-                div.style.gridRow = `span ${rowSpan}`;
-                div.innerHTML = `<div class="absolute inset-0 flex items-center justify-center text-white font-bold text-sm opacity-0 group-hover:opacity-100 transition-opacity">${cat}</div>`;
-                map.appendChild(div);
-            });
-            
-            document.getElementById('totalUsed').textContent = '197 GB used';
-        }
-
-        // Render Cleanup Categories
-        function renderCleanupCategories() {
-            const categories = [
-                { id: 'temp', name: 'Temporary Files', icon: '🗑️', count: 1247, size: '2.3 GB', selected: true },
-                { id: 'duplicates', name: 'Duplicate Files', icon: '🔄', count: 89, size: '4.8 GB', selected: true },
-                { id: 'large', name: 'Large Files (>1GB)', icon: '💾', count: 23, size: '12.1 GB', selected: false },
-                { id: 'downloads', name: 'Old Downloads', icon: '📥', count: 156, size: '1.2 GB', selected: false },
-                { id: 'cache', name: 'System Cache', icon: '💰', count: 2341, size: '890 MB', selected: false }
-            ];
-            
-            const container = document.getElementById('cleanupCategories');
-            container.innerHTML = '';
-            
-            categories.forEach(cat => {
-                const card = document.createElement('div');
-                card.className = 'bg-white dark:bg-neutral-800 rounded-xl p-6 file-card cursor-pointer border-2 border-transparent hover:border-brand-500';
-                card.onclick = () => toggleSelection(cat.id);
-                card.id = cat.id + '-card';
-                
-                const isChecked = cat.selected ? 'checked' : '';
-                
-                card.innerHTML = `
-                    <div class="flex items-start gap-4">
-                        <input type="checkbox" data-cleanup-checkbox class="mt-1 w-5 h-5 rounded border-gray-300 text-brand-500 focus:ring-brand-500" ${isChecked}>
-                        <div class="flex-1">
-                            <div class="flex items-center justify-between">
-                                <div class="flex items-center gap-3">
-                                    <span class="text-2xl">${cat.icon}</span>
-                                    <h3 class="font-bold text-lg">${cat.name}</h3>
-                                </div>
-                                <span class="text-sm text-neutral-500">${cat.count} files • ${cat.size}</span>
-                            </div>
-                            <p class="text-sm text-neutral-600 dark:text-neutral-400 mt-1">Safe to remove • Goes to Recycle Bin</p>
-                        </div>
-                    </div>
-                `;
-                container.appendChild(card);
-            });
         }
 
         // Update Selection
@@ -1423,7 +1333,7 @@
                     else if (!movedCount && !skipCount && !failureCount) {
                         summary.textContent = 'No files were moved, skipped, or failed.';
                     } else {
-                        summary.textContent = `${movedCount} file(s) moved to the Recycle Bin; ${skipCount} skipped; ${failureCount} could not be moved.`;
+                        summary.textContent = `${fileCount(movedCount)} moved to the Recycle Bin; ${skipCount} skipped; ${failureCount} could not be moved.`;
                     }
                 }
                 reviewSection('cleanupResultActions', 'Moved to Recycle Bin', details.intended_actions, path => path, 'h3');
@@ -1437,7 +1347,7 @@
             // that is different from a run where no file was moved at all.
             if (spaceFreedGB <= 0 && movedCount > 0) {
                 if (title) title.textContent = hasExceptions ? 'Cleanup finished with exceptions' : 'Cleanup finished';
-                if (intro) intro.textContent = `${movedCount} file(s) moved, but no measurable space was freed.`;
+                if (intro) intro.textContent = `${fileCount(movedCount)} moved, but no measurable space was freed.`;
                 if (message) message.textContent = hasExceptions
                     ? 'Review the skipped files and failures below.'
                     : 'The moved files had no measurable size.';
@@ -1455,18 +1365,18 @@
                 if (amount) amount.textContent = '0 GB';
             } else if (failureCount > 0) {
                 if (title) title.textContent = 'Cleanup finished with failures';
-                if (intro) intro.textContent = `${movedCount} file(s) moved; ${failureCount} could not be moved.`;
+                if (intro) intro.textContent = `${fileCount(movedCount)} moved; ${failureCount} could not be moved.`;
                 if (message) message.textContent = 'Check the Recycle Bin and review the failures below before trying again.';
                 if (amount) amount.textContent = `${spaceFreedGB.toFixed(1)} GB`;
             } else if (skipCount > 0) {
                 if (title) title.textContent = 'Cleanup finished with skips';
-                if (intro) intro.textContent = `${movedCount} file(s) moved; ${skipCount} skipped.`;
-                if (message) message.textContent = 'Review the skipped files below. Your disk has more breathing room now.';
+                if (intro) intro.textContent = `${fileCount(movedCount)} moved; ${skipCount} skipped.`;
+                if (message) message.textContent = 'Review the skipped files below.';
                 if (amount) amount.textContent = `${spaceFreedGB.toFixed(1)} GB`;
             } else {
-                if (title) title.textContent = 'Cleanup Complete!';
-                if (intro) intro.textContent = 'Successfully freed up space on your drive';
-                if (message) message.textContent = 'Your disk has more breathing room now!';
+                if (title) title.textContent = 'Cleanup complete';
+                if (intro) intro.textContent = '';
+                if (message) message.textContent = '';
                 if (amount) amount.textContent = `${spaceFreedGB.toFixed(1)} GB`;
             }
             // Derive the visual state from the same outcome facts as the
@@ -1687,14 +1597,14 @@
                 preview.skips.length === 0 &&
                 preview.adapter_failures.length === 0;
             document.getElementById('reviewSummary').textContent = emptyReview
-                ? 'This cleanup review found 0 file(s). Nothing will be moved. Run a new scan or choose another category.'
-                : `${preview.files_deleted} file(s), about ${formatSize(gigabytes)}, would be moved to the Recycle Bin. ` +
-                  `${preview.skips.length} skipped, ${preview.adapter_failures.length} adapter failure(s). ` +
+                ? 'This cleanup review found 0 files. Nothing will be moved. Run a new scan or choose another category.'
+                : `${fileCount(preview.files_deleted)}, about ${formatSize(gigabytes)}, would be moved to the Recycle Bin. ` +
+                  `${preview.skips.length} skipped, ${preview.adapter_failures.length} failed. ` +
                   'Only the files listed below are removed; anything added since this review is skipped.';
             reviewSection('reviewActions', 'Would remove', preview.intended_actions, path => path);
-            reviewSection('reviewSkips', 'Skipped: changed since scan or ambiguous', preview.skips,
+            reviewSection('reviewSkips', 'Skipped', preview.skips,
                 skip => `${skip.path} — ${skip.reason}`);
-            reviewSection('reviewFailures', 'Adapter failures', preview.adapter_failures,
+            reviewSection('reviewFailures', 'Could not be moved', preview.adapter_failures,
                 failure => `${failure.path} — ${failure.error}`);
             document.getElementById('confirmCleanupButton').disabled = preview.files_deleted === 0;
             // Remember what opened the review so focus can return there on close.
@@ -1898,7 +1808,9 @@
                 ? 'Refreshing protected paths...'
                 : 'Loading protected paths...';
             list.setAttribute('aria-busy', 'true');
-            if (!exclusionsListAvailable) list.innerHTML = '';
+            if (!exclusionsListAvailable) {
+                list.innerHTML = '<li class="skeleton skeleton-row" aria-hidden="true"></li>'.repeat(3);
+            }
             try {
                 const response = await fetch(`${API_BASE_URL}/exclusions`);
                 if (generation !== exclusionsOperationGeneration) return;

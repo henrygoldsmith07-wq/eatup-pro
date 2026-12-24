@@ -115,7 +115,7 @@ function run(options = {}) {
         // detail from a previous scan's tiles lingers under the new map.
         assert.strictEqual(
             get('categoryDetails').textContent,
-            'Select a category tile or a Details button in Category Distribution for storage information. Keyboard users can Tab to a control and press Enter or Space.',
+            'Select a category to see its storage details.',
             'new scan resets the details line to the hint'
         );
 
@@ -142,7 +142,7 @@ function run(options = {}) {
         sandbox.showCategoryDetails('Documents', 18);
         assert.strictEqual(
             get('categoryDetails').textContent,
-            'Documents files: 18.00 GB. This details view only shows storage information. Use the Cleanup screen to review files before anything moves to the Recycle Bin.',
+            'Documents files: 18.00 GB. Review files on the Cleanup screen before removing anything.',
             'details region separates storage information from the cleanup review'
         );
     }

@@ -267,7 +267,7 @@ async function finishNewScan(context, scanning) {
         await sandbox.cancelScan();
         eq(get('scanStatus').textContent, 'Stop request failed. Try again or wait for the scan to finish.', 'a current Stop failure keeps its retry explanation');
         eq(get('cancelScanButton').disabled, false, 'a current Stop failure re-enables Retry');
-        eq(context.document.errors.filter(el => !el.removed).length, 1, 'a current Stop failure shows its established error');
+        eq(context.document.errors.filter(el => !el.removed).length, 0, 'a current Stop failure uses the inline status, not a nested dialog');
         await sandbox.cancelScan();
         eq(get('scanStatus').textContent, 'Stop requested. Finishing current file...', 'a current Stop retry keeps its success receipt');
         eq(get('cancelScanButton').disabled, true, 'a current Stop success prevents duplicate requests');

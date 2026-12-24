@@ -1,6 +1,77 @@
 body { font-family: 'Plus Jakarta Sans', sans-serif; }
-        .fade-in { animation: fadeIn 0.5s ease-in; }
-        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
         }
+
+        /* One skeleton style for every loading state on the dashboard. */
+        .skeleton {
+            display: block;
+            background-color: #e5e7eb;
+            border-radius: 0.5rem;
+            animation: skeleton-pulse 1.4s ease-in-out infinite;
+        }
+        .dark .skeleton { background-color: #374151; }
+        @keyframes skeleton-pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.55; }
+        }
+        .skeleton-value { width: 6rem; height: 2rem; }
+        .skeleton-chart { width: 100%; height: 100%; }
+        .skeleton-cell { width: 70%; height: 0.875rem; }
+        .skeleton-line { width: 80%; height: 0.875rem; }
+        .skeleton-prediction { width: 60%; height: 3rem; }
+
+        .chart-box { position: relative; }
+        .chart-empty {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            padding: 1rem;
+            text-align: center;
+        }
+        .prediction-card {
+            min-height: 140px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        dialog#apiKeyDialog {
+            border: none;
+            border-radius: 1rem;
+            padding: 2rem;
+            width: calc(100% - 2rem);
+            max-width: 28rem;
+            background: #ffffff;
+            color: #111827;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
+        }
+        dialog#apiKeyDialog::backdrop { background: rgba(0, 0, 0, 0.5); }
+        .dark dialog#apiKeyDialog { background: #1f2937; color: #f9fafb; }
+        dialog#apiKeyDialog h2 { font-size: 1.125rem; font-weight: 700; margin-bottom: 0.5rem; }
+        dialog#apiKeyDialog .dialog-help { font-size: 0.875rem; color: #4b5563; margin-bottom: 1rem; }
+        .dark dialog#apiKeyDialog .dialog-help { color: #d1d5db; }
+        dialog#apiKeyDialog label { display: block; font-size: 0.875rem; font-weight: 600; margin-bottom: 0.5rem; }
+        dialog#apiKeyDialog input {
+            width: 100%;
+            margin-bottom: 1.5rem;
+            padding: 0.5rem 0.75rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.5rem;
+            background: #ffffff;
+            color: inherit;
+        }
+        .dark dialog#apiKeyDialog input { border-color: #4b5563; background: #111827; }
+        dialog#apiKeyDialog .dialog-actions { display: flex; gap: 0.75rem; }
+        dialog#apiKeyDialog .dialog-actions button {
+            flex: 1;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        #apiKeyCancel { border: 1px solid #d1d5db; background: transparent; color: inherit; }
+        .dark #apiKeyCancel { border-color: #4b5563; }
+        #apiKeySave { border: none; background: #2563eb; color: #ffffff; }
+        #apiKeySave:hover { background: #1d4ed8; }

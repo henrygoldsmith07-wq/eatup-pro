@@ -115,12 +115,9 @@ function run() {
     eq(get('cancelScanButton').disabled, false, 'a failed stop re-enables the visible Stop button');
     eq(get('scanStatus').textContent, 'Stop request failed. Try again or wait for the scan to finish.', 'the failed stop has an honest retry state');
     eq(get('scanTarget').value, 'D:/Projects', 'the failed stop preserves the typed target');
-    const errorDialog = get('scanModal').children.find(child => child.attrs.role === 'alertdialog');
-    eq(appended.length, 0, 'the stop error stays inside the active native scan dialog');
-    ok(errorDialog, 'the failed stop shows one accessible error dialog');
-    ok(errorDialog.className.startsWith('absolute '), 'the contained error uses the scan-dialog overlay');
-    ok(errorDialog.innerHTML.includes('Scan could not be stopped'), 'the error names the failed operation');
-    ok(errorDialog.innerHTML.includes('Stop temporarily unavailable'), 'the server explanation reaches the dialog');
+    eq(get('scanModal').open, true, 'the scan dialog stays open with the retry status');
+    eq(get('scanModal').children.filter(child => child.attrs.role === 'alertdialog').length, 0, 'the failed stop does not nest a dialog inside the scan dialog');
+    eq(appended.length, 0, 'the failed stop uses the inline status instead of a second modal layer');
     ok(!calls.some(call => call.url.includes('/cleanup/')), 'a failed stop never starts cleanup');
 
     await sandbox.cancelScan();
@@ -128,26 +125,7 @@ function run() {
     eq(get('scanStatus').textContent, 'Stop requested. Finishing current file...', 'a successful retry restores the stopping state');
     eq(get('cancelScanButton').disabled, true, 'a successful retry prevents duplicate stop requests');
     eq(get('scanTarget').value, 'D:/Projects', 'the successful retry still preserves the typed target');
-    eq(get('scanModal').children.filter(child => child.attrs.role === 'alertdialog').length, 1, 'a successful retry does not add another error');
-
-    // If the scan closes before the person dismisses the error, the same
-    // error must move back to the page instead of disappearing with the modal.
-    const modal = get('scanModal');
-    const help = element('help');
-    const dismiss = element('dismiss');
-    modal.contains = child => modal.children.includes(child);
-    modal.querySelector = selector => selector === '[role="alertdialog"]' ? errorDialog : null;
-    errorDialog.querySelector = selector => {
-        if (selector === '#apiErrorMessage') return { nextElementSibling: help };
-        if (selector === 'button') return dismiss;
-        return null;
-    };
-    modal.open = false;
-    sandbox.handleScanClosed();
-    eq(appended[appended.length - 1], errorDialog, 'closing the scan hands the visible error back to the page');
-    ok(errorDialog.classList.contains('fixed') && !errorDialog.classList.contains('absolute'), 'the handed-off error returns to page positioning');
-    eq(help.textContent, 'The scan dialog closed. Dismiss this message to continue. No files were changed.', 'the handed-off error describes the new state');
-    eq(dismiss.focused, true, 'the handed-off error keeps focus on Dismiss');
+    eq(get('scanModal').children.filter(child => child.attrs.role === 'alertdialog').length, 0, 'a successful retry adds no dialog layer');
 
     console.log(`app.js scan cancellation recovery: ${passed} checks passed`);
 })().catch(error => {

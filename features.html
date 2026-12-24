@@ -6,6 +6,8 @@
     <title>EatUp Features - Full Showcase</title>
     <meta name="description" content="Explore EatUp Pro's storage map, duplicate detection and Recycle Bin-safe cleanup features.">
     <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/static/tailwind.css">
     <link rel="stylesheet" href="/static/features.css">
@@ -34,11 +36,11 @@
     <!-- Section: Storage Map -->
     <main>
     <section id="storage-map" class="pt-32 pb-20 px-6 min-h-screen flex items-center">
-        <div class="max-w-7xl mx-auto w-full reveal active">
-            <h1 class="text-4xl md:text-5xl font-bold mb-6">Interactive Storage Map</h1>
-            <p class="text-xl text-neutral-600 dark:text-neutral-400 mb-12">Visualize your entire disk usage with our beautiful treemap interface</p>
-            
-            <div class="glass-nav rounded-2xl overflow-hidden shadow-2xl animate-float p-6">
+        <div class="max-w-7xl mx-auto w-full">
+            <h1 class="text-4xl md:text-5xl font-bold mb-6">Storage map</h1>
+            <p class="text-xl text-neutral-600 dark:text-neutral-400 mb-12">Every folder on the drive, sized by how much space it uses.</p>
+
+            <div class="glass-nav rounded-2xl overflow-hidden shadow-2xl p-6">
                 <div class="bg-white dark:bg-neutral-800 p-6 rounded-xl">
                     <div class="flex justify-between items-center mb-6">
                         <h2 class="text-xl font-bold">C: Drive Usage</h2>
@@ -47,24 +49,32 @@
                             <p class="text-sm text-neutral-500">of 237 GB total</p>
                         </div>
                     </div>
-                    
+
                     <div class="grid grid-cols-6 gap-2 h-64">
-                        <div class="[grid-row:span_3] [grid-column:span_2] treemap-item bg-blue-500 rounded-lg relative group" tabindex="0" role="img" aria-label="Applications - 89 GB" title="Applications - 89 GB">
-                            <div class="absolute inset-0 flex items-center justify-center text-white font-bold text-sm opacity-0 group-hover:opacity-100 group-focus:opacity-100 transition-opacity">Apps (89GB)</div>
+                        <div class="[grid-row:span_3] [grid-column:span_2] treemap-item bg-blue-500 rounded-lg relative overflow-hidden" role="img" aria-label="Applications - 89 GB" title="Applications - 89 GB">
+                            <span class="absolute inset-0 flex items-center justify-center text-white font-bold text-sm">Apps 89 GB</span>
                         </div>
-                        <div class="[grid-row:span_2] treemap-item bg-green-500 rounded-lg" tabindex="0" role="img" aria-label="Videos - 47 GB" title="Videos - 47 GB">
-                            <div class="absolute inset-0 flex items-center justify-center text-white font-bold text-xs opacity-0 group-hover:opacity-100 group-focus:opacity-100 transition-opacity">Videos (47GB)</div>
+                        <div class="[grid-row:span_2] treemap-item bg-green-500 rounded-lg relative overflow-hidden" role="img" aria-label="Videos - 47 GB" title="Videos - 47 GB">
+                            <span class="absolute inset-0 flex items-center justify-center text-white font-bold text-xs">Videos 47 GB</span>
                         </div>
-                        <div class="treemap-item bg-purple-500 rounded-lg" tabindex="0" role="img" aria-label="Documents - 31 GB" title="Documents - 31 GB"></div>
-                        <div class="treemap-item bg-orange-500 rounded-lg" tabindex="0" role="img" aria-label="Images - 18 GB" title="Images - 18 GB"></div>
-                        <div class="treemap-item bg-red-500 rounded-lg" tabindex="0" role="img" aria-label="Music - 9 GB" title="Music - 9 GB"></div>
-                        <div class="treemap-item bg-teal-500 rounded-lg" tabindex="0" role="img" aria-label="Downloads - 6 GB" title="Downloads - 6 GB"></div>
-                        <div class="treemap-item bg-indigo-500 rounded-lg" tabindex="0" role="img" aria-label="System - 5 GB" title="System - 5 GB"></div>
-                        <div class="treemap-item bg-pink-500 rounded-lg" tabindex="0" role="img" aria-label="Other - 4 GB" title="Other - 4 GB"></div>
-                        <div class="treemap-item bg-yellow-500 rounded-lg" tabindex="0" role="img" aria-label="Archives - 3 GB" title="Archives - 3 GB"></div>
-                        <div class="treemap-item bg-cyan-500 rounded-lg" tabindex="0" role="img" aria-label="Backups - 2 GB" title="Backups - 2 GB"></div>
-                        <div class="treemap-item bg-lime-500 rounded-lg" tabindex="0" role="img" aria-label="Cache - 1 GB" title="Cache - 1 GB"></div>
-                        <div class="treemap-item bg-amber-500 rounded-lg" tabindex="0" role="img" aria-label="Temporary - 0.5 GB" title="Temporary - 0.5 GB"></div>
+                        <div class="treemap-item bg-purple-500 rounded-lg relative overflow-hidden" role="img" aria-label="Documents - 31 GB" title="Documents - 31 GB">
+                            <span class="absolute inset-0 flex items-center justify-center text-white font-bold text-xs">Docs 31 GB</span>
+                        </div>
+                        <div class="treemap-item bg-orange-500 rounded-lg relative overflow-hidden" role="img" aria-label="Images - 18 GB" title="Images - 18 GB">
+                            <span class="absolute inset-0 flex items-center justify-center text-white font-bold text-xs">Images 18 GB</span>
+                        </div>
+                        <div class="treemap-item bg-red-500 rounded-lg relative overflow-hidden" role="img" aria-label="Music - 9 GB" title="Music - 9 GB">
+                            <span class="absolute inset-0 flex items-center justify-center text-white font-bold text-xs">Music 9 GB</span>
+                        </div>
+                        <div class="treemap-item bg-teal-500 rounded-lg relative overflow-hidden" role="img" aria-label="Downloads - 6 GB" title="Downloads - 6 GB">
+                            <span class="absolute inset-0 flex items-center justify-center text-white font-bold text-xs">Downloads 6 GB</span>
+                        </div>
+                        <div class="treemap-item bg-indigo-500 rounded-lg" role="img" aria-label="System - 5 GB" title="System - 5 GB"></div>
+                        <div class="treemap-item bg-pink-500 rounded-lg" role="img" aria-label="Other - 4 GB" title="Other - 4 GB"></div>
+                        <div class="treemap-item bg-yellow-500 rounded-lg" role="img" aria-label="Archives - 3 GB" title="Archives - 3 GB"></div>
+                        <div class="treemap-item bg-cyan-500 rounded-lg" role="img" aria-label="Backups - 2 GB" title="Backups - 2 GB"></div>
+                        <div class="treemap-item bg-lime-500 rounded-lg" role="img" aria-label="Cache - 1 GB" title="Cache - 1 GB"></div>
+                        <div class="treemap-item bg-amber-500 rounded-lg" role="img" aria-label="Temporary - 0.5 GB" title="Temporary - 0.5 GB"></div>
                     </div>
                 </div>
             </div>
@@ -73,45 +83,34 @@
 
     <!-- Section: File Discovery -->
     <section id="file-discovery" class="py-20 px-6 bg-neutral-50 dark:bg-neutral-900">
-        <div class="max-w-7xl mx-auto reveal">
-            <h1 class="text-4xl md:text-5xl font-bold mb-6 text-center">Smart File Discovery</h1>
-            <p class="text-xl text-neutral-600 dark:text-neutral-400 mb-12 text-center">Automatically find large files, duplicates, and cleanup candidates</p>
-            
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-4xl md:text-5xl font-bold mb-6 text-center">File discovery</h2>
+            <p class="text-xl text-neutral-600 dark:text-neutral-400 mb-12 text-center">Large files, duplicates and temporary files found in one scan.</p>
+
             <div class="grid md:grid-cols-3 gap-8">
                 <div class="bg-white dark:bg-neutral-800 rounded-2xl p-6">
-                    <div class="w-14 h-14 bg-brand-500/10 rounded-xl flex items-center justify-center mb-4">
-                        <span class="text-3xl">💾</span>
-                    </div>
-                    <h2 class="text-xl font-bold mb-3">Large Files</h2>
+                    <h3 class="text-xl font-bold mb-3">Large files</h3>
                     <ul class="space-y-2 text-neutral-600 dark:text-neutral-400">
-                        <li>• ISO images (>5GB)</li>
-                        <li>• Video files (.mkv, .mp4)</li>
-                        <li>• Disk images</li>
-                        <li>• Game installations</li>
+                        <li>Files over 1 GB</li>
+                        <li>Videos and disk images</li>
+                        <li>Game installations</li>
                     </ul>
                 </div>
                 <div class="bg-white dark:bg-neutral-800 rounded-2xl p-6">
-                    <div class="w-14 h-14 bg-green-500/10 rounded-xl flex items-center justify-center mb-4">
-                        <span class="text-3xl">🔄</span>
-                    </div>
-                    <h2 class="text-xl font-bold mb-3">Duplicates</h2>
+                    <h3 class="text-xl font-bold mb-3">Duplicates</h3>
                     <ul class="space-y-2 text-neutral-600 dark:text-neutral-400">
-                        <li>• Same file content</li>
-                        <li>• Different names</li>
-                        <li>• Old backups</li>
-                        <li>• Download folders</li>
+                        <li>Same content, different names</li>
+                        <li>Old backups</li>
+                        <li>Download folders</li>
                     </ul>
                 </div>
                 <div class="bg-white dark:bg-neutral-800 rounded-2xl p-6">
-                    <div class="w-14 h-14 bg-purple-500/10 rounded-xl flex items-center justify-center mb-4">
-                        <span class="text-3xl">🗑️</span>
-                    </div>
-                    <h2 class="text-xl font-bold mb-3">Temporary Files</h2>
+                    <h3 class="text-xl font-bold mb-3">Temporary files</h3>
                     <ul class="space-y-2 text-neutral-600 dark:text-neutral-400">
-                        <li>• System temp files</li>
-                        <li>• Browser caches</li>
-                        <li>• Update leftovers</li>
-                        <li>• Log files</li>
+                        <li>System temp files</li>
+                        <li>Browser caches</li>
+                        <li>Update leftovers</li>
+                        <li>Log files</li>
                     </ul>
                 </div>
             </div>
@@ -120,35 +119,21 @@
 
     <!-- Section: Cleanup -->
     <section id="cleanup" class="py-20 px-6">
-        <div class="max-w-4xl mx-auto reveal">
-            <h1 class="text-4xl md:text-5xl font-bold mb-6 text-center">Safe Deep Cleanup</h1>
-            <p class="text-xl text-neutral-600 dark:text-neutral-400 mb-12 text-center">Remove unwanted files safely through Recycle Bin protection</p>
-            
-            <div class="bg-gradient-to-br from-brand-500 to-brand-700 rounded-2xl p-8 text-white">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-4xl md:text-5xl font-bold mb-6 text-center">Cleanup</h2>
+            <p class="text-xl text-neutral-600 dark:text-neutral-400 mb-12 text-center">Every file is listed in a review before it moves to the Recycle Bin.</p>
+
+            <div class="bg-white dark:bg-neutral-800 rounded-2xl p-8">
                 <div class="flex items-start gap-6">
                     <div class="flex-shrink-0">
-                        <div class="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center">
-                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                        <div class="w-16 h-16 bg-neutral-100 dark:bg-neutral-700 rounded-full flex items-center justify-center">
+                            <svg class="w-8 h-8 text-brand-600 dark:text-brand-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
                         </div>
                     </div>
                     <div>
-                        <h2 class="text-2xl font-bold mb-4">Safety First</h2>
-                        <p class="mb-4">Every file you delete goes to the Recycle Bin first - nothing is permanently removed until you choose to empty it.</p>
-                        <ul class="space-y-2 mb-6">
-                            <li class="flex items-start gap-2">
-                                <svg class="w-5 h-5 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/></svg>
-                                <span>Restorable from the Recycle Bin until you empty it</span>
-                            </li>
-                            <li class="flex items-start gap-2">
-                                <svg class="w-5 h-5 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/></svg>
-                                <span>Preview files before deletion</span>
-                            </li>
-                            <li class="flex items-start gap-2">
-                                <svg class="w-5 h-5 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/></svg>
-                                <span>No permanent data loss risk</span>
-                            </li>
-                        </ul>
-                        <a href="app.html" class="inline-block bg-white text-brand-600 px-6 py-3 rounded-lg font-semibold hover:bg-neutral-100 transition-colors">Launch EatUp Free</a>
+                        <h3 class="text-2xl font-bold mb-4">Recycle Bin first</h3>
+                        <p class="text-neutral-600 dark:text-neutral-400 mb-6">Every file you remove goes to the Recycle Bin first. Protected paths are skipped in previews and cleanups.</p>
+                        <a href="app.html" class="inline-block bg-brand-600 hover:bg-brand-700 text-white px-6 py-3 rounded-lg font-semibold transition-colors">Open app</a>
                     </div>
                 </div>
             </div>
