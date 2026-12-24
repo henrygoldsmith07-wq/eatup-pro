@@ -1,694 +1,749 @@
-# EatUp Pro API Reference v8.0
+# EatUp Pro API Reference
 
-Complete REST API documentation for EatUp Pro Enterprise Storage Management Platform.
+REST API for the EatUp Pro local disk analyzer and cleanup tool.
+
+**API version:** `1.2.0` (reported by `GET /api/v1/health`).
+
+The repository also contains experimental `v8.x` research modules (`neural_cleaner.py`,
+`quantum_optimizer.py`, `blockchain_nft.py`, `edge_iot_orchestrator.py`, and others).
+They are **not** connected to the web UI or to this API; no endpoints are exposed for them.
 
 ## Base URL
-```
-Production: https://your-domain.vercel.app
-Local Development: http://localhost:5000
-```
 
-## Authentication
-Most endpoints require authentication via Bearer token (optional for demo mode):
-
-```javascript
-headers: {
-  'Authorization': 'Bearer YOUR_API_KEY',
-  'Content-Type': 'application/json'
-}
+```
+Local default: http://127.0.0.1:5000
 ```
 
----
+The server binds to `127.0.0.1` by default. Set `HOST` to change the bind address,
+`PORT` to change the port, and `CORS_ORIGINS` (comma-separated) if a UI on another
+origin needs access. `DEBUG=true` is refused on a non-loopback `HOST`.
 
-## Health & Status Endpoints
+## Authentication and request rules
 
-### Check API Health
+- Every `/api/v1/*` endpoint except `GET /api/v1/health` requires the API key when
+  the `API_KEY` environment variable is set. Send it in the `X-API-Key` header:
+
+  ```http
+  X-API-Key: your-key
+  ```
+
+  A missing or wrong key returns `401 {"error": "Unauthorized"}`.
+- When `API_KEY` is unset, requests from local addresses are allowed and non-local
+  requests are rejected with `403 {"error": "API_KEY is required for non-local requests"}`.
+- `POST` endpoints require `Content-Type: application/json`; any other content type
+  returns `415 {"error": "Content-Type must be application/json"}`. This also forces a
+  CORS preflight, so another website open in the browser cannot trigger a write.
+- While the server is bound to a loopback `HOST` (the default), the `Host` header must
+  be `localhost`, `127.0.0.1`, or `[::1]`; other hostnames return `403` (DNS-rebinding guard).
+- Responses carry `Content-Security-Policy`, `X-Content-Type-Options: nosniff`,
+  `X-Frame-Options: DENY`, and `Referrer-Policy: no-referrer`.
+- Errors use a single JSON object with an `error` string, for example
+  `{"error": "Run a scan before cleaning up"}`. Unknown routes return
+  `404 {"error": "Endpoint not found"}`; unexpected failures return
+  `500 {"error": "Internal server error"}`.
+
+## Health
+
+### Check API health
+
 ```http
 GET /api/v1/health
 ```
 
-**Response:**
+No API key is required. Response:
+
 ```json
 {
   "status": "healthy",
-  "version": "8.0.0",
-  "uptime": 3600,
-  "modules": {
-    "neural_cleaner": true,
-    "quantum_optimizer": true,
-    "blockchain_ledger": true,
-    "edge_orchestrator": true
-  }
+  "version": "1.2.0",
+  "timestamp": "2026-12-23T10:00:00.000000",
+  "uptime_seconds": 42
 }
 ```
 
----
+## Scans
 
-## Scan Operations
+A scan runs in a background thread. Only one scan may run at a time. The latest
+completed scan is saved to `data/scan_session.json` (override with
+`EATUP_SESSION_PATH`) and restored after a server restart.
 
-### Start Disk Scan
+### Start a scan
+
 ```http
 POST /api/v1/scan/start
 ```
 
-**Body:**
+Body (all fields optional):
+
 ```json
 {
   "drive": "C:",
-  "include_categories": ["temp", "duplicates", "large_files"],
-  "scan_depth": "full"
+  "find_duplicates": true
 }
 ```
 
-**Response:**
+- `drive` is a drive letter or folder path, at most 260 characters. UNC/network
+  paths (`\\server\share`, `//server/share`) and `..` traversal segments are rejected.
+- `find_duplicates` must be a boolean; it defaults to `true`.
+
+Response:
+
 ```json
 {
-  "success": true,
-  "scan_id": "scan_1234567890",
-  "message": "Scan started",
-  "estimated_time_seconds": 45
+  "status": "starting",
+  "message": "Started scanning C:",
+  "scan_id": "0b6f0f5e-6f5a-4c1e-9d0e-2f6a1c9b7e11"
 }
 ```
 
-### Get Scan Results
+Errors: `400` for invalid `drive` or `find_duplicates`; `409` with the running
+`scan_id` when a scan is already in progress.
+
+### Get scan status
+
 ```http
-GET /api/v1/scan/results/{scan_id}
+GET /api/v1/scan/status/{scan_id}
 ```
 
-**Response:**
+Response:
+
 ```json
 {
-  "scan_id": "scan_1234567890",
-  "status": "completed",
-  "timestamp": "2026-10-24T10:30:00Z",
-  "total_space": 1073741824000,
-  "used_space": 858993459200,
-  "free_space": 214748364800,
-  "categories": {
-    "Applications": 400000000000,
-    "Documents": 150000000000,
-    "Temp Files": 50000000000,
-    "Duplicates": 75000000000
-  },
-  "recommendations": [
-    {
-      "type": "temp_cleanup",
-      "potential_savings": 50000000000,
-      "safety_score": 0.95
-    }
-  ]
+  "scan_id": "0b6f0f5e-6f5a-4c1e-9d0e-2f6a1c9b7e11",
+  "status": "running",
+  "progress": null,
+  "phase": "walking",
+  "files_scanned": 1200,
+  "message": "Scanning: walking"
 }
 ```
 
-### Cancel Active Scan
+`status` is `running`, `complete`, `cancelled`, or `failed`. `phase` is `starting`,
+`walking`, `hashing`, `saving`, or `cancelling`. `progress` is `100` only when the
+scan is complete; otherwise it is `null` because the total file count is not known
+in advance. Unknown ids return `404`.
+
+### Cancel a running scan
+
 ```http
 POST /api/v1/scan/cancel/{scan_id}
 ```
 
-The scan stops cooperatively at the next checkpoint and its status becomes
-`cancelled`. No results are saved and no files are changed. `POST
-/api/v1/scan/cancel` with `{"scan_id": "..."}` is also accepted. While a scan
-runs, `/scan/status/{scan_id}` reports its real `phase` and `files_scanned`;
-`progress` is only set to 100 on completion.
+The scan id may also be sent in the body:
 
----
-
-## Cleanup Operations
-
-### Execute Cleanup
 ```http
-POST /api/v1/cleanup/run
+POST /api/v1/scan/cancel
 ```
 
-**Body:**
+```json
+{"scan_id": "0b6f0f5e-6f5a-4c1e-9d0e-2f6a1c9b7e11"}
+```
+
+The scan stops cooperatively at its next checkpoint and its status becomes
+`cancelled`. No results are saved and no files are changed. Response:
+`{"status": "cancelling", "scan_id": "..."}`. Unknown ids return `404`; a scan that
+has already finished returns `409`.
+
+### Get the latest scan
+
+```http
+GET /api/v1/scan/latest
+```
+
+Returns the serialized latest completed scan (see below), or `404` when no scan is
+available. Useful for read-only dashboards that do not keep a scan id.
+
+### Get scan results by id
+
+```http
+GET /api/v1/scan/results/{scan_id}
+```
+
+Results are kept only for the latest completed scan; any other id returns `404`.
+Response shape (shared with `/api/v1/scan/latest`):
+
 ```json
 {
-  "type": "smart",
-  "preview_id": "uuid returned by /cleanup/preview",
-  "dry_run": false,
-  "min_size_gb": 1.0
+  "drive": "C:",
+  "scan_id": "0b6f0f5e-6f5a-4c1e-9d0e-2f6a1c9b7e11",
+  "scan_date": "2026-12-23T10:00:00.000000",
+  "total_used_gb": 412.5,
+  "total_space_gb": 931.5,
+  "utilization_percent": 44.3,
+  "categories": {
+    "Applications": 120.0,
+    "Videos": 80.0,
+    "Documents": 12.0,
+    "Images": 4.0,
+    "Music": 2.0,
+    "Downloads": 30.0,
+    "System": 150.0,
+    "Temporary": 1.5,
+    "Other": 13.0
+  },
+  "files_scanned": 120000,
+  "large_files_count": 12,
+  "large_files": [
+    {"path": "C:\\Videos\\clip.mkv", "size_gb": 4.2, "age_days": 30}
+  ],
+  "duplicate_groups": 3,
+  "duplicate_gb": 0.8,
+  "temp_files_count": 40,
+  "temp_gb": 1.5,
+  "cleanable_gb": 2.3
 }
 ```
 
-`type` is `temp`, `duplicates`, `large` or `smart`; `min_size_gb` applies only
-to `large`. `preview_id` is optional, but when supplied the server only acts on
-the exact paths shown in that review and consumes the id (single use).
+`large_files` lists at most the 20 largest files. Category sizes and totals are in
+GiB (1024³ bytes).
 
-**Response:**
-```json
-{
-  "status": "success",
-  "cleanup_type": "smart",
-  "files_deleted": 2,
-  "space_freed_bytes": 2097152,
-  "space_freed_mb": 2.0,
-  "intended_actions": ["C:\\Users\\me\\AppData\\Local\\Temp\\a.tmp"],
-  "skips": [],
-  "adapter_failures": [],
-  "errors": [],
-  "cleanup_id": "uuid",
-  "timestamp": "2026-11-28T01:00:00"
-}
-```
+## Cleanup
 
-### Preview Cleanup Without Executing
+Cleanup operates on the latest completed scan. `type` is `temp`, `duplicates`,
+`large`, or `smart` (default). `min_size_gb` applies only to `large` and must be a
+positive finite number (default `1`). `dry_run` must be a boolean (default `false`).
+
+### Preview a cleanup
+
 ```http
 POST /api/v1/cleanup/preview
 ```
 
-**Body:** Same as `/cleanup/run` but returns planned actions without executing.
-The response includes a `preview_id`, `intended_actions`, `skips` (each with a
-reason) and `adapter_failures`. `/cleanup/run` returns the same three itemised
-fields after an actual cleanup.
+Body:
 
-The browser passes `preview_id` back on confirmation. If the scan changed, the
+```json
+{
+  "type": "smart",
+  "min_size_gb": 1.0
+}
+```
+
+Nothing is deleted. The response lists the planned actions, every skip with its
+reason, and any adapter failures, and returns a single-use `preview_id`:
+
+```json
+{
+  "status": "preview",
+  "preview_id": "5e2f7c1a-3b4d-4e6f-8a9b-0c1d2e3f4a5b",
+  "cleanup_type": "smart",
+  "files_deleted": 2,
+  "space_freed_bytes": 2097152,
+  "intended_actions": ["C:\\Users\\me\\AppData\\Local\\Temp\\a.tmp"],
+  "skips": [{"path": "C:\\Users\\me\\Documents\\keep.tmp", "reason": "excluded"}],
+  "adapter_failures": []
+}
+```
+
+Skip reasons include `excluded` (on the exclusion list), `not_in_preview` (added
+after the review), `missing`, `candidate_modified`, `candidate_replaced`,
+`keeper_missing`, and `keeper_changed`.
+
+Errors: `400` for an invalid `type`, `dry_run`, or `min_size_gb`; `400` when no scan
+exists; `409` while a scan is running; `409` when the exclusion list exists but
+cannot be read (`Cleanup blocked: ... No files were changed.`).
+
+### Run a cleanup
+
+```http
+POST /api/v1/cleanup/run
+```
+
+Body:
+
+```json
+{
+  "type": "smart",
+  "dry_run": false,
+  "min_size_gb": 1.0,
+  "preview_id": "5e2f7c1a-3b4d-4e6f-8a9b-0c1d2e3f4a5b"
+}
+```
+
+`preview_id` is optional. When supplied, the server only acts on the exact paths
+shown in that review and consumes the id (single use). If the scan changed, the
 category differs, the review is older than 15 minutes, or the id is unknown or
-already used, `/cleanup/run` returns `409` with `No files were changed` and
-nothing is sent to the adapter. Candidates added after the review are skipped
-with the reason `not_in_preview`. Omitting `preview_id` keeps the legacy
-behaviour for CLI and older clients.
+already used, the request returns `409` with `No files were changed` and nothing is
+sent to the Recycle Bin adapter. Candidates added after the review are skipped with
+reason `not_in_preview`. Omitting `preview_id` keeps the legacy behaviour for the
+CLI and older clients.
 
-Both endpoints return `409` when the exclusion list exists but cannot be read
-or parsed: the error starts with `Cleanup blocked`, no files are changed, and
-the response states `No files were changed`. A missing exclusion list is an
-empty list and does not block cleanup.
+Response:
 
-## Exclusion List (Protected Paths)
+```json
+{
+  "status": "success",
+  "cleanup_type": "smart",
+  "space_freed_mb": 2.0,
+  "space_freed_bytes": 2097152,
+  "files_deleted": 2,
+  "errors": [],
+  "intended_actions": ["C:\\Users\\me\\AppData\\Local\\Temp\\a.tmp"],
+  "skips": [],
+  "adapter_failures": [],
+  "cleanup_id": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+  "timestamp": "2026-12-23T10:05:00.000000"
+}
+```
 
-Protected paths are never sent to the Recycle Bin adapter, in a preview or a
-real cleanup. A protected folder covers its descendants. These endpoints read
-and write the same store the CLI and scheduler use.
+`status` is `preview` when `dry_run` is true and `success` otherwise. Files are
+moved to the Recycle Bin through `winshell` on Windows; `EATUP_RECYCLE_LOG` replaces
+deletion with a recording-only adapter for testing (see README).
 
-### List Protected Paths
+Errors: the same `400`/`409` cases as `/api/v1/cleanup/preview`, plus `409` for an
+invalid, expired, reused, or mismatched `preview_id`.
+
+## Exclusion list (protected paths)
+
+Protected paths are never sent to the Recycle Bin adapter, in a preview or a real
+cleanup. A protected folder covers its descendants. The list is stored at
+`data/whitelist.json` (override with `EATUP_WHITELIST_PATH`) and is shared by the
+CLI, API, and scheduler.
+
+### List protected paths
+
 ```http
 GET /api/v1/exclusions
 ```
-Returns `{"status": "ok", "paths": [...]}` with the normalized protected paths.
 
-### Protect a Path
+Response: `{"status": "ok", "paths": ["c:\\users\\me\\documents\\keep"]}`.
+
+### Protect a path
+
 ```http
 POST /api/v1/exclusions/add
 ```
+
 ```json
 {"path": "C:\\Users\\me\\Documents\\keep"}
 ```
-Returns `{"status": "protected", "path": ..., "paths": [...]}`. Adding the same
-path twice is idempotent.
 
-### Unprotect a Path
+Response: `{"status": "protected", "path": "...", "paths": [...]}`. Adding the same
+path twice is idempotent. `path` must be a non-empty string (`400` otherwise).
+
+### Unprotect a path
+
 ```http
 POST /api/v1/exclusions/remove
 ```
+
 ```json
 {"path": "C:\\Users\\me\\Documents\\keep"}
 ```
-Returns `{"status": "unprotected", "path": ..., "paths": [...]}`. Removing a
+
+Response: `{"status": "unprotected", "path": "...", "paths": [...]}`. Removing a
 path that is not protected is idempotent.
 
-Writes require `path` to be a non-empty string (`400` otherwise) and, like all
-write endpoints, `Content-Type: application/json`. All three endpoints return
-`409` when the exclusion list exists but is unreadable or malformed; cleanup is
-blocked until it is repaired or removed.
+All three endpoints return `409` when the exclusion list exists but is unreadable or
+malformed; cleanup is blocked until it is repaired or removed.
 
----
+## Usage statistics
 
-## Game Optimization
+### Get current disk usage
 
-### Scan Game Caches
 ```http
-POST /api/v1/games/scan
+GET /api/v1/usage/stats
 ```
 
-**Body:**
+Response:
+
 ```json
 {
-  "platforms": ["steam", "epic_games", "battle_net"],
-  "clean_aggressive": false
+  "total_bytes": 1000204886016,
+  "used_bytes": 442918502400,
+  "free_bytes": 557286383616,
+  "percent_used": 44.3,
+  "total_gb": 931.5,
+  "used_gb": 412.5,
+  "free_gb": 519.0
 }
 ```
 
-**Response:**
+## Scheduled tasks
+
+Scheduled tasks are stored in `scheduled_tasks.json` next to `scheduler.py` (logs in
+`scheduled_tasks_logs.json`). Frequencies are `daily`, `weekly`, and `monthly`;
+actions are `scan`, `find_duplicates`, `cleanup_temp`, `cleanup_duplicates`, and
+`smart_cleanup`.
+
+### Create a scheduled task
+
+```http
+POST /api/v1/schedule/create
+```
+
+Body:
+
 ```json
 {
-  "steam": {
-    "cache_size": 5242880000,
-    "files_count": 1247,
-    "path": "%LOCALAPPDATA%\\Steam\\appcache"
-  },
-  "epic_games": {
-    "cache_size": 2147483648,
-    "files_count": 543,
-    "path": "%LOCALAPPDATA%\\Epic\\GameCache"
-  }
+  "name": "Weekly Deep Clean",
+  "drive": "C:",
+  "frequency": "weekly",
+  "time": "02:00",
+  "actions": ["scan", "smart_cleanup"],
+  "enabled": true
 }
 ```
 
-### Clean Game Cache
-```http
-POST /api/v1/games/clean
-```
+`frequency` defaults to `daily`, `time` to `02:00` (24-hour `HH:MM`), `actions` to
+`["scan"]`, and `enabled` to `true`. Response:
 
----
-
-## Neural AI Cleaner
-
-### Get AI-Powered Recommendations
-```http
-GET /api/v1/ai/recommendations?scan_id={scan_id}
-```
-
-**Response:**
 ```json
 {
-  "recommendations": [
+  "status": "created",
+  "task_id": "task_20261223_100000_a1b2c3",
+  "name": "Weekly Deep Clean"
+}
+```
+
+Invalid frequency, time, or actions return `400`.
+
+### List scheduled tasks
+
+```http
+GET /api/v1/schedule/list
+```
+
+Response:
+
+```json
+{
+  "tasks": [
     {
-      "file_path": "C:\\Windows\\Logs\\debug.log",
-      "size_bytes": 104857600,
-      "safety_score": 0.97,
-      "reasoning": "Old debug log file > 30 days",
-      "priority": "high",
-      "confidence": 0.94
+      "task_id": "task_20261223_100000_a1b2c3",
+      "task_name": "Weekly Deep Clean",
+      "next_run": "2026-12-30T02:00:00",
+      "frequency": "weekly",
+      "actions": ["scan", "smart_cleanup"]
     }
   ],
-  "model_version": "rf_v2.1_xgboost_v1.7",
-  "features_analyzed": 23
+  "recent_logs": []
 }
 ```
 
-### Train Neural Model
+### Run a scheduled task now
+
 ```http
-POST /api/v1/ai/train
+POST /api/v1/schedule/{task_id}/run
 ```
 
-**Body:**
+The task runs in a background thread; the response is `202`:
+
+```json
+{"status": "started", "job_id": "f1e2d3c4-b5a6-4789-8abc-def012345678"}
+```
+
+Unknown task ids return `404`; a task that is already running returns `409` with its
+`job_id`.
+
+### Get a task run's status
+
+```http
+GET /api/v1/schedule/jobs/{job_id}
+```
+
+Response:
+
 ```json
 {
-  "user_feedback_data": [
+  "job_id": "f1e2d3c4-b5a6-4789-8abc-def012345678",
+  "task_id": "task_20261223_100000_a1b2c3",
+  "status": "completed",
+  "error": null,
+  "files_processed": 12,
+  "space_freed_mb": 0.0,
+  "started_at": 1798000000.0,
+  "finished_at": 1798000002.0
+}
+```
+
+`status` is `running`, `completed`, or `failed`. Unknown job ids return `404`.
+
+## Analytics
+
+Analytics are stored in a local SQLite database (`data/analytics.db`; on Vercel the
+database is kept in `/tmp/analytics.db`).
+
+### Usage trends
+
+```http
+GET /api/v1/analytics/trends?days=90
+```
+
+`days` defaults to `90`. With fewer than two scans (or scans less than a day apart)
+the growth fields are `0` and `trend_direction` is `stable`:
+
+```json
+{
+  "daily_growth_mb": 0,
+  "weekly_growth_mb": 0,
+  "monthly_growth_mb": 0,
+  "trend_direction": "stable",
+  "average_utilization": 0,
+  "data_points": 0,
+  "days_analyzed": 90
+}
+```
+
+With two or more scans at least a day apart the response also includes
+`peak_usage_date`, `lowest_usage_date`, and `prediction_next_30_days_mb`.
+`trend_direction` is `increasing` above 100 MB/day, `decreasing` below -100 MB/day,
+and `stable` otherwise.
+
+### Recent scans
+
+```http
+GET /api/v1/analytics/scans?limit=10
+```
+
+Response:
+
+```json
+{
+  "count": 1,
+  "scans": [
     {
-      "filepath": "/path/to/file",
-      "action_taken": "kept",
-      "reason": "important_project_file"
-    }
-  ],
-  "retrain_from_scratch": false
-}
-```
-
----
-
-## Quantum Optimization
-
-### Run Quantum-Inspired Analysis
-```http
-POST /api/v1/quantum/optimize
-```
-
-**Body:**
-```json
-{
-  "algorithm": "genetic_selection",
-  "population_size": 100,
-  "generations": 50,
-  "entanglement_threshold": 0.75
-}
-```
-
-**Response:**
-```json
-{
-  "optimization_id": "quantum_opt_123456",
-  "convergence_achieved": true,
-  "optimal_solution": {
-    "files_to_remove": ["file1", "file2"],
-    "total_savings": 125000000000,
-    "risk_assessment": "low"
-  },
-  "quantum_metrics": {
-    "superposition_states_explored": 1024,
-    "entanglement_pairs_found": 47,
-    "tunneling_events": 12
-  }
-}
-```
-
----
-
-## Blockchain Audit Trail
-
-### Query Audit History
-```http
-GET /api/v1/blockchain/audit?limit=50
-```
-
-**Response:**
-```json
-{
-  "entries": [
-    {
-      "hash": "0x4a3b...8f2c",
-      "parent_hash": "0x9e1d...4a7b",
-      "merkle_root": "0xc2f5...",
-      "transaction_type": "file_deletion",
-      "timestamp": "2026-10-24T10:30:00Z",
-      "file_path": "C:\\Temp\\old_file.tmp",
-      "size": 1048576,
-      "proof_of_work": 472839
-    }
-  ],
-  "current_chain_length": 1247,
-  "last_block_hash": "0x4a3b...8f2c"
-}
-```
-
-### Mint Achievement NFT
-```http
-POST /api/v1/blockchain/nft/mint
-```
-
-**Body:**
-```json
-{
-  "achievement_type": "storage_master",
-  "metadata": {
-    "space_saved_gb": 150,
-    "files_cleaned": 2500,
-    "streak_days": 30
-  }
-}
-```
-
----
-
-## Edge IoT Orchestration
-
-### Discover Devices
-```http
-POST /api/v1/edge/discover
-```
-
-**Body:**
-```json
-{
-  "network_range": "192.168.1.0/24",
-  "protocols": ["ssh", "http", "mqtt"]
-}
-```
-
-**Response:**
-```json
-{
-  "devices": [
-    {
-      "id": "device_001",
-      "ip": "192.168.1.101",
-      "type": "nas_storage",
-      "hostname": "nas-home",
-      "available": true,
-      "protocol": "ssh"
+      "id": "0b6f0f5e-6f5a-4c1e-9d0e-2f6a1c9b7e11",
+      "timestamp": "2026-12-23 10:00:00",
+      "drive": "C:",
+      "total_used_gb": 412.5,
+      "utilization_percent": 44.3,
+      "status": "complete"
     }
   ]
 }
 ```
 
-### Execute Distributed Cleanup
+### Cleanup history
+
 ```http
-POST /api/v1/edge/orchestrate
+GET /api/v1/analytics/cleanup-history?limit=20
 ```
 
-**Body:**
+Response:
+
 ```json
 {
-  "task": {
-    "type": "disk_cleanup",
-    "strategy": "parallel_execution",
-    "target_devices": ["device_001", "device_002"],
-    "cleanup_config": {
-      "max_space_to_free_gb": 10
-    }
-  }
-}
-```
-
----
-
-## Predictive Analytics
-
-### Get Storage Forecast
-```http
-GET /api/v1/analytics/forecast
-```
-
-**Response:**
-```json
-{
-  "current_usage_percent": 72.5,
-  "prediction": {
-    "days_until_full": 145,
-    "confidence_interval": {
-      "lower": 120,
-      "upper": 170
-    }
-  },
-  "trend": "increasing",
-  "monthly_growth_rate_gb": 125.5,
-  "recommendation": {
-    "action": "aggressive_cleanup",
-    "urgency": "medium"
-  }
-}
-```
-
----
-
-## Scheduled Tasks
-
-### Create New Schedule
-```http
-POST /api/v1/schedule/create
-```
-
-**Body:**
-```json
-{
-  "name": "Weekly Deep Clean",
-  "cron_expression": "0 2 * * 0",
-  "task_type": "smart_cleanup",
-  "enabled": true,
-  "config": {
-    "max_cleanup_size_gb": 50
-  }
-}
-```
-
-**Response:**
-```json
-{
-  "schedule_id": "sched_weekly_001",
-  "next_run": "2026-10-29T02:00:00Z",
-  "status": "active"
-}
-```
-
-### List All Schedules
-```http
-GET /api/v1/schedule/list
-```
-
----
-
-## User Management
-
-### Get User Stats
-```http
-GET /api/v1/user/stats
-```
-
-**Response:**
-```json
-{
-  "user_id": "user_123",
-  "achievements": [
+  "count": 1,
+  "cleanups": [
     {
-      "id": "first_cleanup",
-      "name": "First Step",
-      "unlocked_at": "2026-10-01T10:00:00Z",
-      "xp_awarded": 100
+      "id": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+      "timestamp": "2026-12-23 10:05:00",
+      "type": "smart",
+      "files_deleted": 2,
+      "space_freed_mb": 2.0,
+      "success": true
+    }
+  ]
+}
+```
+
+### Overall statistics
+
+```http
+GET /api/v1/analytics/statistics
+```
+
+Response:
+
+```json
+{
+  "total_scans": 1,
+  "total_cleanups": 1,
+  "total_space_freed_mb": 2.0,
+  "total_recommendations": 0,
+  "recommendation_acceptance_rate": 0,
+  "total_space_saved_last_30_days_mb": 2.0
+}
+```
+
+## Export
+
+### Export the latest scan report
+
+```http
+GET /api/v1/export/report
+```
+
+Returns the report as a JSON attachment (`Content-Disposition: attachment;
+filename=report_YYYYMMDD_HHMMSS.json`), or `404` when no scan is available. The
+report includes `scan_date`, `scan_id`, `drive`, totals, categories, counts,
+`cleanable_gb`, `cleanup_preview`, `last_cleanup`, and `system_stats` (`cpu_percent`,
+`memory_percent`, `disk_percent`, `uptime`, `timestamp`).
+
+## AI suggestions
+
+The suggestion engine is a weighted heuristic in `ai_suggestions.py`; it advises and
+never deletes on its own.
+
+### Analyze files or the latest scan
+
+```http
+POST /api/v1/ai/analyze
+```
+
+Analyze explicit files:
+
+```json
+{
+  "files": [
+    {"path": "C:\\Users\\me\\AppData\\Local\\Temp\\old.tmp", "size": 1024}
+  ]
+}
+```
+
+Response:
+
+```json
+{
+  "count": 1,
+  "skipped": 0,
+  "analyses": [
+    {
+      "filepath": "C:\\Users\\me\\AppData\\Local\\Temp\\old.tmp",
+      "size_mb": 0.001,
+      "age_days": 30,
+      "features": {"age_days": 30, "ext_entropy": 1.0, "path_depth": 7},
+      "safety_score": 0.91,
+      "recommendation": {
+        "confidence": 0.91,
+        "priority": "high",
+        "action": "delete",
+        "reason": "High safety score: Old, rarely accessed, low-risk category",
+        "files_involved": [],
+        "potential_savings_mb": 0.001,
+        "risk_level": "safe"
+      }
     }
   ],
-  "level": 12,
-  "total_xp": 4500,
-  "lifetime_stats": {
-    "total_files_cleaned": 15247,
-    "total_space_saved_gb": 523.7,
-    "streak_days": 45
-  }
+  "recommendations": [
+    {
+      "confidence": 0.91,
+      "priority": "high",
+      "action": "delete",
+      "reason": "High safety score: Old, rarely accessed, low-risk category",
+      "files_involved": [],
+      "potential_savings_mb": 0.001,
+      "risk_level": "safe"
+    }
+  ]
 }
 ```
 
----
+Missing or unreadable paths are counted in `skipped` and omitted from `analyses`.
+`files` must be a list (`400` otherwise).
 
-## Real-Time WebSocket Events
-
-Connect to WebSocket endpoint for live updates:
-
-```javascript
-const ws = new WebSocket('wss://your-domain.vercel.app/ws');
-
-ws.onmessage = (event) => {
-  const data = JSON.parse(event.data);
-  
-  if (data.type === 'scan_progress') {
-    console.log(`Progress: ${data.progress}% (${data.files_scanned}/${data.total_files})`);
-  } else if (data.type === 'completion') {
-    console.log('Task completed!', data.result);
-  }
-};
-```
-
-### Available Event Types:
-- `scan_progress` - Real-time scan updates
-- `cleanup_progress` - Cleanup job status
-- `achievement_unlocked` - New badge earned
-- `system_alert` - Critical notifications
-- `forecast_update` - Storage predictions
-
----
-
-## Error Responses
-
-All errors follow consistent format:
+Omit `files` to analyze the latest scan's temp files, duplicate groups, and large
+files:
 
 ```json
 {
-  "success": false,
-  "error": {
-    "code": "INVALID_INPUT",
-    "message": "Drive parameter must be C: or D:",
-    "details": {
-      "field": "drive",
-      "value": "X:"
+  "count": 1,
+  "recommendations": [
+    {
+      "confidence": 0.85,
+      "priority": "medium",
+      "action": "delete",
+      "reason": "Duplicate files found (2 copies)",
+      "files_involved": ["C:\\Users\\me\\Pictures\\copy.jpg"],
+      "potential_savings_mb": 3.2,
+      "risk_level": "moderate"
     }
-  }
+  ]
 }
 ```
 
-**Error Codes:**
-- `AUTH_REQUIRED` - Authentication needed
-- `INVALID_INPUT` - Malformed request parameters
-- `OPERATION_IN_PROGRESS` - Another task is running
-- `INSUFFICIENT_PERMISSIONS` - Access denied
-- `RESOURCE_NOT_FOUND` - Resource doesn't exist
-- `RATE_LIMIT_EXCEEDED` - Too many requests
+Without `files` and without a completed scan the endpoint returns `404`.
 
----
-
-## Rate Limiting
-
-- Free tier: 100 requests/hour
-- Pro tier: 1000 requests/hour
-- Enterprise: Unlimited
-
-Headers included in responses:
-```
-X-RateLimit-Limit: 100
-X-RateLimit-Remaining: 87
-X-RateLimit-Reset: 1635123456
-```
-
----
-
-## SDK Examples
-
-### JavaScript/TypeScript
-```javascript
-import { EatUpClient } from '@eatup/sdk';
-
-const client = new EatUpClient({ apiKey: 'your_api_key' });
-
-// Scan drive
-const scan = await client.scans.start({ drive: 'C:' });
-const results = await client.scans.get(scan.id);
-
-// Cleanup
-const cleanup = await client.cleanup.run({
-  scanId: scan.id,
-  types: ['temp', 'duplicates']
-});
-
-console.log(`Reclaimed ${cleanup.spaceReclaimed / 1024 / 1024 / 1024} GB`);
-```
-
-### Python
-```python
-from eatup import EatUpClient
-
-client = EatUpClient(api_key='your_api_key')
-
-# Quick scan
-result = client.scan_drive('C:')
-print(f"Found {result.total_used / 1024**2:.2f} MB used")
-
-# Smart cleanup
-cleanup = client.smart_cleanup()
-print(f"Saved {cleanup.reclaimed_mb} MB")
-```
-
-### cURL
-```bash
-# Start scan
-curl -X POST https://api.eatup.pro/api/v1/scan/start \
-  -H "Authorization: Bearer YOUR_KEY" \
-  -d '{"drive": "C:"}'
-
-# Check health
-curl https://api.eatup.pro/api/v1/health
-```
-
----
-
-## Webhook Support
-
-Configure webhooks for server-side integration:
+### Storage prediction
 
 ```http
-POST /api/v1/webhooks
+GET /api/v1/ai/prediction
 ```
 
-**Body:**
+Projects storage growth from the last 90 days of recorded scans. With fewer than two
+data points:
+
 ```json
 {
-  "url": "https://your-app.com/webhook",
-  "events": ["scan.completed", "cleanup.finished", "achievement.unlocked"],
-  "secret": "whsec_your_secret_key"
+  "recommendation_count": 0,
+  "success_rate": null,
+  "data_points": 0,
+  "available": false,
+  "message": "At least two scans are needed for a storage projection"
 }
 ```
 
-**Webhook Payload:**
+With enough history the response includes `available: true`,
+`average_daily_growth_mb`, `trend_direction`, `risk_assessment`, and, when growth is
+positive and free space is known, `predicted_full_date`.
+
+## Cloud storage
+
+Cloud storage connections are **not implemented** over the REST API.
+`cloud_storage.py` is a CLI demo that needs real OAuth credentials and an interactive
+redirect flow. The endpoints exist so clients get an honest `501` instead of a fake
+OAuth URL:
+
+```http
+POST /api/v1/cloud/connect/google-drive
+```
+
+```http
+POST /api/v1/cloud/connect/dropbox
+```
+
+```http
+GET /api/v1/cloud/files
+```
+
+```http
+GET /api/v1/cloud/stats
+```
+
+All four return `501`:
+
 ```json
 {
-  "event": "scan.completed",
-  "timestamp": "2026-10-24T10:30:00Z",
-  "data": {
-    "scan_id": "scan_123",
-    "results": {...}
-  }
+  "error": "Not implemented",
+  "message": "Cloud storage connections are unavailable over the REST API. cloud_storage.py is a CLI demo only; configure OAuth credentials and an interactive flow before exposing a connect endpoint."
 }
 ```
 
----
+## Web UI routes
 
-## Version History
+The same server also serves the static UI:
 
-- **v8.0** - Current (Quantum optimization, blockchain ledger)
-- **v7.5** - Added neural network AI
-- **v7.0** - Mobile backend API
-- **v6.0** - Gamification system
-- **v5.0** - Edge IoT orchestration
-- **v2.1** - AR visualization export
+- `GET /` — `index.html`
+- `GET /index.html`, `GET /app.html`, `GET /features.html`, `GET /analytics_dashboard.html`
+- `GET /static/<path>` — CSS and JavaScript assets
+- `GET /favicon.ico`
 
-Support policy: Latest 2 versions maintained
+Other page names return `404`.
 
----
+## Environment variables
 
-Need help? Contact: support@eatup.pro
-GitHub: github.com/your-org/eatup-pro
+| Variable | Default | Purpose |
+|----------|---------|---------|
+| `HOST` | `127.0.0.1` | Bind address. Non-loopback hosts require `API_KEY` for destructive endpoints. |
+| `PORT` | `5000` | Listen port. |
+| `DEBUG` | `false` | Flask debug mode; refused on a non-loopback `HOST`. |
+| `API_KEY` | unset | When set, every `/api/v1/*` endpoint except `/api/v1/health` requires `X-API-Key`. |
+| `CORS_ORIGINS` | unset | Comma-separated origins allowed to call the API cross-origin. |
+| `EATUP_SESSION_PATH` | `data/scan_session.json` | Where the latest scan session is saved. |
+| `EATUP_WHITELIST_PATH` | `data/whitelist.json` | Where the exclusion list is saved. |
+| `EATUP_RECYCLE_LOG` | unset | Recording-only deletion adapter for tests (JSONL log; files are not touched). |
+| `EATUP_RECYCLE_FAIL_CONTAINS` | unset | Makes the recording adapter fail for paths containing this text. |
+
+## Not implemented
+
+The following are **not** part of this API: game-cache endpoints, neural model
+training, quantum optimization, blockchain/NFT audit trails, edge/IoT orchestration,
+storage forecasting endpoints, user accounts/achievements, rate limiting, webhooks,
+WebSocket events, and client SDKs. The `v8.x` modules in the repository are
+experimental research code and are not wired to the server.
+
+## Version history
+
+- **1.2.0** — Current API version: real duplicate detection, scan sessions, exclusion
+  list, cleanup preview/confirmation tokens, scheduled task jobs, analytics, AI
+  suggestions, and honest `501` responses for cloud connections.
