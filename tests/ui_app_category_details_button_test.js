@@ -1,6 +1,7 @@
-// Every non-empty category row offers the same details as its treemap tile
-// through a native, keyboard-focusable button with a minimum 44px target.
-// The treemap geometry and cleanup journey are not part of this renderer.
+// Every non-empty category row is one full-row target with a 44px minimum
+// height and a visible keyboard focus indicator. The old small "Details"
+// button repeated on the right is gone. The treemap geometry and cleanup
+// journey are not part of this renderer.
 // EATUP_APP_HTML, EATUP_APP_SOURCE and EATUP_APP_CSS support A/B checks.
 const fs = require('fs');
 const path = require('path');
@@ -125,22 +126,27 @@ function render(categories) {
 
 ok(html.includes('id="categoryBars"'), 'app.html keeps the category-list hook');
 ok(html.includes('id="categoryDetails"'), 'app.html keeps the shared details live region');
-const expectedHint = 'Select a category tile or a Details button in Category Distribution for storage information. Keyboard users can Tab to a control and press Enter or Space.';
-ok(html.includes(expectedHint), 'the static hint names both category details controls');
+const expectedHint = 'Select a category to see its storage details.';
+ok(html.includes(expectedHint), 'the static hint names the category details control');
 ok(source.includes(`const CATEGORY_DETAILS_HINT = '${expectedHint}';`), 'the scan renderer uses the same hint as the static page');
-ok(source.includes('class="category-details-button"'), 'the real renderer adds the details-button hook');
-ok(source.includes('type="button" class="category-details-button"'), 'the details control is a native non-submit button');
-ok(source.includes('aria-label="Show ${escapeHtml(name)} details"'), 'the accessible name escapes the scan category');
-ok(source.includes("detailsButton.addEventListener('click', () => showCategoryDetails(name, size))"),
-    'the button opens the same category details as the tile');
+ok(source.includes("barContainer.className = 'category-row mb-6'"), 'the real renderer adds the full-row target hook');
+ok(source.includes("barContainer.setAttribute('role', 'button')"), 'the full row exposes the button role');
+ok(source.includes('barContainer.tabIndex = 0'), 'the full row is keyboard focusable');
+ok(source.includes('barContainer.setAttribute(\'aria-label\', `Show ${name} details`)'), 'the accessible name names the category');
+ok(!source.includes('category-details-button'), 'the repeated small Details button is gone');
+ok(!source.includes('>Details</button>'), 'no small Details button markup remains');
+ok(source.includes("barContainer.addEventListener('click', () => showCategoryDetails(name, size))"),
+    'the full row opens the same category details as the tile');
+ok(source.includes("barContainer.addEventListener('keydown', event => {"),
+    'the full row handles keyboard activation');
 
-const selector = '#categoryBars .category-details-button';
-declaration(selector, 'display', 'inline-flex');
-declaration(selector, 'min-width', '44px');
+const selector = '#categoryBars .category-row';
 declaration(selector, 'min-height', '44px');
-declaration(selector, 'border', '1px solid currentColor');
 declaration(selector, 'cursor', 'pointer');
+declaration(selector, 'border-radius', '.5rem');
+declaration(`${selector}:hover`, 'background-color', 'rgba(37, 99, 235, 0.06)');
 declaration(`${selector}:focus-visible`, 'outline', '2px solid #2563eb');
+declaration(`.dark ${selector}:hover`, 'background-color', 'rgba(96, 165, 250, 0.12)');
 declaration(`.dark ${selector}:focus-visible`, 'outline-color', '#60a5fa');
 
 {
@@ -149,26 +155,31 @@ declaration(`.dark ${selector}:focus-visible`, 'outline-color', '#60a5fa');
     const expected = [['Applications', 45], ['Temporary', 2], ['Other', 0.5]];
     bars.children.forEach((bar, index) => {
         const [name, size] = expected[index];
-        ok(bar.innerHTML.includes('category-details-button'), `${name} row contains the native button markup`);
-        const button = bar.querySelector('.category-details-button');
-        eq(typeof button.listeners.click, 'function', `${name} button has a click listener`);
-        button.listeners.click();
+        eq(bar.attrs.role, 'button', `${name} row is a button target`);
+        eq(bar.tabIndex, 0, `${name} row is keyboard focusable`);
+        eq(bar.attrs['aria-label'], `Show ${name} details`, `${name} row names its category`);
+        eq(typeof bar.listeners.click, 'function', `${name} row has a click listener`);
+        eq(typeof bar.listeners.keydown, 'function', `${name} row has a keydown listener`);
+        bar.listeners.click();
         eq(get('categoryDetails').textContent,
-            `${name} files: ${sandbox.formatSize(size)}. This details view only shows storage information. Use the Cleanup screen to review files before anything moves to the Recycle Bin.`,
-            `${name} button reveals the same details as its tile`);
-        eq(get('scanTarget').value, 'D:/Projects', `${name} button preserves the typed scan target`);
+            `${name} files: ${sandbox.formatSize(size)}. Review files on the Cleanup screen before removing anything.`,
+            `${name} row reveals the same details as its tile`);
+        eq(get('scanTarget').value, 'D:/Projects', `${name} row preserves the typed scan target`);
     });
 }
 
 {
     const { sandbox, get, bars } = render({ Temporary: 2, Other: 1 });
-    const first = bars.children[0].querySelector('.category-details-button');
-    const second = bars.children[1].querySelector('.category-details-button');
-    first.listeners.click();
-    ok(get('categoryDetails').textContent.startsWith('Temporary files:'), 'the first button follows its category key, not its position');
-    second.listeners.click();
-    ok(get('categoryDetails').textContent.startsWith('Other files:'), 'the second button follows its own category key');
-    eq(get('scanTarget').value, 'D:/Projects', 'reordered category buttons preserve input');
+    const first = bars.children[0];
+    const second = bars.children[1];
+    let prevented = false;
+    first.listeners.keydown({ key: 'Enter', preventDefault: () => { prevented = true; } });
+    ok(prevented, 'Enter activation prevents the default');
+    ok(get('categoryDetails').textContent.startsWith('Temporary files:'), 'the first row follows its category key, not its position');
+    second.listeners.keydown({ key: ' ', preventDefault() {} });
+    ok(get('categoryDetails').textContent.startsWith('Other files:'), 'Space activates the second row with its own category key');
+    second.listeners.keydown({ key: 'Tab', preventDefault() { throw new Error('unrelated key must not be prevented'); } });
+    eq(get('scanTarget').value, 'D:/Projects', 'reordered category rows preserve input');
     ok(sandbox.formatSize(2).length > 0, 'the real formatter remains available to the renderer');
 }
 
@@ -178,7 +189,7 @@ declaration(`.dark ${selector}:focus-visible`, 'outline-color', '#60a5fa');
     const html = bars.children[0].innerHTML;
     ok(!html.includes('<img'), 'a hostile category name never becomes markup in the row');
     ok(html.includes('&lt;img src=x onerror=alert(1)&gt;'), 'the hostile name is escaped in the row');
-    bars.children[0].querySelector('.category-details-button').listeners.click();
+    bars.children[0].listeners.click();
     ok(get('categoryDetails').textContent.startsWith(`${payload} files:`), 'activation keeps the hostile name as inert text');
 }
 

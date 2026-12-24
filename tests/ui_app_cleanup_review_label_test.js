@@ -24,7 +24,7 @@ eq(review[1].trim(), 'Review cleanup…', 'the preview trigger names the dialog 
 ok(!review[0].includes('Send to Recycle Bin'), 'the preview trigger does not promise an immediate move');
 
 const note = elementById('p', 'cleanupReviewNote');
-ok(note[1].includes('The review step lists exactly what would be removed before anything is deleted.'), 'the accessible description retains the review boundary');
+ok(note[1].includes('The review lists every file before anything is removed.'), 'the accessible description retains the review boundary');
 eq((html.match(/\bid="cleanupReviewNote"/g) || []).length, 1, 'the review explanation id is unique');
 
 const confirmation = elementById('button', 'confirmCleanupButton');

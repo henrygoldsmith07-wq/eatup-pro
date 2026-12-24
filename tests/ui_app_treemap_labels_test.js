@@ -152,7 +152,7 @@ function scanPayload(categories) {
             tiles[i].onclick();
             const details = get('categoryDetails').textContent;
             ok(details.startsWith(`${key} files:`), `clicking tile ${i} shows details for ${key}, matching its aria-label`);
-            eq(details, `${key} files: ${sandbox.formatSize(BACKEND_CATEGORIES[key])}. This details view only shows storage information. Use the Cleanup screen to review files before anything moves to the Recycle Bin.`,
+            eq(details, `${key} files: ${sandbox.formatSize(BACKEND_CATEGORIES[key])}. Review files on the Cleanup screen before removing anything.`,
                 `tile ${i} click details text is exact`);
         });
         // Keyboard activation reveals the same category the aria-label names.
@@ -192,7 +192,7 @@ function scanPayload(categories) {
             'aria-label carries the raw key via setAttribute, which is never parsed as HTML');
         eq(tile.title, `${payload}: ${sandbox.formatSize(5)}`, 'tooltip carries the raw key via property assignment');
         tile.onclick();
-        eq(get('categoryDetails').textContent, `${payload} files: ${sandbox.formatSize(5)}. This details view only shows storage information. Use the Cleanup screen to review files before anything moves to the Recycle Bin.`,
+        eq(get('categoryDetails').textContent, `${payload} files: ${sandbox.formatSize(5)}. Review files on the Cleanup screen before removing anything.`,
             'activation details carry the raw key via textContent, which is never parsed as HTML');
     }
 

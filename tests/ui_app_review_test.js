@@ -107,7 +107,7 @@ function run() {
     assert.ok(calls[0].url.endsWith('/cleanup/preview'));
     assert.deepStrictEqual(calls[0].body, { type: 'smart' });
     assert.strictEqual(get('confirmDialog').open, true);
-    assert.match(get('reviewSummary').textContent, /2 file\(s\)/);
+    assert.match(get('reviewSummary').textContent, /2 files/);
     assert.match(get('reviewSummary').textContent, /Only the files listed below/);
     assert.strictEqual(get('reviewActions').children[1].textContent, 'C:\\data\\stale.tmp');
     assert.match(get('reviewSkips').children[1].textContent, /candidate_modified/);

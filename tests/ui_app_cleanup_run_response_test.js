@@ -168,7 +168,7 @@ async function confirmedRun(runResponder, types = ['smart']) {
     {
         const { get, appended, calls } = await confirmedRun(() => validRun());
         eq(calls.filter(call => call.url.includes('/cleanup/run')).length, 1, 'valid run makes one run request');
-        eq(get('resultsTitle').textContent, 'Cleanup Complete!', 'valid positive run shows success');
+        eq(get('resultsTitle').textContent, 'Cleanup complete', 'valid positive run shows success');
         eq(get('freedAmount').textContent, '2.0 GB', 'valid numeric total is rendered');
         eq(get('resultsTitle').focused, true, 'valid result focuses its heading');
         eq(get('scanTarget').value, 'D:/Projects', 'valid run preserves typed input');
@@ -209,7 +209,7 @@ async function confirmedRun(runResponder, types = ['smart']) {
         eq(get('scanProgress').attrs['aria-label'], 'Scan progress', 'closing cleanup restores the progress label');
         eq(get('scanModal').attrs['aria-busy'], undefined, 'closing cleanup clears the busy state');
         eq(get('scanTarget').value, 'D:/Projects', 'closing cleanup still preserves typed input');
-        eq(get('resultsTitle').textContent, 'Cleanup Complete!', 'successful cleanup keeps its result journey');
+        eq(get('resultsTitle').textContent, 'Cleanup complete', 'successful cleanup keeps its result journey');
         sandbox.openScanModal();
         eq(get('scanTarget').focused, true, 'the next scan focuses its drive input');
         eq(get('scanTarget').value, 'D:/Projects', 'the next scan retains the typed drive');
@@ -243,7 +243,7 @@ async function confirmedRun(runResponder, types = ['smart']) {
         });
         const { get, appended } = await confirmedRun(() => payload);
         eq(get('cleanupResultDetails').classList.contains('hidden'), false, 'run receipt is visible');
-        eq(get('cleanupResultSummary').textContent, '2 file(s) moved to the Recycle Bin; 1 skipped; 1 could not be moved.', 'receipt summarizes every outcome');
+        eq(get('cleanupResultSummary').textContent, '2 files moved to the Recycle Bin; 1 skipped; 1 could not be moved.', 'receipt summarizes every outcome');
         eq(get('cleanupResultActions').children[0].tagName, 'h3', 'receipt groups follow the results heading level');
         eq(get('cleanupResultActions').children[1].textContent, 'C:/data/ok.tmp', 'moved path is itemised');
         eq(get('cleanupResultActions').children[2].textContent, hostilePath, 'hostile path remains text');
@@ -275,7 +275,7 @@ async function confirmedRun(runResponder, types = ['smart']) {
         });
         const { get } = await confirmedRun(body => body.type === 'temp' ? temp : large, ['temp', 'large']);
         eq(get('freedAmount').textContent, '3.0 GB', 'multi-category MB total is unchanged');
-        eq(get('cleanupResultSummary').textContent, '2 file(s) moved to the Recycle Bin; 1 skipped; 1 could not be moved.', 'multi-category receipt aggregates counts');
+        eq(get('cleanupResultSummary').textContent, '2 files moved to the Recycle Bin; 1 skipped; 1 could not be moved.', 'multi-category receipt aggregates counts');
         eq(get('cleanupResultActions').children.length, 3, 'multi-category receipt has one heading and two moved paths');
         eq(get('cleanupResultActions').children[1].textContent, 'C:/data/temp.tmp', 'first category path is retained');
         eq(get('cleanupResultActions').children[2].textContent, 'C:/data/large.tmp', 'second category path is retained');
@@ -308,7 +308,7 @@ async function confirmedRun(runResponder, types = ['smart']) {
             intended_actions: ['C:/data/empty.tmp'],
         }));
         eq(get('resultsTitle').textContent, 'Cleanup finished', 'zero-byte move has its own honest heading');
-        eq(get('resultsIntro').textContent, '1 file(s) moved, but no measurable space was freed.', 'zero-byte move explains the total');
+        eq(get('resultsIntro').textContent, '1 file moved, but no measurable space was freed.', 'zero-byte move explains the total');
         eq(get('freedAmount').textContent, '0 GB', 'zero-byte move keeps a zero amount');
         eq(get('cleanupResultActions').children[1].textContent, 'C:/data/empty.tmp', 'zero-byte moved path remains visible');
     }

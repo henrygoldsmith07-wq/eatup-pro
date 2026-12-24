@@ -134,10 +134,10 @@ function run(previewHandler) {
 }
 
 const expected = {
-    temp: ['Review temporary files', 'Preview temporary files first', 'Clear Temp Files'],
-    duplicates: ['Review duplicate files', 'Preview duplicate files first', 'Find Duplicates'],
-    large: ['Review large files', 'Preview files over 1 GB first', 'Large Files'],
-    all: ['Review smart cleanup', 'Preview recommended files first', 'Smart Cleanup'],
+    temp: ['Review temporary files', 'Clear Temp Files'],
+    duplicates: ['Review duplicate files', 'Find Duplicates'],
+    large: ['Review large files', 'Large Files'],
+    all: ['Review smart cleanup', 'Smart Cleanup'],
 };
 
 (async () => {
@@ -145,15 +145,14 @@ const expected = {
     eq(buttons.length, 4, 'all four Storage quick actions remain present');
     for (const match of buttons) {
         const [, attributes, action, body] = match;
-        const [heading, description, oldHeading] = expected[action];
+        const [heading, oldHeading] = expected[action];
         ok(body.includes(`<h2 class="font-bold">${heading}</h2>`), `${action} names the review action`);
-        ok(body.includes(`<p class="text-sm ${action === 'all' ? 'opacity-90' : 'text-neutral-500'}">${description}</p>`), `${action} explains the preview step`);
+        ok(!body.includes('<p '), `${action} has no helper sentence repeating its heading`);
         ok(!body.includes(oldHeading), `${action} removes the misleading old heading`);
         ok(attributes.includes('aria-describedby="quickActionNote"'), `${action} exposes the shared review explanation`);
-        ok(body.includes('aria-hidden="true"'), `${action} hides its decorative icon from screen readers`);
     }
     ok(html.includes('id="quickActionNote"'), 'the shared review explanation has a stable accessible reference');
-    ok(html.includes('Every quick action opens a review. Nothing moves to the Recycle Bin until you confirm.'), 'the explanation says when deletion can happen');
+    ok(html.includes('Nothing moves to the Recycle Bin until you confirm.'), 'the explanation says when deletion can happen');
 
     // Each visible action keeps its existing preview type and opens a review;
     // none of these entry points may call the destructive run endpoint.

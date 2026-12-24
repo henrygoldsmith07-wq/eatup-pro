@@ -248,8 +248,8 @@ function run(payload) {
         const hint = get('categoryDetails').textContent;
         ok(hint.includes('No storage categories'),
             'empty scan hint says no categories were found');
-        ok(!hint.includes('Select a category tile'),
-            'empty scan hint does not tell the person to select a missing tile');
+        ok(!hint.includes('Select a category'),
+            'empty scan hint does not tell the person to select a missing category');
     }
 
     // A scan with categories keeps the original selection hint.
@@ -260,8 +260,8 @@ function run(payload) {
         get('scanTarget').value = 'D:/Projects';
         await sandbox.scanDrive();
         const hint = get('categoryDetails').textContent;
-        ok(hint.includes('Select a category tile'),
-            'non-empty scan keeps the tile selection hint');
+        ok(hint.includes('Select a category'),
+            'non-empty scan keeps the category selection hint');
     }
 
     // The drive heading still names the actual scan target for a zeroed scan.
