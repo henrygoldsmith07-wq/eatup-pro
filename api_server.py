@@ -123,9 +123,16 @@ def get_ai_engine():
     return ai_engine
 
 
+def is_serverless() -> bool:
+    """True on a serverless platform (Vercel sets VERCEL=1)."""
+    return bool(os.getenv('VERCEL'))
+
+
 @app.before_request
 def reject_foreign_hosts():
     """Block DNS-rebinding attacks while bound to loopback"""
+    if is_serverless():
+        return  # The deployment host is public; API_KEY protects the API
     if HOST in ('127.0.0.1', 'localhost', '::1'):
         hostname = request.host
         if not hostname.endswith(']'):  # Strip the port, keeping bracketed IPv6
@@ -148,6 +155,10 @@ def require_auth(f):
         if expected:
             if not hmac.compare_digest(api_key, expected):
                 return jsonify({'error': 'Unauthorized'}), 401
+        elif is_serverless():
+            # Serverless requests arrive through a local proxy, so remote_addr
+            # cannot prove the caller is local. Without a key, fail closed.
+            return jsonify({'error': 'API_KEY is required on serverless deployments'}), 403
         elif request.remote_addr not in LOCAL_HOSTNAMES:
             # Without a configured key, destructive endpoints must stay local
             # even when HOST exposes the server on a network interface.

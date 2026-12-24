@@ -93,7 +93,9 @@ Opening `app.html` directly from disk (or from the Vercel deployment) cannot rea
 
 The server only listens on localhost by default. Set `API_KEY` to require an `X-API-Key` header on
 destructive endpoints, `HOST` to change the bind address, and `CORS_ORIGINS` (comma-separated) if a UI
-on another origin needs access.
+on another origin needs access. On Vercel (`VERCEL=1`), the loopback host guard is skipped and
+`API_KEY` is required for every `/api/v1/*` endpoint except `/api/v1/health`; without `API_KEY`
+those endpoints return `403`.
 
 #### Method 2: Command Line
 ```bash
@@ -172,7 +174,7 @@ After scanning, you'll see:
 
 - Cloud storage connect endpoints (`/api/v1/cloud/connect/*`) return HTTP 501: `cloud_storage.py` is a CLI demo, not a working OAuth integration. The docs in `ADVANCED_FEATURES.md` and `FEATURES_SUMMARY.md` describe an intended design, not shipped behavior.
 - AI analysis (`/api/v1/ai/analyze`) uses a simple weighted heuristic in `ai_suggestions.py`, not a trained model. It advises; it never deletes on its own.
-- The API server is a local tool. Set `API_KEY` before binding to a non-loopback `HOST`; without a key, destructive endpoints reject non-local callers.
+- The API server is a local tool. Set `API_KEY` before binding to a non-loopback `HOST`; without a key, destructive endpoints reject non-local callers. On Vercel (`VERCEL=1`), `API_KEY` is required for every `/api/v1/*` endpoint except `/api/v1/health`.
 
 ## 🗂️ File Categories
 
