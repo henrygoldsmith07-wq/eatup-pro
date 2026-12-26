@@ -144,6 +144,15 @@ def test_unprotect_restores_cleanup(tmp_path, monkeypatch):
     assert Path(candidate).exists()
 
 
+def test_normalize_follows_platform_case_rules(tmp_path):
+    folder = tmp_path / "Protected"
+    other_case = tmp_path / "protected"
+    if os.path.normcase("A") == "a":
+        assert normalize(folder) == normalize(other_case)
+    else:
+        assert normalize(folder) != normalize(other_case)
+
+
 def test_whitelist_normalizes_and_survives_a_new_store(tmp_path):
     path = tmp_path / "nested" / "whitelist.json"
     store = Whitelist(path)
@@ -157,6 +166,15 @@ def test_whitelist_normalizes_and_survives_a_new_store(tmp_path):
     assert Whitelist(path).is_excluded(folder)
     assert not Whitelist(path).is_excluded(tmp_path / "unrelated.txt")
 
-    Whitelist(path).remove(tmp_path / "protected")  # case-insensitive removal
-    assert Whitelist(path).entries == []
+    if os.path.normcase("A") == "a":
+        # Windows paths are case-insensitive, so a different-case removal matches.
+        Whitelist(path).remove(tmp_path / "protected")
+        assert Whitelist(path).entries == []
+    else:
+        # POSIX paths are case-sensitive: a different-case path is a different folder.
+        Whitelist(path).remove(tmp_path / "protected")
+        assert Whitelist(path).entries == [normalize(folder)]
+        assert Whitelist(path).is_excluded(inside)
+        Whitelist(path).remove(folder)
+        assert Whitelist(path).entries == []
     assert not Whitelist(path).is_excluded(inside)
