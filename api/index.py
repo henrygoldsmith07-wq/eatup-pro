@@ -10,6 +10,12 @@ from urllib.parse import urlparse
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
+# Windows consoles default to cp1252; the engine logs emoji, which would raise
+# UnicodeEncodeError inside a serverless request.
+for stream in (sys.stdout, sys.stderr):
+    if hasattr(stream, 'reconfigure'):
+        stream.reconfigure(encoding='utf-8', errors='replace')
+
 # Serverless filesystems are read-only; keep the analytics database in /tmp.
 if os.getenv('VERCEL'):
     import data.analytics_db as analytics_db
