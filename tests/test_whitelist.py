@@ -171,7 +171,7 @@ def test_whitelist_normalizes_and_survives_a_new_store(tmp_path):
         Whitelist(path).remove(tmp_path / "protected")
         assert Whitelist(path).entries == []
     else:
-        # POSIX paths are case-sensitive: a different-case path is a different folder.
+        # Non-Windows platforms: normalize() keeps case distinct (macOS default filesystems are case-insensitive, but normcase is a no-op there).
         Whitelist(path).remove(tmp_path / "protected")
         assert Whitelist(path).entries == [normalize(folder)]
         assert Whitelist(path).is_excluded(inside)
