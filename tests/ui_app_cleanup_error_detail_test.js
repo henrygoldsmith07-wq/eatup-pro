@@ -271,7 +271,7 @@ async function testCase(name, fn) {
         const context = run();
         await openValidReview(context, 'G:/Success');
         await context.sandbox.executeCleanup();
-        eq(context.get('resultsTitle').textContent, 'Cleanup Complete!', 'valid success keeps its result heading');
+        eq(context.get('resultsTitle').textContent, 'Cleanup complete', 'valid success keeps its result heading');
         eq(context.appended.length, 0, 'valid success shows no error dialog');
         eq(context.get('scanTarget').value, 'G:/Success', 'valid success preserves typed input');
         const runCalls = context.calls.filter(call => call.url.includes('/cleanup/run'));

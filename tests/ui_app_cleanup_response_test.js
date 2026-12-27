@@ -133,7 +133,7 @@ function run(payload, previewResponder) {
         await sandbox.confirmCleanupFor(['smart']);
         eq(calls.length, 1, 'valid preview makes one preview request');
         eq(get('confirmDialog').open, true, 'valid preview opens the review');
-        ok(get('reviewSummary').textContent.includes('2 file(s)'), 'valid numeric count is rendered without coercion');
+        ok(get('reviewSummary').textContent.includes('2 files'), 'valid numeric count is rendered without coercion');
         eq(get('reviewActions').children[1].textContent, 'C:/data/stale.tmp', 'intended path is itemised');
         ok(get('reviewSkips').children[1].textContent.includes('candidate_modified'), 'skip reason is itemised');
         ok(get('reviewFailures').children[1].textContent.includes('file is locked'), 'adapter failure is itemised');
@@ -256,7 +256,7 @@ function run(payload, previewResponder) {
         await sandbox.confirmCleanupFor(['smart']);
         eq(get('confirmDialog').open, true, 'empty valid preview still opens its review');
         eq(get('confirmCleanupButton').disabled, true, 'empty preview cannot be confirmed');
-        ok(get('reviewSummary').textContent.includes('0 file(s)'), 'empty preview reports zero honestly');
+        ok(get('reviewSummary').textContent.includes('0 files'), 'empty preview reports zero honestly');
         eq(appended.length, 0, 'empty valid preview shows no error');
     }
 

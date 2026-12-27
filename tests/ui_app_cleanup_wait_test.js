@@ -236,7 +236,7 @@ const waitMessage = 'Cleanup is still running. Wait for the result before closin
 
         gate.resolve();
         await execution;
-        eq(get('resultsTitle').textContent, 'Cleanup Complete!', 'the held success reaches its result');
+        eq(get('resultsTitle').textContent, 'Cleanup complete', 'the held success reaches its result');
         eq(get('scanModal').open, false, 'success closes the wait');
         eq(context.read('scanModalMode'), 'scan', 'success restores the ordinary dialog mode');
         eq(get('scanTarget').value, 'D:/Projects', 'success still preserves the typed target');

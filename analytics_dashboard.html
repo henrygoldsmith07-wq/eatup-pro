@@ -7,81 +7,88 @@
     <meta name="description" content="Review recorded disk scans, cleanup history and storage trends for EatUp Pro.">
     <link rel="icon" href="/favicon.ico" sizes="any">
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js" integrity="sha384-b0GXujLkk9eYYSmcSfoyZbfyElGAQnDyY0skCHSG6w3JgTMFnz11ggrTAr7seu9f" crossorigin="anonymous"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/static/tailwind.css">
     <link rel="stylesheet" href="/static/analytics_dashboard.css">
 </head>
 <body class="bg-gray-50 dark:bg-gray-900 min-h-screen">
-    
+
     <!-- Navigation -->
     <nav class="bg-white dark:bg-gray-800 shadow-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between h-16">
                 <div class="flex items-center">
-                    <h1 class="text-xl font-bold text-blue-600 dark:text-blue-300">EatUp Pro Analytics</h1>
+                    <h1 class="text-xl font-bold text-blue-600 dark:text-blue-300">EatUp analytics</h1>
                 </div>
                 <div class="flex items-center gap-2">
                     <button id="refreshButton" data-action="refreshData" class="inline-flex items-center px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-60">
                         <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
-                        Refresh Data
+                        Refresh
                     </button>
-                    <button id="apiKeyButton" aria-label="Set API key" title="Set API key" class="inline-flex items-center px-3 py-2 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg">🔑</button>
-                    <button id="themeToggleAnalytics" aria-label="Toggle dark mode" title="Toggle dark mode" class="inline-flex items-center px-3 py-2 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg">🌓</button>
+                    <button id="apiKeyButton" aria-label="Set API key" title="Set API key" class="inline-flex items-center px-3 py-2 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/></svg>
+                    </button>
+                    <button id="themeToggleAnalytics" aria-label="Switch to dark mode" title="Switch to dark mode" class="inline-flex items-center px-3 py-2 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg">
+                        <svg class="w-5 h-5 dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+                        <svg class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                    </button>
                 </div>
             </div>
         </div>
     </nav>
 
     <!-- Main Content -->
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <main id="analyticsMain" aria-busy="true" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <p id="dataError" role="alert" class="hidden mb-6 rounded-lg bg-red-100 px-4 py-3 text-sm text-red-800"></p>
-        
+
         <!-- Key Metrics Cards -->
-        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8 fade-in">
-            <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-sm border-l-4 border-blue-500">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+            <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-sm">
                 <div class="flex items-center justify-between">
-                    <div>
-                        <p class="text-sm text-gray-500 dark:text-gray-400">Total Used</p>
-                        <p class="text-2xl font-bold text-gray-900 dark:text-white" id="totalUsed">-- GB</p>
+                    <div class="flex-1">
+                        <p class="text-sm text-gray-500 dark:text-gray-400">Total used</p>
+                        <p class="text-2xl font-bold text-gray-900 dark:text-white" id="totalUsed"><span class="skeleton skeleton-value" aria-hidden="true"></span></p>
                     </div>
-                    <div class="p-3 bg-blue-100 dark:bg-blue-900 rounded-full">
-                        <svg class="w-6 h-6 text-blue-600 dark:text-blue-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+                    <div class="p-3 bg-gray-50 dark:bg-gray-700 rounded-full">
+                        <svg class="w-6 h-6 text-gray-600 dark:text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
                     </div>
                 </div>
             </div>
-            
-            <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-sm border-l-4 border-green-500">
+
+            <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-sm">
                 <div class="flex items-center justify-between">
-                    <div>
-                        <p class="text-sm text-gray-500 dark:text-gray-400">Space Freed</p>
-                        <p class="text-2xl font-bold text-gray-900 dark:text-white" id="spaceFreed">-- MB</p>
+                    <div class="flex-1">
+                        <p class="text-sm text-gray-500 dark:text-gray-400">Space freed</p>
+                        <p class="text-2xl font-bold text-gray-900 dark:text-white" id="spaceFreed"><span class="skeleton skeleton-value" aria-hidden="true"></span></p>
                     </div>
-                    <div class="p-3 bg-green-100 dark:bg-green-900 rounded-full">
-                        <svg class="w-6 h-6 text-green-600 dark:text-green-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                    <div class="p-3 bg-gray-50 dark:bg-gray-700 rounded-full">
+                        <svg class="w-6 h-6 text-gray-600 dark:text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
                     </div>
                 </div>
             </div>
-            
-            <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-sm border-l-4 border-purple-500">
+
+            <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-sm">
                 <div class="flex items-center justify-between">
-                    <div>
-                        <p class="text-sm text-gray-500 dark:text-gray-400">Files Analyzed</p>
-                        <p class="text-2xl font-bold text-gray-900 dark:text-white" id="filesAnalyzed">--</p>
+                    <div class="flex-1">
+                        <p class="text-sm text-gray-500 dark:text-gray-400">Files analyzed</p>
+                        <p class="text-2xl font-bold text-gray-900 dark:text-white" id="filesAnalyzed"><span class="skeleton skeleton-value" aria-hidden="true"></span></p>
                     </div>
-                    <div class="p-3 bg-purple-100 dark:bg-purple-900 rounded-full">
-                        <svg class="w-6 h-6 text-purple-600 dark:text-purple-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg>
+                    <div class="p-3 bg-gray-50 dark:bg-gray-700 rounded-full">
+                        <svg class="w-6 h-6 text-gray-600 dark:text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg>
                     </div>
                 </div>
             </div>
-            
-            <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-sm border-l-4 border-orange-500">
+
+            <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-sm">
                 <div class="flex items-center justify-between">
-                    <div>
-                        <p class="text-sm text-gray-500 dark:text-gray-400">Growth Rate</p>
-                        <p class="text-2xl font-bold text-gray-900 dark:text-white" id="growthRate">-- MB/day</p>
+                    <div class="flex-1">
+                        <p class="text-sm text-gray-500 dark:text-gray-400">Growth rate</p>
+                        <p class="text-2xl font-bold text-gray-900 dark:text-white" id="growthRate"><span class="skeleton skeleton-value" aria-hidden="true"></span></p>
                     </div>
-                    <div class="p-3 bg-orange-100 dark:bg-orange-900 rounded-full">
-                        <svg class="w-6 h-6 text-orange-600 dark:text-orange-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+                    <div class="p-3 bg-gray-50 dark:bg-gray-700 rounded-full">
+                        <svg class="w-6 h-6 text-gray-600 dark:text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
                     </div>
                 </div>
             </div>
@@ -91,33 +98,39 @@
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
             <!-- Usage Trend Chart -->
             <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-sm">
-                <h2 class="text-lg font-semibold mb-4 text-gray-900 dark:text-white">Storage Usage Trend (90 Days)</h2>
-                <canvas id="usageTrendChart"></canvas>
+                <h2 class="text-lg font-semibold mb-4 text-gray-900 dark:text-white">Storage used (90 days)</h2>
+                <div class="chart-box h-64">
+                    <div id="usageTrendChart" class="skeleton skeleton-chart" role="status" aria-label="Loading storage usage trend"></div>
+                </div>
             </div>
-            
+
             <!-- Category Distribution Pie -->
             <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-sm">
-                <h2 class="text-lg font-semibold mb-4 text-gray-900 dark:text-white">Category Distribution</h2>
-                <canvas id="categoryPieChart"></canvas>
+                <h2 class="text-lg font-semibold mb-4 text-gray-900 dark:text-white">Categories</h2>
+                <div class="chart-box h-64">
+                    <div id="categoryPieChart" class="skeleton skeleton-chart" role="status" aria-label="Loading category breakdown"></div>
+                </div>
             </div>
         </div>
 
         <!-- Cleanup History -->
         <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-sm">
-            <h2 class="text-lg font-semibold mb-4 text-gray-900 dark:text-white">Recent Cleanup Activities</h2>
+            <h2 class="text-lg font-semibold mb-4 text-gray-900 dark:text-white">Cleanup history</h2>
             <div class="overflow-x-auto">
                 <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
                     <thead class="bg-gray-50 dark:bg-gray-700">
                         <tr>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">Date/Time</th>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">Type</th>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">Files Cleaned</th>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">Space Freed</th>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">Status</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">Date</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">Type</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">Files</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">Space freed</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">Status</th>
                         </tr>
                     </thead>
                     <tbody id="cleanupTableBody" class="bg-white dark:bg-gray-800 divide-y divide-gray-200 dark:divide-gray-700">
-                        <!-- Populated by JavaScript -->
+                        <tr><td class="px-6 py-4"><span class="skeleton skeleton-cell"></span></td><td class="px-6 py-4"><span class="skeleton skeleton-cell"></span></td><td class="px-6 py-4"><span class="skeleton skeleton-cell"></span></td><td class="px-6 py-4"><span class="skeleton skeleton-cell"></span></td><td class="px-6 py-4"><span class="skeleton skeleton-cell"></span></td></tr>
+                        <tr><td class="px-6 py-4"><span class="skeleton skeleton-cell"></span></td><td class="px-6 py-4"><span class="skeleton skeleton-cell"></span></td><td class="px-6 py-4"><span class="skeleton skeleton-cell"></span></td><td class="px-6 py-4"><span class="skeleton skeleton-cell"></span></td><td class="px-6 py-4"><span class="skeleton skeleton-cell"></span></td></tr>
+                        <tr><td class="px-6 py-4"><span class="skeleton skeleton-cell"></span></td><td class="px-6 py-4"><span class="skeleton skeleton-cell"></span></td><td class="px-6 py-4"><span class="skeleton skeleton-cell"></span></td><td class="px-6 py-4"><span class="skeleton skeleton-cell"></span></td><td class="px-6 py-4"><span class="skeleton skeleton-cell"></span></td></tr>
                     </tbody>
                 </table>
             </div>
@@ -127,27 +140,35 @@
         <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
             <!-- Drive Full Prediction -->
             <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-sm">
-                <h2 class="text-lg font-semibold mb-4 text-gray-900 dark:text-white">Drive Full Prediction</h2>
-                <div id="predictionCard">
-                    <div class="text-center py-8">
-                        <svg class="w-16 h-16 mx-auto text-yellow-500 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
-                        </svg>
-                        <p class="text-gray-600 dark:text-gray-400">Calculating...</p>
-                    </div>
+                <h2 class="text-lg font-semibold mb-4 text-gray-900 dark:text-white">Drive full estimate</h2>
+                <div id="predictionCard" class="prediction-card">
+                    <div class="skeleton skeleton-prediction" role="status" aria-label="Loading drive full estimate"></div>
                 </div>
             </div>
-            
+
             <!-- Smart Recommendations -->
             <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-sm">
-                <h2 class="text-lg font-semibold mb-4 text-gray-900 dark:text-white">AI Recommendations</h2>
+                <h2 class="text-lg font-semibold mb-4 text-gray-900 dark:text-white">Recommendations</h2>
                 <ul id="recommendationsList" class="space-y-3">
-                    <!-- Populated by JavaScript -->
+                    <li class="p-3"><span class="skeleton skeleton-line" aria-hidden="true"></span></li>
+                    <li class="p-3"><span class="skeleton skeleton-line" aria-hidden="true"></span></li>
                 </ul>
             </div>
         </div>
 
     </main>
+
+    <!-- API Key Dialog -->
+    <dialog id="apiKeyDialog" aria-labelledby="apiKeyTitle">
+        <h2 id="apiKeyTitle">Local EatUp API key</h2>
+        <p class="dialog-help">Stored for this tab only. Leave blank to clear.</p>
+        <label for="apiKeyInput">API key</label>
+        <input id="apiKeyInput" type="text" spellcheck="false" autocomplete="off">
+        <div class="dialog-actions">
+            <button type="button" id="apiKeyCancel">Cancel</button>
+            <button type="button" id="apiKeySave">Save</button>
+        </div>
+    </dialog>
 
     <script src="/static/analytics_dashboard.js"></script>
 </body>

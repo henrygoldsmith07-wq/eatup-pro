@@ -126,6 +126,8 @@ function visual(get) {
         path: get('resultsIconPath').attrs.d,
         label: get('resultsAmountLabel').textContent,
         title: get('resultsTitle').textContent,
+        intro: get('resultsIntro').textContent,
+        message: get('freedMessage').textContent,
         amount: get('freedAmount').textContent,
     };
 }
@@ -138,7 +140,9 @@ function visual(get) {
         eq(state.tone, 'success', 'positive clean run uses the success tone');
         eq(state.path, CHECK_PATH, 'positive clean run keeps the check shape');
         eq(state.label, 'Space Freed', 'positive clean run keeps the amount label');
-        eq(state.title, 'Cleanup Complete!', 'positive clean run keeps its heading');
+        eq(state.title, 'Cleanup complete', 'positive clean run keeps its heading');
+        eq(state.intro, '', 'positive clean run has no repeated intro line');
+        eq(state.message, '', 'positive clean run has no marketing message');
         eq(state.amount, '2.0 GB', 'positive clean run keeps its total');
     }
 

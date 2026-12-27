@@ -122,7 +122,7 @@ function run(payload) {
         await sandbox.confirmCleanupFor(['temp']);
         eq(get('confirmDialog').open, true, 'empty preview opens its review');
         eq(get('reviewSummary').textContent,
-            'This cleanup review found 0 file(s). Nothing will be moved. Run a new scan or choose another category.',
+            'This cleanup review found 0 files. Nothing will be moved. Run a new scan or choose another category.',
             'empty review explains the zero result and next step');
         ok(!get('reviewSummary').textContent.includes('Only the files listed below'),
             'empty review does not point to a nonexistent item list');
@@ -147,7 +147,7 @@ function run(payload) {
             intended_actions: ['C:/data/stale.tmp'],
         }));
         await sandbox.confirmCleanupFor(['temp']);
-        ok(get('reviewSummary').textContent.includes('1 file(s)'), 'non-empty review keeps its file count');
+        ok(get('reviewSummary').textContent.includes('1 file'), 'non-empty review keeps its file count');
         ok(get('reviewSummary').textContent.includes('would be moved to the Recycle Bin'), 'non-empty review keeps its receipt wording');
         ok(!get('reviewSummary').textContent.includes('Nothing will be moved'), 'non-empty review does not use empty copy');
         eq(get('reviewActions').children[1].textContent, 'C:/data/stale.tmp', 'non-empty review keeps its itemized path');

@@ -189,7 +189,7 @@ function expectRejected(context, requestedType, field) {
         get('scanTarget').value = 'D:/Projects';
         await sandbox.confirmCleanupFor(['temp']);
         eq(get('confirmDialog').open, true, 'a matching preview opens its review');
-        ok(get('reviewSummary').textContent.includes('1 file(s)'), 'the matching count is rendered');
+        ok(get('reviewSummary').textContent.includes('1 file'), 'the matching count is rendered');
         eq(get('confirmCleanupButton').disabled, false, 'a non-empty matching review can be confirmed');
         eq(context.read('pendingPreviewIds').temp, 'review-temp', 'the matching token is retained');
         eq(get('scanTarget').value, 'D:/Projects', 'success preserves typed input');
@@ -207,7 +207,7 @@ function expectRejected(context, requestedType, field) {
         await sandbox.confirmCleanupFor(['temp']);
         eq(get('confirmDialog').open, true, 'an empty matching preview still opens');
         eq(get('confirmCleanupButton').disabled, true, 'an empty review cannot be confirmed');
-        ok(get('reviewSummary').textContent.includes('0 file(s)'), 'the empty state reports zero honestly');
+        ok(get('reviewSummary').textContent.includes('0 files'), 'the empty state reports zero honestly');
         eq(appended.length, 0, 'the empty state is not an error');
     });
 

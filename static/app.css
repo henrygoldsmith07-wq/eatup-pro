@@ -46,7 +46,7 @@
         .treemap-item:focus-visible .treemap-label { opacity: 1; }
         /* Long drive and folder names wrap inside the scan dialog instead of
            forcing a horizontal scrollbar on phone screens. */
-        #scanStatus { overflow-wrap: anywhere; }
+        #scanStatus { overflow-wrap: anywhere; min-height: 2.5rem; }
         /* Cleanup focus lands on the status when the drive input is hidden. */
         #scanStatus:focus { outline: 2px solid currentColor; outline-offset: 4px; }
         /* Stop looks unavailable while its request is queued or in flight. */
@@ -159,32 +159,20 @@
     overflow-wrap: anywhere;
 }
 
-/* Small treemap tiles keep their data-driven geometry. Each category row
-   offers the same details through a native button with a 44px minimum target,
-   including a visible keyboard focus indicator in both themes. The larger
-   alternative helps touch and limited-dexterity input without changing the
-   parked treemap geometry. */
-#categoryBars .category-details-button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 44px;
+/* Each category row is one full-row target with a 44px minimum height and a
+   visible keyboard focus indicator in both themes. */
+#categoryBars .category-row {
     min-height: 44px;
-    margin-left: .375rem;
-    padding: 0 .375rem;
-    border: 1px solid currentColor;
+    padding: .25rem;
+    margin-left: -.25rem;
+    margin-right: -.25rem;
     border-radius: .5rem;
-    background: transparent;
-    color: inherit;
-    font: inherit;
-    line-height: inherit;
-    white-space: nowrap;
     cursor: pointer;
 }
-#categoryBars .category-details-button:hover { color: #2563eb; border-color: #2563eb; }
-#categoryBars .category-details-button:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
-.dark #categoryBars .category-details-button:hover { color: #60a5fa; border-color: #60a5fa; }
-.dark #categoryBars .category-details-button:focus-visible { outline-color: #60a5fa; }
+#categoryBars .category-row:hover { background-color: rgba(37, 99, 235, 0.06); }
+#categoryBars .category-row:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
+.dark #categoryBars .category-row:hover { background-color: rgba(96, 165, 250, 0.12); }
+.dark #categoryBars .category-row:focus-visible { outline-color: #60a5fa; }
 
 /* Storage totals come from scan data and can be much wider than a phone.
    Let the summary wrap, keep both text layers shrinkable, and retain the
@@ -262,3 +250,17 @@
 /* Mutation pending and recovery messages can contain deep Windows paths.
    Wrap the existing polite status instead of widening the phone page. */
 #exclusionStatus { overflow-wrap: anywhere; }
+
+/* One skeleton style for loading states, matching the analytics dashboard. */
+.skeleton {
+    display: block;
+    background-color: #e5e7eb;
+    border-radius: 0.5rem;
+    animation: skeleton-pulse 1.4s ease-in-out infinite;
+}
+.dark .skeleton { background-color: #374151; }
+@keyframes skeleton-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.55; }
+}
+.skeleton-row { height: 2.75rem; width: 100%; }

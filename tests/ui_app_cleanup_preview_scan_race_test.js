@@ -284,7 +284,7 @@ async function finishScan(context, scanning) {
             newPreview.resolve(response(validPreview('large')));
             await newPending;
             eq(get('confirmDialog').open, true, 'the newer valid preview opens its own review');
-            ok(get('reviewSummary').textContent.includes('1 file(s)'), 'the newer review renders its own result');
+            ok(get('reviewSummary').textContent.includes('1 file'), 'the newer review renders its own result');
             eq(context.read('pendingPreviewIds.large'), 'review-large', 'the newer token remains bound to its category');
             eq(context.read('pendingPreviewIds.temp'), undefined, 'the stale token is never stored');
             eq(reviewButton.disabled, false, 'the newer completion restores the action');
