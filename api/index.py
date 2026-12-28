@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Vercel serverless entry point for the EatUp Pro API."""
 
+import base64
 import json
 import os
 import sys
@@ -43,11 +44,21 @@ def handler(request):
                 query_string=query,
             )
 
-        return {
+        raw = response.get_data()
+        try:
+            body = raw.decode('utf-8')
+            is_base64 = False
+        except UnicodeDecodeError:
+            body = base64.b64encode(raw).decode('ascii')
+            is_base64 = True
+        result = {
             'statusCode': response.status_code,
             'headers': {name: value for name, value in response.headers},
-            'body': response.get_data(as_text=True),
+            'body': body,
         }
+        if is_base64:
+            result['isBase64Encoded'] = True
+        return result
     except Exception as exc:
         return {
             'statusCode': 500,
