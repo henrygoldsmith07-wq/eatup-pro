@@ -107,7 +107,7 @@
             invalidateCleanupPreview();
             lastScanResults = results;
             const map = document.getElementById('storageMap');
-            const colors = ['bg-blue-500', 'bg-green-500', 'bg-purple-500', 'bg-orange-500', 'bg-red-500', 'bg-teal-500', 'bg-indigo-500', 'bg-pink-500'];
+            const colors = ['ui-tint-1', 'ui-tint-2', 'ui-tint-3', 'ui-tint-4', 'ui-tint-5'];
 
             // A scan can target a drive or a folder. Replace the heading on
             // every result set so it never names an earlier scan target.
@@ -123,6 +123,23 @@
             // non-negative finite numbers, so render them honestly even when
             // zero: a falsy check would show '--' for a legitimate empty scan.
             document.getElementById('totalUsed').textContent = `${results.total_used_gb.toFixed(1)} GB used`;
+            const heroUsed = document.getElementById('heroUsed');
+            if (heroUsed) heroUsed.textContent = results.total_used_gb.toFixed(1);
+            const heroOf = document.getElementById('heroOf');
+            if (heroOf) heroOf.textContent = `of ${results.total_space_gb.toFixed(1)} GB total`;
+            const heroRing = document.getElementById('heroRing');
+            if (heroRing) {
+                const usedPct = results.total_space_gb > 0
+                    ? Math.min(100, Math.max(0, (results.total_used_gb / results.total_space_gb) * 100))
+                    : 0;
+                heroRing.setAttribute('stroke-dashoffset', String(314.16 * (1 - usedPct / 100)));
+            }
+            const heroTarget = document.getElementById('heroTarget');
+            if (heroTarget) {
+                heroTarget.textContent = typeof results.drive === 'string' && results.drive.trim()
+                    ? results.drive.trim()
+                    : 'the selected location';
+            }
             const ofTotal = document.querySelector('#storageResults .glass-nav p.text-sm');
             if (ofTotal) {
                 ofTotal.textContent = `of ${results.total_space_gb.toFixed(1)} GB total`;
@@ -1991,6 +2008,125 @@
             ]);
         }
 
+        // First-run onboarding: ask what's wrong before scanning, show a payoff
+        // preview, ask for the folder late, then one page per core value before
+        // the dashboard. Skipping or closing marks it done so it never nags.
+        const ONBOARDED_KEY = 'eatupOnboarded';
+        const onbGoalCopy = {
+            temp: { label: 'Temporary files', big: '--', note: 'shown after your first scan', copy: 'Every temporary file is listed in a review before anything moves to the Recycle Bin.' },
+            duplicates: { label: 'Duplicate files', big: '--', note: 'shown after your first scan', copy: 'Review each duplicate group before removing a copy.' },
+            large: { label: 'Large files', big: '1 GB+', note: 'files worth a second look', copy: 'Large files are listed with their size and folder before anything moves.' },
+            all: { label: 'Smart cleanup', big: '--', note: 'shown after your first scan', copy: 'Review the whole cleanup list in one place before confirming.' },
+        };
+        const onbValues = [
+            { title: 'Storage map', copy: 'Every folder on the drive, sized on one screen. Tap a block to see its category and size.' },
+            { title: 'Duplicates and large files', copy: 'Same content under different names, and files over 1 GB, listed for review.' },
+            { title: 'Recycle Bin first', copy: 'Every removal goes to the Recycle Bin. Protected paths are skipped in previews and cleanups.' },
+        ];
+        const ONB_STEPS = ['onbStepGoal', 'onbStepPayoff', 'onbStepWhere', 'onbStepAllSet', 'onbStepValue', 'onbStepFinish'];
+        let onbState = { goal: 'all', step: 0, valueIndex: 0 };
+
+        async function loadOnbPreview(goal) {
+            try {
+                const res = await fetch(`${API_BASE_URL}/scan/latest`);
+                if (!res.ok) return;
+                const data = await res.json();
+                if (!data) return;
+                const big = document.getElementById('onbPayoffBig');
+                const note = document.getElementById('onbPayoffNote');
+                if (!big) return;
+                if ((goal === 'temp' || goal === 'all') && typeof data.cleanable_gb === 'number' && data.cleanable_gb > 0) {
+                    big.textContent = formatSize(data.cleanable_gb);
+                    if (note) note.textContent = 'cleanable from the latest scan';
+                } else if (goal === 'duplicates' && typeof data.duplicate_groups === 'number' && data.duplicate_groups > 0) {
+                    big.textContent = data.duplicate_groups + ' groups';
+                    if (note) note.textContent = 'same content, different names';
+                }
+            } catch (e) {}
+        }
+
+        function fillOnbPayoff(goal) {
+            const copy = onbGoalCopy[goal] || onbGoalCopy.all;
+            const label = document.getElementById('onbPayoffLabel');
+            const big = document.getElementById('onbPayoffBig');
+            const note = document.getElementById('onbPayoffNote');
+            const text = document.getElementById('onbPayoffCopy');
+            if (label) label.textContent = copy.label;
+            if (big) big.textContent = copy.big;
+            if (note) note.textContent = copy.note;
+            if (text) text.textContent = copy.copy;
+        }
+
+        function renderOnbValue() {
+            const value = onbValues[onbState.valueIndex] || onbValues[0];
+            const title = document.getElementById('onbValueTitle');
+            const copy = document.getElementById('onbValueCopy');
+            const next = document.getElementById('onbValueNext');
+            if (title) title.textContent = value.title;
+            if (copy) copy.textContent = value.copy;
+            if (next) next.textContent = onbState.valueIndex >= onbValues.length - 1 ? 'Next' : 'Next';
+        }
+
+        function onbShow(step) {
+            onbState.step = Math.max(0, Math.min(ONB_STEPS.length - 1, step));
+            ONB_STEPS.forEach((id, i) => {
+                const el = document.getElementById(id);
+                if (el && el.classList) el.classList.toggle('hidden', i !== onbState.step);
+            });
+            const dots = document.querySelectorAll ? document.querySelectorAll('#onbDots .onb-dot') : [];
+            if (dots && dots.length) {
+                dots.forEach((dot, i) => dot.classList.toggle('active', i === Math.min(i, onbState.step)));
+            }
+        }
+
+        function openOnboarding() {
+            const dialog = document.getElementById('onboardingDialog');
+            if (!dialog || typeof dialog.showModal !== 'function') return;
+            onbState = { goal: 'all', step: 0, valueIndex: 0 };
+            fillOnbPayoff('all');
+            renderOnbValue();
+            onbShow(0);
+            if (!dialog.open) dialog.showModal();
+            loadOnbPreview('all');
+        }
+
+        function closeOnboarding(markDone) {
+            const dialog = document.getElementById('onboardingDialog');
+            if (markDone) {
+                try { localStorage.setItem(ONBOARDED_KEY, '1'); } catch (e) {}
+            }
+            if (dialog && dialog.open) dialog.close();
+        }
+
+        function onbChooseGoal(goal) {
+            onbState.goal = onbGoalCopy[goal] ? goal : 'all';
+            fillOnbPayoff(onbState.goal);
+            onbShow(1);
+            loadOnbPreview(onbState.goal);
+        }
+
+        function onbNext() {
+            if (onbState.step === 4 && onbState.valueIndex < onbValues.length - 1) {
+                onbState.valueIndex += 1;
+                renderOnbValue();
+                return;
+            }
+            onbShow(onbState.step + 1);
+        }
+
+        function onbBack() {
+            onbShow(onbState.step - 1);
+        }
+
+        function onbStart() {
+            const input = document.getElementById('onbTarget');
+            const target = (input && input.value ? input.value : 'C:').trim() || 'C:';
+            closeOnboarding(true);
+            const scanInput = document.getElementById('scanTarget');
+            if (scanInput) scanInput.value = target;
+            openScanModal(target);
+        }
+
         // Initialize
         window.addEventListener('load', () => {
             loadExclusions();
@@ -2029,6 +2165,11 @@
             
             // Dynamic category cards are also keyboard and screen-reader accessible
             document.getElementById('cleanupPreview').setAttribute('aria-live', 'polite');
+
+            // Show the first-run onboarding once per browser.
+            try {
+                if (!localStorage.getItem(ONBOARDED_KEY)) openOnboarding();
+            } catch (e) {}
         });
 
         // Event delegation replaces inline onclick/onchange handlers so a strict
@@ -2061,6 +2202,12 @@
             dismissDialog: (element) => closeApiErrorDialog(element.closest('[role="alertdialog"]')),
             saveApiKey: () => saveApiKey(),
             closeApiKeyDialog: () => closeApiKeyDialog(),
+            openOnboarding: () => openOnboarding(),
+            'onb-skip': () => closeOnboarding(true),
+            'onb-goal': (element) => onbChooseGoal(element && element.dataset ? element.dataset.goal : 'all'),
+            'onb-next': () => onbNext(),
+            'onb-back': () => onbBack(),
+            'onb-start': () => onbStart(),
         };
 
         document.addEventListener('click', event => {
@@ -2113,6 +2260,12 @@
         const apiKeyDialogEl = document.getElementById('apiKeyDialog');
         if (apiKeyDialogEl) {
             apiKeyDialogEl.addEventListener('close', handleApiKeyClosed);
+        }
+        const onbDialogEl = document.getElementById('onboardingDialog');
+        if (onbDialogEl) {
+            onbDialogEl.addEventListener('close', () => {
+                try { localStorage.setItem(ONBOARDED_KEY, '1'); } catch (e) {}
+            });
         }
         const apiKeyInputEl = document.getElementById('apiKeyInput');
         if (apiKeyInputEl) {

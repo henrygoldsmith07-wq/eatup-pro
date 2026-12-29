@@ -56,17 +56,14 @@ ok(source.includes('absolute bottom-2 left-2 right-2 text-xs opacity-90 truncate
     'the real renderer keeps the size-label hook that the scoped rule overrides');
 
 const tileColors = {
-    blue: '#3b82f6',
-    green: '#22c55e',
-    purple: '#a855f7',
-    orange: '#f97316',
-    red: '#ef4444',
-    teal: '#14b8a6',
-    indigo: '#6366f1',
-    pink: '#ec4899',
+    'ui-tint-1': '#2f6bff',
+    'ui-tint-2': '#5a8bff',
+    'ui-tint-3': '#7fa6ff',
+    'ui-tint-4': '#a3c0ff',
+    'ui-tint-5': '#c7d9ff',
 };
-for (const [name, hex] of Object.entries(tileColors)) {
-    ok(source.includes(`bg-${name}-500`), `the real renderer keeps the ${name} tile hook`);
+for (const name of Object.keys(tileColors)) {
+    ok(source.includes(name), 'the real renderer keeps the ' + name + ' tile hook');
 }
 
 declaration('#storageMap .treemap-item', 'container-type', 'size');
@@ -92,13 +89,23 @@ ok(/@container \(max-width: 119px\), \(max-height: 23px\) \{[\s\S]*?#storageMap 
 
 for (const [name, hex] of Object.entries(tileColors)) {
     const ratio = contrast('#000000', hex);
-    ok(ratio >= 4.5, `${name} tile text meets 4.5:1 without rounding (${ratio.toFixed(3)}:1)`);
-    ok(ratio >= 3, `${name} tile focus outline meets 3:1 without rounding (${ratio.toFixed(3)}:1)`);
+    ok(ratio >= 4.5, name + ' tile text meets 4.5:1 without rounding (' + ratio.toFixed(3) + ':1)');
+    ok(ratio >= 3, name + ' tile focus outline meets 3:1 without rounding (' + ratio.toFixed(3) + ':1)');
 }
 
-const indigo = rgb(tileColors.indigo);
-const originalSizeRatio = contrastParts(composite([0, 0, 0], indigo, 0.9), indigo);
-ok(originalSizeRatio < 4.5, `the saved 0.9-opacity indigo size line fails before the fix (${originalSizeRatio.toFixed(3)}:1)`);
-ok(contrast('#ffffff', tileColors.green) < 4.5, 'the saved white-on-green category label fails before the fix');
+const darkTints = {
+    'ui-tint-1': '#2e5cd8',
+    'ui-tint-2': '#2b55c4',
+    'ui-tint-3': '#2546a2',
+    'ui-tint-4': '#1f3880',
+    'ui-tint-5': '#182a60',
+};
+for (const [name, hex] of Object.entries(darkTints)) {
+    const ratio = contrast('#e6e9f0', hex);
+    ok(ratio >= 4.5, 'dark ' + name + ' tile text meets 4.5:1 without rounding (' + ratio.toFixed(3) + ':1)');
+}
+ok(css.includes('.dark #storageMap .treemap-label,') && css.includes('color: #e6e9f0;'),
+    'dark tiles switch the label and size text to the 90% white tone');
+ok(contrast('#ffffff', '#7fa6ff') < 4.5, 'white text on the lightest tints would fail, so tiles keep dark text');
 
 console.log(`PASS: ${path.basename(__filename)} (${passed} checks)`);
