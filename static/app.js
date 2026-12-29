@@ -2026,12 +2026,18 @@
         const ONB_STEPS = ['onbStepGoal', 'onbStepPayoff', 'onbStepWhere', 'onbStepAllSet', 'onbStepValue', 'onbStepFinish'];
         let onbState = { goal: 'all', step: 0, valueIndex: 0 };
 
+        let onbPreviewGeneration = 0;
+
         async function loadOnbPreview(goal) {
+            const generation = ++onbPreviewGeneration;
             try {
                 const res = await fetch(`${API_BASE_URL}/scan/latest`);
                 if (!res.ok) return;
                 const data = await res.json();
                 if (!data) return;
+                // A newer request (goal change or a reopened dialog) wins; a late
+                // response must not replace the payoff for the current goal.
+                if (generation !== onbPreviewGeneration || goal !== onbState.goal) return;
                 const big = document.getElementById('onbPayoffBig');
                 const note = document.getElementById('onbPayoffNote');
                 if (!big) return;
@@ -2064,7 +2070,7 @@
             const next = document.getElementById('onbValueNext');
             if (title) title.textContent = value.title;
             if (copy) copy.textContent = value.copy;
-            if (next) next.textContent = onbState.valueIndex >= onbValues.length - 1 ? 'Next' : 'Next';
+            if (next) next.textContent = 'Next';
         }
 
         function onbShow(step) {
@@ -2083,6 +2089,7 @@
             const dialog = document.getElementById('onboardingDialog');
             if (!dialog || typeof dialog.showModal !== 'function') return;
             onbState = { goal: 'all', step: 0, valueIndex: 0 };
+            onbPreviewGeneration += 1;
             fillOnbPayoff('all');
             renderOnbValue();
             onbShow(0);
