@@ -72,3 +72,6 @@ local_config.py
 scheduled_tasks.json
 scheduled_tasks_logs.json
 eatup_scan_*.json
+
+# Scratch round artifacts
+scratch-round*/
