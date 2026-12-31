@@ -8,7 +8,8 @@
 //   2. hard-coded light palettes in dark mode (token parity + token contrast)
 //   3. contrast token pairings below AA (theme tokens and treemap labels)
 //   4. QA gates that pass on the wrong page (page identity check before axe)
-//   5. regressions already covered by the node test suite
+//   5. links and CTAs that name something that does not exist (dead href="#", missing file, missing #anchor, data-action with no handler)
+//   6. regressions already covered by the node test suite
 const fs = require('fs');
 const path = require('path');
 const { spawnSync } = require('child_process');
@@ -181,7 +182,34 @@ const tileFailures = [];
 }
 record('tile-contrast (features and app treemap labels >= 4.5:1 in both themes)', tileFailures);
 
-// 5. Existing node test suite.
+// 5. Links and actions: no dead href="#", every internal href/src resolves to a
+// real file, every #anchor exists on its page, every data-action has a handler.
+const linkFailures = [];
+for (const p of PAGES) {
+  const html = read(p.html);
+  const script = read(p.js);
+  const ids = new Set([...html.matchAll(/id="([^"]+)"/g)].map(m => m[1]));
+  for (const m of html.matchAll(/href="(#[^"]*)"/g)) {
+    const frag = m[1].slice(1);
+    if (!frag) linkFailures.push(p.html + ': dead href="#"');
+    else if (!ids.has(frag)) linkFailures.push(p.html + ': missing anchor #' + frag);
+  }
+  for (const m of html.matchAll(/(?:href|src)="([^"#:]+)"/g)) {
+    const rel = m[1].charAt(0) === '/' ? m[1].slice(1) : m[1];
+    if (!fs.existsSync(path.join(root, rel))) linkFailures.push(p.html + ': missing file ' + m[1]);
+  }
+  for (const m of html.matchAll(/<a [^>]*href="([^"]+)"/g)) {
+    const v = m[1];
+    if (v.indexOf('http') === 0 || v.indexOf('#') === 0 || v.indexOf('/') === 0 || v.indexOf('.html') > 0) continue;
+    linkFailures.push(p.html + ': unexpected link target ' + v);
+  }
+  for (const m of html.matchAll(/data-action="([^"]+)"/g)) {
+    if (script.indexOf(m[1]) < 0) linkFailures.push(p.html + ': data-action ' + m[1] + ' has no handler in ' + p.js);
+  }
+}
+record('links-and-actions (no dead href="#", internal files and anchors exist, every data-action has a handler)', linkFailures);
+
+// 6. Existing node test suite.
 const testFiles = fs.readdirSync(path.join(root, 'tests')).filter(f => f.endsWith('.js')).sort().map(f => path.join('tests', f));
 const suite = spawnSync(process.execPath, ['--test', ...testFiles], { cwd: root, encoding: 'utf8', maxBuffer: 128 * 1024 * 1024, timeout: 300000 });
 const combined = (suite.stdout || '') + (suite.stderr || '');
@@ -192,7 +220,7 @@ if (suite.status !== 0) unitFailures.push('node --test exited with ' + suite.sta
 if (failCount && Number(failCount) > 0) unitFailures.push(failCount + ' tests failed');
 record('unit-tests (node --test tests/*.js)', unitFailures, (passCount || '?') + ' pass, ' + (failCount || '?') + ' fail');
 
-// 6. Browser axe gate (optional; needs playwright + axe-core on NODE_PATH).
+// 7. Browser axe gate (optional; needs playwright + axe-core on NODE_PATH).
 if (process.env.EATUP_AXE === '1') {
   const axe = spawnSync(process.execPath, [path.join('scripts', 'axe_pages.js')], { cwd: root, stdio: 'inherit', env: process.env, timeout: 300000 });
   if (axe.status === 2) console.log('SKIP axe-browser - playwright/axe-core not resolvable');
