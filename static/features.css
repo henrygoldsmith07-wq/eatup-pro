@@ -40,7 +40,7 @@ body { background: var(--bg); color: var(--ink); font-family: 'Plus Jakarta Sans
 .ui-pill:hover { transform: translateY(-1px); }
 .dark .ui-pill { box-shadow: 0 12px 28px -14px rgba(143, 176, 255, 0.5); }
 .ui-icon-tile { width: 48px; height: 48px; border-radius: 16px; background: var(--accent-soft); color: var(--accent); display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; }
-.ui-tint-1 { background: #2f6bff; }
+.ui-tint-1 { background: #2563eb; }
 .ui-tint-2 { background: #5a8bff; }
 .ui-tint-3 { background: #7fa6ff; }
 .ui-tint-4 { background: #a3c0ff; }
@@ -50,6 +50,8 @@ body { background: var(--bg); color: var(--ink); font-family: 'Plus Jakarta Sans
 .dark .ui-tint-3 { background: #28489f; }
 .dark .ui-tint-4 { background: #213a7e; }
 .dark .ui-tint-5 { background: #1a2e60; }
+.treemap-on-accent { color: #ffffff; }
+.treemap-ink { color: var(--ink); }
 .treemap-item { transition: outline-color 0.15s ease, transform 0.15s ease; outline: 2px solid transparent; outline-offset: -2px; border-radius: 14px; }
 .treemap-item:hover { outline-color: var(--ink); }
 @media (prefers-reduced-motion: reduce) {
