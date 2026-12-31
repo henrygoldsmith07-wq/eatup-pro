@@ -27,8 +27,8 @@
         function chartTheme() {
             if (typeof Chart === 'undefined') return;
             const dark = document.documentElement.classList.contains('dark');
-            Chart.defaults.color = dark ? '#d1d5db' : '#374151';
-            Chart.defaults.borderColor = dark ? '#4b5563' : '#e5e7eb';
+            Chart.defaults.color = dark ? '#9aa6ba' : '#5a6577';
+            Chart.defaults.borderColor = dark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(12, 18, 32, 0.08)';
         }
 
         applyStoredTheme();
@@ -185,6 +185,12 @@
                 return;
             }
             chartTheme();
+            const isDark = document.documentElement.classList.contains('dark');
+            const accent = isDark ? '#8fb0ff' : '#2f6bff';
+            const accentFill = isDark ? 'rgba(143, 176, 255, 0.14)' : 'rgba(47, 107, 255, 0.10)';
+            const pieTints = isDark
+                ? ['#3566ea', '#2f57c4', '#28489f', '#213a7e', '#1a2e60', '#14224a', '#0f1a38', '#0a1226']
+                : ['#2f6bff', '#5a8bff', '#7fa6ff', '#a3c0ff', '#c7d9ff', '#dbe6ff', '#e8f0ff', '#f2f6ff'];
 
             if (scans.length >= 2) {
                 usageChart = new Chart(usageCanvas.getContext('2d'), {
@@ -194,8 +200,13 @@
                         datasets: [{
                             label: 'Used space (GB)',
                             data: scans.map(s => Number(s.total_used_gb) || 0),
-                            borderColor: '#3b82f6',
-                            backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                            borderColor: accent,
+                            backgroundColor: accentFill,
+                            pointBackgroundColor: accent,
+                            pointBorderColor: accent,
+                            borderWidth: 2.5,
+                            pointRadius: 3,
+                            fill: true,
                             tension: 0.4
                         }]
                     },
@@ -215,7 +226,9 @@
                         labels: categories.map(([name]) => name),
                         datasets: [{
                             data: categories.map(([, size]) => Number(size) || 0),
-                            backgroundColor: ['#3b82f6', '#10b981', '#8b5cf6', '#f59e0b', '#ef4444', '#6b7280', '#0ea5e9', '#ec4899']
+                            backgroundColor: pieTints,
+                            borderColor: isDark ? '#121a28' : '#ffffff',
+                            borderWidth: 2
                         }]
                     },
                     options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
@@ -227,7 +240,7 @@
 
         function emptyCanvasNote(canvas, message) {
             const note = document.createElement('p');
-            note.className = 'chart-empty text-sm text-gray-500 dark:text-gray-400';
+            note.className = 'chart-empty text-sm ui-muted';
             note.textContent = message;
             note.id = canvas.id;
             canvas.parentNode.replaceChild(note, canvas);
@@ -237,19 +250,19 @@
         function updateCleanupTable(cleanups) {
             const tbody = document.getElementById('cleanupTableBody');
             if (!cleanups.length) {
-                tbody.innerHTML = '<tr><td colspan="5" class="px-6 py-6 text-center text-sm text-gray-500">No cleanups recorded yet.</td></tr>';
+                tbody.innerHTML = '<tr><td colspan="5" class="px-6 py-6 text-center text-sm ui-muted">No cleanups recorded yet.</td></tr>';
                 return;
             }
             tbody.innerHTML = cleanups.map(clean => `
-                <tr class="hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
-                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-white">${escapeHtml(new Date(clean.timestamp).toLocaleString())}</td>
-                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-white">${escapeHtml(clean.type)}</td>
-                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">${escapeHtml(clean.files_deleted)}</td>
-                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-green-700 dark:text-green-400">${escapeHtml(fmtMb(clean.space_freed_mb))}</td>
-                    <td class="px-6 py-4 whitespace-nowrap">
+                <tr class="row-hover">
+                    <td class="cell-strong">${escapeHtml(new Date(clean.timestamp).toLocaleString())}</td>
+                    <td class="cell-strong">${escapeHtml(clean.type)}</td>
+                    <td class="cell-muted">${escapeHtml(clean.files_deleted)}</td>
+                    <td class="cell-freed">${escapeHtml(fmtMb(clean.space_freed_mb))}</td>
+                    <td>
                         ${clean.success
-                            ? '<span class="text-sm text-gray-600 dark:text-gray-300">Completed</span>'
-                            : '<span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-red-100 text-red-800">Partial</span>'}
+                            ? '<span class="ui-badge-done">Completed</span>'
+                            : '<span class="ui-badge-partial">Partial</span>'}
                     </td>
                 </tr>
             `).join('');
@@ -258,7 +271,7 @@
         function updatePrediction(prediction) {
             const card = document.getElementById('predictionCard');
             if (!prediction.available) {
-                card.innerHTML = `<p class="text-sm text-gray-600 dark:text-gray-400 text-center">${escapeHtml(prediction.message || 'Not enough scan history to project growth.')}</p>`;
+                card.innerHTML = `<p class="text-sm ui-muted text-center">${escapeHtml(prediction.message || 'Not enough scan history to project growth.')}</p>`;
                 return;
             }
             const date = prediction.predicted_full_date
@@ -266,8 +279,8 @@
                 : `Growth ${Number(prediction.average_daily_growth_mb || 0).toFixed(1)} MB/day; no full-date estimate`;
             card.innerHTML = `
                 <div class="text-center">
-                    <p class="text-3xl font-bold text-gray-900 dark:text-white">${date}</p>
-                    <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">
+                    <p class="pred-num">${date}</p>
+                    <p class="pred-note">
                         Based on ${escapeHtml(prediction.data_points)} scans · ${escapeHtml(prediction.trend_direction)} trend
                     </p>
                 </div>`;
@@ -289,8 +302,8 @@
                 items.push(hasScan ? 'No cleanup suggestions from the latest scan.' : 'Run a scan to receive suggestions.');
             }
             list.innerHTML = items.map(text => `
-                <li class="p-3 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
-                    <p class="text-sm text-gray-900 dark:text-white">${escapeHtml(text)}</p>
+                <li class="rec-item">
+                    <p>${escapeHtml(text)}</p>
                 </li>
             `).join('');
         }

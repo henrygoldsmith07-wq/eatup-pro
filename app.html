@@ -10,7 +10,7 @@
     <link rel="stylesheet" href="/static/tailwind.css">
     <link rel="stylesheet" href="/static/app.css">
 </head>
-<body class="bg-[#fbfbfd] dark:bg-[#07090e] transition-colors duration-300 min-h-screen">
+<body class="ui-app transition-colors duration-300 min-h-screen">
 
     <!-- Navigation -->
     <a id="skipToContent" href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-[60] focus:bg-white focus:px-4 focus:py-2 focus:rounded">Skip to main content</a>
@@ -59,30 +59,68 @@
     </div>
 
     <!-- Main Content -->
-    <main id="main-content" tabindex="-1" class="pt-20 px-6 pb-12">
-        
+    <main id="main-content" tabindex="-1" class="pt-24 px-4 sm:px-6 pb-16">
+
         <!-- Storage Overview Section -->
-        <section id="storage-section" class="max-w-7xl mx-auto reveal active">
-            <div class="mb-8">
-                <h1 id="storageHeading" tabindex="-1" class="text-3xl md:text-4xl font-bold mb-2">Storage Overview</h1>
+        <section id="storage-section" class="max-w-3xl mx-auto reveal active">
+            <div class="mb-5">
+                <h1 id="storageHeading" tabindex="-1" class="ui-h1 text-3xl mb-1">Storage Overview</h1>
+            </div>
+
+            <!-- Anchor: one ring gauge and one big numeral -->
+            <div class="ui-card p-6 mb-4">
+                <div class="flex items-center justify-between gap-3 mb-5">
+                    <div class="min-w-0">
+                        <p id="heroTarget" class="font-bold">C: drive</p>
+                        <p id="heroOf" class="ui-muted text-sm">Scan to see what's eating your drive</p>
+                    </div>
+                    <button data-action="openOnboarding" class="ui-ghost text-sm" style="padding:.5rem 1rem">How it works</button>
+                </div>
+                <div class="flex items-center gap-6">
+                    <svg viewBox="0 0 120 120" class="w-32 h-32 shrink-0" role="img" aria-label="Storage used">
+                        <circle class="ui-ring-track" cx="60" cy="60" r="50" fill="none" stroke-width="11"/>
+                        <circle id="heroRing" class="ui-ring-fill" cx="60" cy="60" r="50" fill="none" stroke-width="11" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="314.16" transform="rotate(-90 60 60)"/>
+                    </svg>
+                    <div class="min-w-0">
+                        <p class="ui-num text-6xl" id="heroUsed">--</p>
+                        <p class="ui-muted text-sm font-medium mt-2" id="heroUsedLabel">GB used</p>
+                    </div>
+                </div>
+                <button data-action="scanDrive" class="ui-pill w-full mt-6">Scan drive</button>
             </div>
 
             <!-- Quick Actions: every action opens a review before any deletion -->
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4">
-                <button data-action="quick-temp" aria-describedby="quickActionNote" class="bg-white dark:bg-neutral-800 p-6 rounded-xl border border-neutral-200 dark:border-neutral-700 hover:border-brand-500 transition-all">
+            <div class="ui-card overflow-hidden mb-3">
+                <button data-action="quick-temp" aria-describedby="quickActionNote" class="quick-row">
+                    <span class="quick-icon" aria-hidden="true">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    </span>
                     <h2 class="font-bold">Review temporary files</h2>
+                    <svg class="quick-chevron" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
                 </button>
-                <button data-action="quick-duplicates" aria-describedby="quickActionNote" class="bg-white dark:bg-neutral-800 p-6 rounded-xl border border-neutral-200 dark:border-neutral-700 hover:border-brand-500 transition-all">
+                <button data-action="quick-duplicates" aria-describedby="quickActionNote" class="quick-row">
+                    <span class="quick-icon" aria-hidden="true">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                    </span>
                     <h2 class="font-bold">Review duplicate files</h2>
+                    <svg class="quick-chevron" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
                 </button>
-                <button data-action="quick-large" aria-describedby="quickActionNote" class="bg-white dark:bg-neutral-800 p-6 rounded-xl border border-neutral-200 dark:border-neutral-700 hover:border-brand-500 transition-all">
+                <button data-action="quick-large" aria-describedby="quickActionNote" class="quick-row">
+                    <span class="quick-icon" aria-hidden="true">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                    </span>
                     <h2 class="font-bold">Review large files</h2>
+                    <svg class="quick-chevron" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
                 </button>
-                <button data-action="quick-all" aria-describedby="quickActionNote" class="bg-gradient-to-br from-brand-500 to-brand-700 text-white p-6 rounded-xl hover:shadow-lg transition-all">
+                <button data-action="quick-all" aria-describedby="quickActionNote" class="quick-row quick-row-primary">
+                    <span class="quick-icon quick-icon-primary" aria-hidden="true">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+                    </span>
                     <h2 class="font-bold">Review smart cleanup</h2>
+                    <svg class="quick-chevron" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
                 </button>
             </div>
-            <p id="quickActionNote" class="text-sm text-neutral-600 dark:text-neutral-400 mb-8">Nothing moves to the Recycle Bin until you confirm.</p>
+            <p id="quickActionNote" class="text-sm ui-muted mb-8">Nothing moves to the Recycle Bin until you confirm.</p>
 
             <!-- Storage Analysis Results -->
             <div id="storageResults" class="hidden">
@@ -109,7 +147,7 @@
                             <!-- Bars will be populated by JavaScript -->
                         </div>
                     </div>
-                    <div class="bg-gradient-to-br from-green-500 to-emerald-600 rounded-xl p-6 text-white">
+                    <div class="bg-gradient-to-br from-green-500 to-emerald-600 ui-cleanable rounded-xl p-6 text-white">
                         <h3 class="font-bold mb-4">Free Up Space</h3>
                         <p class="mb-4">Cleanable estimate: <strong class="text-2xl">--</strong>.</p>
                         <button data-action="performCleanup" class="bg-white text-green-600 px-6 py-3 rounded-lg font-semibold hover:bg-neutral-100 transition-colors">Start Cleanup</button>
@@ -253,6 +291,90 @@
             <div class="flex gap-3 border-t border-neutral-200 dark:border-neutral-700 pt-6">
                 <button data-action="closeDialog" class="flex-1 px-6 py-3 rounded-lg border border-neutral-300 dark:border-neutral-600 font-semibold hover:bg-neutral-100 dark:hover:bg-neutral-700">Cancel</button>
                 <button id="confirmCleanupButton" data-action="executeCleanup" class="flex-1 px-6 py-3 rounded-lg bg-red-500 text-white font-semibold hover:bg-red-600">Move to Recycle Bin</button>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- First-run onboarding: ask before scanning, payoff preview, folder late, value pages -->
+    <dialog id="onboardingDialog" aria-labelledby="onbTitle">
+        <div class="onb-body">
+            <div class="onb-top">
+                <div class="onb-dots" id="onbDots" aria-hidden="true">
+                    <span class="onb-dot active"></span><span class="onb-dot"></span><span class="onb-dot"></span><span class="onb-dot"></span><span class="onb-dot"></span>
+                </div>
+                <button type="button" class="onb-skip" data-action="onb-skip">Skip</button>
+            </div>
+
+            <div id="onbStepGoal" class="onb-step">
+                <h2 class="onb-title" id="onbTitle">What's eating your drive?</h2>
+                <p class="onb-copy">Pick one. EatUp opens the matching review.</p>
+                <button type="button" class="onb-option" data-action="onb-goal" data-goal="temp">Temporary files and caches <span class="onb-arrow" aria-hidden="true">&rarr;</span></button>
+                <button type="button" class="onb-option" data-action="onb-goal" data-goal="duplicates">Duplicate files <span class="onb-arrow" aria-hidden="true">&rarr;</span></button>
+                <button type="button" class="onb-option" data-action="onb-goal" data-goal="large">Big files I forgot about <span class="onb-arrow" aria-hidden="true">&rarr;</span></button>
+                <button type="button" class="onb-option" data-action="onb-goal" data-goal="all">Not sure, check everything <span class="onb-arrow" aria-hidden="true">&rarr;</span></button>
+            </div>
+
+            <div id="onbStepPayoff" class="onb-step hidden">
+                <h2 class="onb-title">Here's what we'd review.</h2>
+                <div class="onb-payoff">
+                    <p class="ui-muted text-sm font-semibold mb-1" id="onbPayoffLabel">Temporary files</p>
+                    <p class="onb-big" id="onbPayoffBig">--</p>
+                    <p class="ui-muted text-sm mt-1" id="onbPayoffNote">shown after your first scan</p>
+                    <div class="onb-bars" aria-hidden="true"><span class="ui-tint-1" style="width:52%"></span><span class="ui-tint-2" style="width:24%"></span><span class="ui-tint-3" style="width:14%"></span><span class="ui-tint-4" style="width:10%"></span></div>
+                </div>
+                <p class="onb-copy" id="onbPayoffCopy">Every file is listed in a review before anything moves to the Recycle Bin.</p>
+                <div class="onb-actions">
+                    <button type="button" class="ui-ghost" data-action="onb-back">Back</button>
+                    <button type="button" class="ui-pill" data-action="onb-next">Continue</button>
+                </div>
+            </div>
+
+            <div id="onbStepWhere" class="onb-step hidden">
+                <h2 class="onb-title">Where should we look?</h2>
+                <p class="onb-copy">EatUp reads this folder only. Nothing is deleted without your review.</p>
+                <label for="onbTarget" class="sr-only">Drive or folder</label>
+                <input id="onbTarget" class="onb-field" type="text" value="C:" spellcheck="false" autocomplete="off">
+                <div class="onb-actions">
+                    <button type="button" class="ui-ghost" data-action="onb-back">Back</button>
+                    <button type="button" class="ui-pill" data-action="onb-next">Continue</button>
+                </div>
+            </div>
+
+            <div id="onbStepAllSet" class="onb-step hidden">
+                <h2 class="onb-title">You're all set.</h2>
+                <p class="onb-copy">Free and open source. No account, no paywall.</p>
+                <div class="onb-actions">
+                    <button type="button" class="ui-ghost" data-action="onb-back">Back</button>
+                    <button type="button" class="ui-pill" data-action="onb-next">Continue</button>
+                </div>
+            </div>
+
+            <div id="onbStepValue" class="onb-step hidden">
+                <div class="onb-value-row">
+                    <span class="onb-value-icon" aria-hidden="true">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                    </span>
+                    <h2 class="onb-title" id="onbValueTitle" style="margin-bottom:0">Storage map</h2>
+                </div>
+                <p class="onb-copy" id="onbValueCopy">Every folder on the drive, sized on one screen. Tap a block to see its category and size.</p>
+                <div class="onb-actions">
+                    <button type="button" class="ui-ghost" data-action="onb-back">Back</button>
+                    <button type="button" class="ui-pill" data-action="onb-next" id="onbValueNext">Next</button>
+                </div>
+            </div>
+
+            <div id="onbStepFinish" class="onb-step hidden">
+                <div class="onb-value-row">
+                    <span class="onb-value-icon" aria-hidden="true">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                    </span>
+                    <h2 class="onb-title" style="margin-bottom:0">Ready when you are.</h2>
+                </div>
+                <p class="onb-copy">EatUp scans read-only first. You choose what moves to the Recycle Bin.</p>
+                <div class="onb-actions">
+                    <button type="button" class="ui-ghost" data-action="onb-back">Back</button>
+                    <button type="button" class="ui-pill" data-action="onb-start" id="onbStart">Start scan</button>
+                </div>
             </div>
         </div>
     </dialog>
